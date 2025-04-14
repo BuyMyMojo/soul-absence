@@ -1,6 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://glhpumkx46qg"]
+[gd_scene load_steps=8 format=3 uid="uid://glhpumkx46qg"]
 
+[ext_resource type="Script" uid="uid://q5u6ll3j24br" path="res://Scripts/options_menu.gd" id="1_065bb"]
 [ext_resource type="PackedScene" uid="uid://ce2r6mevl3dp2" path="res://addons/gwj_accessibility_scripts/options/rebindable_action.tscn" id="1_ee5m2"]
+[ext_resource type="FontFile" uid="uid://da2t6lyf41wty" path="res://Assets/fonts/open-sans/open-sans-bold.ttf" id="2_avw1f"]
 [ext_resource type="PackedScene" uid="uid://cxch7x2j3wv3p" path="res://addons/gwj_accessibility_scripts/options/volume_slider.tscn" id="2_vxtyn"]
 [ext_resource type="AudioStream" uid="uid://nb5bufmvmchf" path="res://examples-from-addons/gwj_options_menu/assets/feedback_sound.wav" id="3_vlk37"]
 [ext_resource type="PackedScene" uid="uid://cf00wkvfngqp2" path="res://addons/gwj_accessibility_scripts/options/mute_button.tscn" id="4_sokce"]
@@ -14,118 +16,129 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+script = ExtResource("1_065bb")
 
-[node name="HotkeysContainer" type="HBoxContainer" parent="."]
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_avw1f")
+theme_override_font_sizes/font_size = 48
+text = "OPTIONS"
+horizontal_alignment = 1
+
+[node name="HotkeysContainer" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 80
 
-[node name="GridContainer" type="GridContainer" parent="HotkeysContainer"]
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/HotkeysContainer"]
 layout_mode = 2
 theme_override_constants/h_separation = 10
 theme_override_constants/v_separation = 10
 columns = 2
 
-[node name="UiUp" type="HBoxContainer" parent="HotkeysContainer/GridContainer"]
+[node name="UiUp" type="HBoxContainer" parent="VBoxContainer/HotkeysContainer/GridContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HotkeysContainer/GridContainer/UiUp"]
+[node name="Label" type="Label" parent="VBoxContainer/HotkeysContainer/GridContainer/UiUp"]
 layout_mode = 2
 text = "Move Up:"
 
-[node name="RebindableAction" parent="HotkeysContainer/GridContainer/UiUp" instance=ExtResource("1_ee5m2")]
+[node name="RebindableAction" parent="VBoxContainer/HotkeysContainer/GridContainer/UiUp" instance=ExtResource("1_ee5m2")]
 layout_mode = 2
 keep_pressed_outside = true
 text = "Up"
 action = "move_up"
 
-[node name="UiDown" type="HBoxContainer" parent="HotkeysContainer/GridContainer"]
+[node name="UiDown" type="HBoxContainer" parent="VBoxContainer/HotkeysContainer/GridContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HotkeysContainer/GridContainer/UiDown"]
+[node name="Label" type="Label" parent="VBoxContainer/HotkeysContainer/GridContainer/UiDown"]
 layout_mode = 2
 text = "Move Down:"
 
-[node name="RebindableAction" parent="HotkeysContainer/GridContainer/UiDown" instance=ExtResource("1_ee5m2")]
+[node name="RebindableAction" parent="VBoxContainer/HotkeysContainer/GridContainer/UiDown" instance=ExtResource("1_ee5m2")]
 layout_mode = 2
 text = "Down"
 action = "move_down"
 
-[node name="UILeft" type="HBoxContainer" parent="HotkeysContainer/GridContainer"]
+[node name="UILeft" type="HBoxContainer" parent="VBoxContainer/HotkeysContainer/GridContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HotkeysContainer/GridContainer/UILeft"]
+[node name="Label" type="Label" parent="VBoxContainer/HotkeysContainer/GridContainer/UILeft"]
 layout_mode = 2
 text = "Move Left:"
 
-[node name="RebindableAction" parent="HotkeysContainer/GridContainer/UILeft" instance=ExtResource("1_ee5m2")]
+[node name="RebindableAction" parent="VBoxContainer/HotkeysContainer/GridContainer/UILeft" instance=ExtResource("1_ee5m2")]
 layout_mode = 2
 text = "Left"
 action = "move_left"
 
-[node name="UIRight" type="HBoxContainer" parent="HotkeysContainer/GridContainer"]
+[node name="UIRight" type="HBoxContainer" parent="VBoxContainer/HotkeysContainer/GridContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HotkeysContainer/GridContainer/UIRight"]
+[node name="Label" type="Label" parent="VBoxContainer/HotkeysContainer/GridContainer/UIRight"]
 layout_mode = 2
 text = "Move Right:"
 
-[node name="RebindableAction" parent="HotkeysContainer/GridContainer/UIRight" instance=ExtResource("1_ee5m2")]
+[node name="RebindableAction" parent="VBoxContainer/HotkeysContainer/GridContainer/UIRight" instance=ExtResource("1_ee5m2")]
 layout_mode = 2
 text = "Right"
 action = "move_right"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HotkeysContainer/GridContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/HotkeysContainer/GridContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HotkeysContainer/GridContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/HotkeysContainer/GridContainer/HBoxContainer"]
 layout_mode = 2
 text = "Interact:"
 
-[node name="RebindableAction" parent="HotkeysContainer/GridContainer/HBoxContainer" instance=ExtResource("1_ee5m2")]
+[node name="RebindableAction" parent="VBoxContainer/HotkeysContainer/GridContainer/HBoxContainer" instance=ExtResource("1_ee5m2")]
 layout_mode = 2
 action = "interact"
 
-[node name="VolumeContainer" type="VBoxContainer" parent="HotkeysContainer"]
+[node name="VolumeContainer" type="VBoxContainer" parent="VBoxContainer/HotkeysContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HotkeysContainer/VolumeContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/HotkeysContainer/VolumeContainer"]
 layout_mode = 2
 text = "Master Volume"
 
-[node name="VolumeSlider" parent="HotkeysContainer/VolumeContainer" instance=ExtResource("2_vxtyn")]
+[node name="VolumeSlider" parent="VBoxContainer/HotkeysContainer/VolumeContainer" instance=ExtResource("2_vxtyn")]
 layout_mode = 2
 value = 1.0
 feedback_sound_path = NodePath("AudioStreamPlayer")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="HotkeysContainer/VolumeContainer/VolumeSlider"]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="VBoxContainer/HotkeysContainer/VolumeContainer/VolumeSlider"]
 stream = ExtResource("3_vlk37")
 
-[node name="MuteContainer" type="HBoxContainer" parent="HotkeysContainer/VolumeContainer"]
+[node name="MuteContainer" type="HBoxContainer" parent="VBoxContainer/HotkeysContainer/VolumeContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HotkeysContainer/VolumeContainer/MuteContainer"]
+[node name="Label" type="Label" parent="VBoxContainer/HotkeysContainer/VolumeContainer/MuteContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Mute"
 
-[node name="MuteButton" parent="HotkeysContainer/VolumeContainer/MuteContainer" instance=ExtResource("4_sokce")]
+[node name="MuteButton" parent="VBoxContainer/HotkeysContainer/VolumeContainer/MuteContainer" instance=ExtResource("4_sokce")]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HotkeysContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HotkeysContainer"]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="HotkeysContainer/VBoxContainer"]
+[node name="Label2" type="Label" parent="VBoxContainer/HotkeysContainer/VBoxContainer"]
 layout_mode = 2
 text = "Generic Examples"
 
-[node name="HSeparator" type="HSeparator" parent="HotkeysContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/HotkeysContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="Label4" type="Label" parent="HotkeysContainer/VBoxContainer"]
+[node name="Label4" type="Label" parent="VBoxContainer/HotkeysContainer/VBoxContainer"]
 layout_mode = 2
 text = "Game Difficulty"
 
-[node name="SettingSlider" parent="HotkeysContainer/VBoxContainer" instance=ExtResource("5_jc3wj")]
+[node name="SettingSlider" parent="VBoxContainer/HotkeysContainer/VBoxContainer" instance=ExtResource("5_jc3wj")]
 layout_mode = 2
 max_value = 2.0
 step = 0.5
@@ -133,11 +146,11 @@ value = 1.0
 config_section = &"Game"
 config_key = &"difficulty"
 
-[node name="Label3" type="Label" parent="HotkeysContainer/VBoxContainer"]
+[node name="Label3" type="Label" parent="VBoxContainer/HotkeysContainer/VBoxContainer"]
 layout_mode = 2
 text = "Input Sensitivity"
 
-[node name="SettingSlider2" parent="HotkeysContainer/VBoxContainer" instance=ExtResource("5_jc3wj")]
+[node name="SettingSlider2" parent="VBoxContainer/HotkeysContainer/VBoxContainer" instance=ExtResource("5_jc3wj")]
 layout_mode = 2
 max_value = 2.0
 step = 0.5
@@ -145,11 +158,11 @@ value = 1.0
 config_section = &"Input"
 config_key = &"sensitivity"
 
-[node name="Label5" type="Label" parent="HotkeysContainer/VBoxContainer"]
+[node name="Label5" type="Label" parent="VBoxContainer/HotkeysContainer/VBoxContainer"]
 layout_mode = 2
 text = "Brightness Levels"
 
-[node name="SettingSlider3" parent="HotkeysContainer/VBoxContainer" instance=ExtResource("5_jc3wj")]
+[node name="SettingSlider3" parent="VBoxContainer/HotkeysContainer/VBoxContainer" instance=ExtResource("5_jc3wj")]
 layout_mode = 2
 max_value = 2.0
 step = 0.5
@@ -157,4 +170,12 @@ value = 1.0
 config_section = &"Video"
 config_key = &"brightness"
 
-[editable path="HotkeysContainer/GridContainer/HBoxContainer/RebindableAction"]
+[node name="CloseButton" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Close Options"
+
+[connection signal="pressed" from="VBoxContainer/CloseButton" to="." method="_close_menu"]
+
+[editable path="VBoxContainer/HotkeysContainer/GridContainer/HBoxContainer/RebindableAction"]

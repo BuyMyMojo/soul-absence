@@ -10,6 +10,8 @@ extends CanvasLayer
 @onready var nodes_grp1 := [pause_button, label] # should be visible during gamemplay and hidden during pause
 @onready var nodes_grp2 := [pause_options, color_rect] # should be visible only in pause menu
 
+@onready var options_layer: CanvasLayer = $OptionsLayer
+
 
 func _ready() -> void:
 	pause_hide()
@@ -34,10 +36,12 @@ func pause_hide() -> void:
 
 func _unhandled_input(event) -> void:
 	if event.is_action_pressed("pause"):
+		
 		if get_tree().paused:
 			resume()
 		else:
 			pause_game()
+		
 		get_viewport().set_input_as_handled()
 
 
@@ -62,3 +66,6 @@ func _on_PauseButton_pressed() -> void:
 
 func _on_main_menu_pressed() -> void:
 	Game.change_scene_to_file("res://Scenes/menu/menu.tscn", {"show_progress_bar": false})
+
+func _on_options_button_pressed() -> void:
+	options_layer.visible = true

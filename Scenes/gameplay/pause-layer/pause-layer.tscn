@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://barl4q1kugrmm"]
+[gd_scene load_steps=5 format=3 uid="uid://barl4q1kugrmm"]
 
 [ext_resource type="Script" uid="uid://do7kkb4ijqk5p" path="res://Scenes/gameplay/pause-layer/pause-layer.gd" id="2"]
 [ext_resource type="Theme" uid="uid://ducfept6pmkkm" path="res://Resources/theme/theme-main.tres" id="3"]
 [ext_resource type="Texture2D" uid="uid://byniue2cdd2yv" path="res://Scenes/gameplay/pause-layer/pause_button.png" id="4"]
+[ext_resource type="PackedScene" uid="uid://glhpumkx46qg" path="res://examples-from-addons/gwj_options_menu/scenes/options_menu_example.tscn" id="4_1i0yg"]
 
 [node name="PauseLayer" type="CanvasLayer"]
 process_mode = 3
@@ -59,6 +60,12 @@ focus_mode = 2
 mouse_filter = 1
 text = "RESUME"
 
+[node name="Options" type="LinkButton" parent="MarginContainer/Control/VBoxOptions"]
+layout_mode = 2
+focus_mode = 2
+mouse_filter = 1
+text = "OPTIONS"
+
 [node name="MainMenu" type="LinkButton" parent="MarginContainer/Control/VBoxOptions"]
 layout_mode = 2
 focus_mode = 2
@@ -78,6 +85,21 @@ theme = ExtResource("3")
 theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
 text = "Pause: ESC (keyboard) or START button (joypad)"
 
+[node name="OptionsLayer" type="CanvasLayer" parent="."]
+layer = 5
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="OptionsLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.705882)
+
+[node name="MarginContainer2" parent="OptionsLayer" instance=ExtResource("4_1i0yg")]
+
 [connection signal="pressed" from="MarginContainer/Control/PauseButton" to="." method="_on_PauseButton_pressed"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/Resume" to="." method="_on_Resume_pressed"]
+[connection signal="pressed" from="MarginContainer/Control/VBoxOptions/Options" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/MainMenu" to="." method="_on_main_menu_pressed"]

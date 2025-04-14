@@ -3,6 +3,8 @@ extends Control
 @onready var btn_play: Button = $MarginContainer/Control/VBoxContainer/PlayButton
 @onready var btn_exit: Button = $MarginContainer/Control/VBoxContainer/ExitButton
 
+@onready var options_layer: CanvasLayer = $OptionsLayer
+
 
 func _ready() -> void:
 	# needed for gamepads to work
@@ -35,3 +37,7 @@ func _on_ExitButton_pressed() -> void:
 		await transitions.anim.animation_finished
 		await get_tree().create_timer(0.3).timeout
 	get_tree().quit()
+
+
+func _on_options_button_pressed() -> void:
+	options_layer.visible = true
