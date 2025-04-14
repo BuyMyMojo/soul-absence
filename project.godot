@@ -49,6 +49,10 @@ folder_colors={
 "res://Scenes/": "blue"
 }
 
+[gui]
+
+theme/custom="uid://ducfept6pmkkm"
+
 [input]
 
 debug_restart_game={
