@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=3 uid="uid://prnhs6jbi2y5"]
+
+[ext_resource type="Texture2D" uid="uid://wgw88tinig5v" path="res://Assets/sprites/icon.svg" id="1_8x0qq"]
+[ext_resource type="Texture2D" uid="uid://dtwpm3uclaspj" path="res://Assets/sprites/icon.png" id="2_qvykp"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_qvykp"]
+vertices = PackedVector2Array(56, 55, 1207, 59, 1203, 85, 527.422, 74.6562, 1198, 625, 1199, 673, 104, 663, 146, 642, 122, 498, 154, 514, 1189, 498, 1214, 515, 1209, 407, 1176, 427, 124, 402, 96, 419, 109, 267, 135, 284, 1180, 282, 1206, 299, 1190, 209, 1170, 222, 120, 182, 96, 198, 93, 68, 517, 144, 440, 144, 435.273, 73.2422)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(0, 2, 3), PackedInt32Array(4, 5, 6), PackedInt32Array(7, 4, 6), PackedInt32Array(7, 6, 8), PackedInt32Array(9, 7, 8), PackedInt32Array(9, 8, 10), PackedInt32Array(11, 9, 10), PackedInt32Array(12, 11, 10), PackedInt32Array(12, 10, 13), PackedInt32Array(14, 12, 13), PackedInt32Array(14, 13, 15), PackedInt32Array(14, 15, 16), PackedInt32Array(17, 14, 16), PackedInt32Array(17, 16, 18), PackedInt32Array(19, 17, 18), PackedInt32Array(20, 19, 18), PackedInt32Array(20, 18, 21), PackedInt32Array(22, 20, 21), PackedInt32Array(22, 21, 23), PackedInt32Array(22, 23, 0), PackedInt32Array(24, 22, 0), PackedInt32Array(25, 26, 27), PackedInt32Array(3, 25, 27), PackedInt32Array(0, 3, 27), PackedInt32Array(0, 27, 24)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(56, 55, 1207, 59, 1203, 85, 527.42, 74.6533, 517, 144, 440, 144, 435.274, 73.242, 93, 68, 120, 182, 1190, 209, 1206, 299, 135, 284, 124, 402, 1209, 407, 1214, 515, 154, 514, 146, 642, 1198, 625, 1199, 673, 104, 663, 122, 498, 1189, 498, 1176, 427, 96, 419, 109, 267, 1180, 282, 1170, 222, 96, 198)])
+sample_partition_type = 1
+parsed_geometry_type = 1
+agent_radius = 0.0
+
+[sub_resource type="GDScript" id="GDScript_8x0qq"]
+resource_name = "TestPathing"
+script/source = "extends CharacterBody2D
+
+@export var move_speed: float = 200.0
+@export var target_marker: Marker2D
+
+@onready var move_target_position: Vector2 = target_marker.global_position
+
+@onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
+
+func _ready() -> void:
+	navigation_agent.path_desired_distance = 4.0 # Must be within 1px of the given path
+	navigation_agent.target_desired_distance = 4.0 # Must be within 1px to have reached target
+	
+	actor_setup.call_deferred() # Don't pcause while waiting for the frame to process
+
+func actor_setup() -> void:
+	await get_tree().physics_frame # Wait a single frame for nav stuff to be ready
+	
+	set_movement_target(move_target_position)
+
+func set_movement_target(movement_target: Vector2) -> void:
+	navigation_agent.target_position = movement_target
+
+# Handle it in normal process since we aren't using any physics for the actor
+func _process(delta: float) -> void:
+	if navigation_agent.is_navigation_finished():
+		return # Reached destination!
+	
+	var current_pos: Vector2 = global_position
+	var next_path_position: Vector2 = navigation_agent.get_next_path_position()
+	
+	global_position = current_pos + (current_pos.direction_to(next_path_position) * move_speed * delta)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p4xig"]
+radius = 13.1529
+
+[node name="2dPathfindingTest" type="Node2D"]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_qvykp")
+
+[node name="Polygon2D" type="Polygon2D" parent="NavigationRegion2D"]
+antialiased = true
+polygon = PackedVector2Array(1237, 48, 33, 42, 80, 210, 1152, 234, 1160, 275, 80, 248, 74, 434, 1152, 448, 1153, 490, 69, 476, 60, 692, 1210, 692, 1234, 607, 211, 619, 201, 530, 1237, 536, 1229, 374, 156, 381, 157, 297, 1224, 314, 1219, 187, 138, 167, 126, 77, 1222, 97)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1175, 650)
+scale = Vector2(0.535928, 0.535928)
+texture = ExtResource("2_qvykp")
+
+[node name="Marker2D" type="Marker2D" parent="Sprite2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." node_paths=PackedStringArray("target_marker")]
+position = Vector2(1190, 71)
+motion_mode = 1
+script = SubResource("GDScript_8x0qq")
+move_speed = 500.0
+target_marker = NodePath("../Sprite2D/Marker2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CircleShape2D_p4xig")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="CharacterBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+scale = Vector2(0.155012, 0.155012)
+texture = ExtResource("1_8x0qq")
