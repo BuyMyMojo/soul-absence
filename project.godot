@@ -14,9 +14,17 @@ config/name="Godot Wild Jam 80"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="uid://wgw88tinig5v"
 
-[debug]
+[audio]
 
-gdscript/warnings/untyped_declaration=2
+buses/default_bus_layout="uid://055kpm62vfsd"
+
+[autoload]
+
+Game="*res://addons/ggt-core/game.gd"
+Transitions="*res://addons/ggt-core/transitions/transitions.tscn"
+Scenes="*res://addons/ggt-core/scenes/scenes.gd"
+Utils="*res://addons/ggt-core/utils/utils.gd"
+DebugShortcuts="*res://addons/ggt-debug-shortcuts/autoload/debug_shortcuts.tscn"
 
 [display]
 
@@ -28,6 +36,10 @@ window/size/resizable=false
 
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/ggt-core/plugin.cfg", "res://addons/ggt-debug-shortcuts/plugin.cfg")
 
 [file_customization]
 
