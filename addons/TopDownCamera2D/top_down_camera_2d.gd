@@ -89,6 +89,10 @@ func _process(delta: float) -> void:
 
 	target_position += zoom_offset
 	
+	#   H  H   EEEE  Y   Y
+	#   HHHH   EE      Y
+	#   H  H   EEEE    Y
+	# Boundary origin must be here right?
 	if use_boundaries:
 			var viewport_size := get_viewport_rect().size
 			var effective_boundary_x := boundary_X - (viewport_size.x / (2 * camera.zoom.x))
