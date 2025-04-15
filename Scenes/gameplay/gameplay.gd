@@ -23,5 +23,7 @@ func start():
 
 func _process(delta):
 	elapsed += delta
-	sprite_2d.position.x = Game.size.x / 2 + 150 * sin(2 * 0.4 * PI * elapsed)
-	sprite_2d.position.y = Game.size.y / 2 + 100 * sin(2 * 0.2 * PI * elapsed)
+	sprite_2d.position.x = 0 + 150 * sin(2 * 0.4 * PI * elapsed)
+	sprite_2d.position.y = 0 + 100 * sin(2 * 0.2 * PI * elapsed)
+#Game.size.x / 2
+#Game.size.y / 2
