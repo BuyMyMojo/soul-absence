@@ -12,4 +12,6 @@ func _toggle_debug_mode() -> String:
 	else:
 		debug_mode = true
 	
+	SignalBus.debug_mode_changed.emit()
+	
 	return("Debug mode is now " + ("True" if debug_mode else "False"))

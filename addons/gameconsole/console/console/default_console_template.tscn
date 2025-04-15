@@ -1,11 +1,11 @@
 [gd_scene load_steps=8 format=3 uid="uid://c71do5a646sh0"]
 
-[ext_resource type="Script" path="res://addons/gameconsole/console/console/console_template.gd" id="1_wfkix"]
-[ext_resource type="Script" path="res://addons/gameconsole/console/console/command_enter.gd" id="2_1bnin"]
-[ext_resource type="Script" path="res://addons/gameconsole/console/autocompletion/autocomplete_service.gd" id="2_5ui7n"]
-[ext_resource type="Script" path="res://addons/gameconsole/console/console/command_send_button.gd" id="2_p027c"]
-[ext_resource type="Script" path="res://addons/gameconsole/console/console/console_output.gd" id="3_m4yog"]
-[ext_resource type="Script" path="res://addons/gameconsole/console/console/autocomplete_label.gd" id="4_jxlgx"]
+[ext_resource type="Script" uid="uid://bxfm41yaq3ft3" path="res://addons/gameconsole/console/console/console_template.gd" id="1_wfkix"]
+[ext_resource type="Script" uid="uid://ck1w3k0qbe6q5" path="res://addons/gameconsole/console/console/command_enter.gd" id="2_1bnin"]
+[ext_resource type="Script" uid="uid://b2cdyjnyvhadi" path="res://addons/gameconsole/console/autocompletion/autocomplete_service.gd" id="2_5ui7n"]
+[ext_resource type="Script" uid="uid://p748bensecya" path="res://addons/gameconsole/console/console/command_send_button.gd" id="2_p027c"]
+[ext_resource type="Script" uid="uid://cf3lmy4q7h5f2" path="res://addons/gameconsole/console/console/console_output.gd" id="3_m4yog"]
+[ext_resource type="Script" uid="uid://r2osm5l24kk0" path="res://addons/gameconsole/console/console/autocomplete_label.gd" id="4_jxlgx"]
 
 [sub_resource type="Resource" id="Resource_vkyqv"]
 script = ExtResource("2_5ui7n")
@@ -14,10 +14,10 @@ script = ExtResource("2_5ui7n")
 process_mode = 3
 layer = 20
 script = ExtResource("1_wfkix")
-autocomplete_service = SubResource("Resource_vkyqv")
 console_content_output = NodePath("PanelContainer/MarginContainer/VBoxContainer/ConsoleOutput")
 console_input = NodePath("PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ConsoleInput")
 console_send_button = NodePath("PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ConsoleSendButton")
+autocomplete_service = SubResource("Resource_vkyqv")
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 anchors_preset = 10
@@ -84,8 +84,8 @@ script = ExtResource("4_jxlgx")
 [connection signal="output_append" from="." to="PanelContainer/MarginContainer/VBoxContainer/ConsoleOutput" method="append_bbcode_text"]
 [connection signal="set_input" from="." to="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ConsoleInput" method="autocomplete_accepted"]
 [connection signal="meta_clicked" from="PanelContainer/MarginContainer/VBoxContainer/ConsoleOutput" to="." method="url_requested"]
-[connection signal="text_changed" from="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ConsoleInput" to="." method="autocomplete_requested"]
 [connection signal="text_changed" from="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ConsoleInput" to="." method="check_if_is_valid_command"]
+[connection signal="text_changed" from="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ConsoleInput" to="." method="autocomplete_requested"]
 [connection signal="text_changed" from="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ConsoleInput" to="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/ConsoleAutocomplete" method="text_updated"]
 [connection signal="text_submitted" from="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ConsoleInput" to="." method="request_command"]
 [connection signal="autocomplete_accepted" from="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/ConsoleAutocomplete" to="PanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ConsoleInput" method="autocomplete_accepted"]

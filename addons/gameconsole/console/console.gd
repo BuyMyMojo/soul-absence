@@ -23,7 +23,7 @@ var _last_state: bool = false
 
 var _stored_console_content: String = ""
 var _console_key: int = KEY_QUOTELEFT
-var _first_time_open: bool = true
+var _first_time_open: bool = false
 var _console_information := {
 	"name": "Game Console",
 	"authors": "Xanatos",

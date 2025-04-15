@@ -28,6 +28,7 @@ Scenes="*res://addons/ggt-core/scenes/scenes.gd"
 Utils="*res://addons/ggt-core/utils/utils.gd"
 DebugShortcuts="*res://addons/ggt-debug-shortcuts/autoload/debug_shortcuts.tscn"
 Console="*res://addons/gameconsole/console/console.gd"
+SignalBus="*res://Scripts/signal_bus.gd"
 Global="*res://Scripts/global.gd"
 
 [display]
