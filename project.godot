@@ -39,13 +39,12 @@ window/size/resizable=false
 
 [editor]
 
-movie_writer/mjpeg_quality=0.99
-version_control/plugin_name="GitPlugin"
-version_control/autoload_on_startup=true
+movie_writer/mjpeg_quality=0.98
+movie_writer/movie_file="res://Movies/movie.avi"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/TopDownCamera2D/plugin.cfg", "res://addons/gameconsole/plugin.cfg", "res://addons/ggt-core/plugin.cfg", "res://addons/ggt-debug-shortcuts/plugin.cfg")
+enabled=PackedStringArray("res://addons/TopDownCamera2D/plugin.cfg", "res://addons/gameconsole/plugin.cfg", "res://addons/ggt-core/plugin.cfg", "res://addons/ggt-debug-shortcuts/plugin.cfg", "res://addons/gwj_accessibility_scripts/plugin.cfg", "res://addons/script-ide/plugin.cfg")
 
 [file_customization]
 

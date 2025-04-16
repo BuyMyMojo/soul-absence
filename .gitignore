@@ -16,8 +16,4 @@ builds/**/*
 # OSX 
 .DS_Store
 
-# User plugins
-addons/autoscreenshot/
-addons/script-ide/
-
 Movies/
