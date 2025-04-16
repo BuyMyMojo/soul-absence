@@ -13,7 +13,7 @@ func debug_visuals() -> void:
 	if Global.debug_mode:
 		if !debug_sprite:
 			debug_sprite = Sprite2D.new()
-			debug_sprite.texture = preload("res://Assets/sprites/icon.png")
+			debug_sprite.texture = preload("res://Assets/sprites/DEBUG_NavPoint.png")
 			add_child(debug_sprite)
 	else:
 		if debug_sprite:
