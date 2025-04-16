@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=6 format=3 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
 [ext_resource type="Texture2D" uid="uid://wgw88tinig5v" path="res://Assets/sprites/icon.svg" id="2_tmsds"]
 [ext_resource type="Script" uid="uid://bhgboyg8ipyan" path="res://addons/TopDownCamera2D/top_down_camera_2d.gd" id="4_1f1us"]
 [ext_resource type="Script" uid="uid://b83omkj4aqsph" path="res://Scenes/gameplay/gameplay.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://cu4yig4opf6xt" path="res://Scenes/ui/ui.tscn" id="5_y31l6"]
 
 [node name="Gameplay" type="Node"]
 script = ExtResource("5")
@@ -44,23 +45,18 @@ visible = false
 
 [node name="PossibleEventNodes" type="Node2D" parent="."]
 
-[node name="House" type="Sprite2D" parent="PossibleEventNodes"]
-position = Vector2(204, 232)
-texture = ExtResource("2_tmsds")
-
-[node name="Cuddy" type="Sprite2D" parent="PossibleEventNodes"]
-position = Vector2(-367, -188)
-texture = ExtResource("2_tmsds")
-
-[node name="Wilson" type="Sprite2D" parent="PossibleEventNodes"]
-position = Vector2(483, -267)
-texture = ExtResource("2_tmsds")
-
 [node name="Timers" type="Node" parent="."]
 
 [node name="RandomEventTimer" type="Timer" parent="Timers"]
 
 [node name="PopulationStatusUpdateTimer" type="Timer" parent="Timers"]
+
+[node name="UI" parent="." instance=ExtResource("5_y31l6")]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -640.0
+offset_bottom = -360.0
+mouse_filter = 1
 
 [connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]
 [connection signal="timeout" from="Timers/PopulationStatusUpdateTimer" to="." method="_on_population_status_update_timer_timeout"]
