@@ -19,7 +19,10 @@ boundary_X = 1600.0
 boundary_Y = 900.0
 metadata/_custom_type_script = "uid://bhgboyg8ipyan"
 
+[node name="EventPins" type="Node2D" parent="."]
+
 [node name="TemporaryBackground" type="ColorRect" parent="."]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,7 +36,31 @@ mouse_filter = 2
 color = Color(0.625597, 0.625597, 0.625597, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
 texture = ExtResource("2_tmsds")
 
 [node name="PauseLayer" parent="." instance=ExtResource("2")]
 visible = false
+
+[node name="PossibleEventNodes" type="Node2D" parent="."]
+
+[node name="House" type="Sprite2D" parent="PossibleEventNodes"]
+position = Vector2(204, 232)
+texture = ExtResource("2_tmsds")
+
+[node name="Cuddy" type="Sprite2D" parent="PossibleEventNodes"]
+position = Vector2(-367, -188)
+texture = ExtResource("2_tmsds")
+
+[node name="Wilson" type="Sprite2D" parent="PossibleEventNodes"]
+position = Vector2(483, -267)
+texture = ExtResource("2_tmsds")
+
+[node name="Timers" type="Node" parent="."]
+
+[node name="RandomEventTimer" type="Timer" parent="Timers"]
+
+[node name="PopulationStatusUpdateTimer" type="Timer" parent="Timers"]
+
+[connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]
+[connection signal="timeout" from="Timers/PopulationStatusUpdateTimer" to="." method="_on_population_status_update_timer_timeout"]

@@ -4,6 +4,7 @@ var debug_mode: bool = true
 var rng := RandomNumberGenerator.new()
 
 var current_money: int = 0
+var population_total: int = 150
 var people_cured: int = 0
 var people_sick: int = 0
 var available_units: int = 0
