@@ -1,7 +1,14 @@
 extends Node
 
 var debug_mode: bool = true
+var rng := RandomNumberGenerator.new()
 
+var current_money: int = 0
+var people_cured: int = 0
+var people_sick: int = 0
+var available_units: int = 0
+
+enum UnitType {DOCTOR, PRIEST}
 
 func _init() -> void:
 	Console.register_custom_command("debug", _toggle_debug_mode)
