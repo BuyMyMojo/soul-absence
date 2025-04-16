@@ -12,6 +12,18 @@ enum UnitType {DOCTOR, PRIEST}
 
 func _init() -> void:
 	Console.register_custom_command("debug", _toggle_debug_mode)
+	Console.register_custom_command("spawn_doctor", _spawn_unit)
+
+
+
+
+
+
+
+
+
+
+# === DEBUC CONSOLE STUFF ===
 
 func _toggle_debug_mode() -> String:
 	if debug_mode:
@@ -22,3 +34,8 @@ func _toggle_debug_mode() -> String:
 	SignalBus.debug_mode_changed.emit()
 	
 	return("Debug mode is now " + ("True" if debug_mode else "False"))
+
+func _spawn_unit() -> String:
+	SignalBus.spawn_unit_request.emit(UnitType.DOCTOR)
+	
+	return("Spawning doctor")

@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bbjt5vx2vcdo"]
+[gd_scene load_steps=6 format=3 uid="uid://bbjt5vx2vcdo"]
 
 [ext_resource type="Script" uid="uid://7pp7nxmr0c54" path="res://Scripts/nav_point.gd" id="1_81cib"]
 [ext_resource type="Texture2D" uid="uid://wgw88tinig5v" path="res://Assets/sprites/icon.svg" id="2_gf1u0"]
+[ext_resource type="Script" uid="uid://clkpn8v3v40b8" path="res://Scripts/unit_manager.gd" id="3_gb3au"]
 
 [sub_resource type="GDScript" id="GDScript_gf1u0"]
 resource_name = "TestNav"
@@ -129,6 +130,8 @@ connections = [null]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="Sprite2D" type="Sprite2D" parent="." node_paths=PackedStringArray("nav_point_container", "start_point", "target")]
+process_mode = 4
+visible = false
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_gf1u0")
 script = SubResource("GDScript_gf1u0")
@@ -138,3 +141,8 @@ target = NodePath("../NavPoints/NavPoint7")
 
 [node name="Line2D" type="Line2D" parent="."]
 width_curve = SubResource("Curve_gf1u0")
+
+[node name="UnitManager" type="Node2D" parent="." node_paths=PackedStringArray("nav_point_container")]
+script = ExtResource("3_gb3au")
+nav_point_container = NodePath("../NavPoints")
+metadata/_custom_type_script = "uid://clkpn8v3v40b8"
