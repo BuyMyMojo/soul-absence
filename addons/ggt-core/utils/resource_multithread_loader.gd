@@ -15,7 +15,13 @@ func load_resource(path):
 	if ResourceLoader.has_cached(path):
 		return ResourceLoader.load(path)
 	else:
-		var state = thread.start(Callable(self, "_thread_load").bind(path))
+		var state
+		# If exported for the web we don't wanna thread, this may cause issues but we ball
+		if OS.get_name() == "Web":
+			state = _thread_load(path)
+		else:
+			state = thread.start(Callable(self, "_thread_load").bind(path))
+		
 		if state != OK:
 			push_error("Error while starting thread: " + str(state))
 
