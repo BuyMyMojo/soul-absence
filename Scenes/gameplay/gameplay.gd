@@ -11,7 +11,7 @@ var elapsed = 0
 
 @onready var possible_event_nodes: Node2D = $PossibleEventNodes
 
-const START_TIMER_WAIT_TIME: float = 10.0 #should be 10.0
+const START_TIMER_WAIT_TIME: float = 2.0 #should be 10.0
 #endregion
 
 # `pre_start()` is called when a scene is loaded.
@@ -44,7 +44,7 @@ func _process(delta):
 
 func random_house_select() -> Node2D:
 	var random_index = randi() % possible_event_nodes.get_child_count()
-	print(random_index)
+	#print(random_index)
 	return possible_event_nodes.get_child(random_index)
 
 func _on_random_event_timer_timeout() -> void:
@@ -58,7 +58,15 @@ func _on_random_event_timer_timeout() -> void:
 	# House selected for random event
 	var selected_house: Node2D = random_house_select()
 	
-	#selected_house.modulate = Color(randf(),randf(),randf())
+	# Make sure it is a valid node
+	while !selected_house.has_method("get_has_event"):
+		selected_house = random_house_select()
+	
+	while selected_house.get_has_event():
+		selected_house = random_house_select()
+	
+	selected_house.trigger_event()
+	
 	#print("Selected: " + str(selected_house.name))
 	
 

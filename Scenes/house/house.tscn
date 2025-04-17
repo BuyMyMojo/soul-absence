@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://cwxtebv520vtj"]
+
+[ext_resource type="Texture2D" uid="uid://wgw88tinig5v" path="res://Assets/sprites/icon.svg" id="1_uxphk"]
+
+[sub_resource type="GDScript" id="GDScript_uxphk"]
+script/source = "extends Sprite2D
+
+@onready var event_signal_ping: Area2D = $EventSignalPing
+var has_event: bool = false
+
+func _ready() -> void:
+	event_signal_ping.visible = false
+
+func get_has_event() -> bool:
+	return has_event
+
+func trigger_event():
+	event_signal_ping.visible = true
+	has_event = true
+
+func _on_event_signal_ping_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event.is_action_pressed(\"interact\"):
+		event_signal_ping.visible = false
+		has_event = false
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uxphk"]
+size = Vector2(30, 88)
+
+[node name="House" type="Sprite2D"]
+texture = ExtResource("1_uxphk")
+script = SubResource("GDScript_uxphk")
+
+[node name="EventSignalPing" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EventSignalPing"]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_uxphk")
+
+[node name="EventSignalSprite" type="Sprite2D" parent="EventSignalPing"]
+modulate = Color(1, 0.397701, 0.329255, 1)
+position = Vector2(0, -64)
+scale = Vector2(0.226563, 0.6875)
+texture = ExtResource("1_uxphk")
+
+[connection signal="input_event" from="EventSignalPing" to="." method="_on_event_signal_ping_input_event"]
