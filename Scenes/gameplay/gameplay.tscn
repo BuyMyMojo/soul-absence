@@ -1,4 +1,5 @@
 [gd_scene load_steps=13 format=3 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=6 format=3 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://chise44bjuof6" path="res://Scenes/houses/noble_house.tscn" id="4_1f1h4"]
@@ -12,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://c8ddgtyra7np7" path="res://Scenes/houses/peasant_block_1_flipped.tscn" id="8_cgywe"]
 [ext_resource type="Texture2D" uid="uid://t7plj7wxdw7p" path="res://Assets/sprites/town_assets/vertical_wall.png" id="11_7ogvl"]
 [ext_resource type="Texture2D" uid="uid://cflqatn1l7xa4" path="res://Assets/sprites/town_assets/gate_wall.png" id="12_7h54k"]
+[ext_resource type="PackedScene" uid="uid://cu4yig4opf6xt" path="res://Scenes/ui/ui.tscn" id="5_y31l6"]
 
 [node name="Gameplay" type="Node"]
 script = ExtResource("5")
@@ -29,6 +31,8 @@ metadata/_custom_type_script = "uid://bhgboyg8ipyan"
 
 [node name="PauseLayer" parent="." instance=ExtResource("2")]
 visible = false
+
+[node name="PossibleEventNodes" type="Node2D" parent="."]
 
 [node name="Timers" type="Node" parent="."]
 
@@ -194,6 +198,11 @@ texture = ExtResource("4_yl1gb")
 position = Vector2(-96, 1654.25)
 scale = Vector2(1.45046, 1.45046)
 texture = ExtResource("12_7h54k")
+[node name="UI" parent="." instance=ExtResource("5_y31l6")]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -640.0
+offset_bottom = -360.0
 
 [connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]
 [connection signal="timeout" from="Timers/PopulationStatusUpdateTimer" to="." method="_on_population_status_update_timer_timeout"]

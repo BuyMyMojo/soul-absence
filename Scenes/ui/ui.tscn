@@ -1,0 +1,142 @@
+[gd_scene load_steps=3 format=3 uid="uid://cu4yig4opf6xt"]
+
+[ext_resource type="Theme" uid="uid://ducfept6pmkkm" path="res://Resources/theme/theme-main.tres" id="1_5ldll"]
+[ext_resource type="Script" uid="uid://di6b0xk7def1x" path="res://Scenes/ui/ui.gd" id="1_oak0x"]
+
+[node name="UI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_oak0x")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Metrics" type="HBoxContainer" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -416.0
+offset_bottom = 100.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 36
+alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Metrics"]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Metrics/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Sick"
+horizontal_alignment = 1
+
+[node name="SickPeople" type="ProgressBar" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 32)
+layout_mode = 2
+theme = ExtResource("1_5ldll")
+step = 1.0
+value = 50.0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = "Cured"
+horizontal_alignment = 1
+
+[node name="CuredPeople" type="ProgressBar" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 32)
+layout_mode = 2
+theme = ExtResource("1_5ldll")
+step = 1.0
+value = 50.0
+
+[node name="MoneyVbox" type="VBoxContainer" parent="CanvasLayer/Metrics"]
+layout_mode = 2
+
+[node name="MoneyLabel" type="Label" parent="CanvasLayer/Metrics/MoneyVbox"]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme = ExtResource("1_5ldll")
+text = "MONEY"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="MoneyCounter" type="Label" parent="CanvasLayer/Metrics/MoneyVbox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme = ExtResource("1_5ldll")
+text = "[num]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Metrics"]
+layout_mode = 2
+
+[node name="AvailableDoctorsPriestsCounters" type="HBoxContainer" parent="CanvasLayer"]
+custom_minimum_size = Vector2(0, 100)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 36
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/AvailableDoctorsPriestsCounters"]
+layout_mode = 2
+
+[node name="Doctors" type="VBoxContainer" parent="CanvasLayer/AvailableDoctorsPriestsCounters"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/AvailableDoctorsPriestsCounters/Doctors"]
+layout_mode = 2
+text = "Doctors"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="DoctorCounter" type="Label" parent="CanvasLayer/AvailableDoctorsPriestsCounters/Doctors"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[num]"
+horizontal_alignment = 1
+
+[node name="Priests" type="VBoxContainer" parent="CanvasLayer/AvailableDoctorsPriestsCounters"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/AvailableDoctorsPriestsCounters/Priests"]
+layout_mode = 2
+text = "Priests"
+horizontal_alignment = 1
+
+[node name="PriestCounter" type="Label" parent="CanvasLayer/AvailableDoctorsPriestsCounters/Priests"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[num]"
+horizontal_alignment = 1
+
+[node name="DialogueContainer" type="Control" parent="CanvasLayer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 192)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 4
