@@ -1,8 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=13 format=3 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://chise44bjuof6" path="res://Scenes/houses/noble_house.tscn" id="4_1f1h4"]
 [ext_resource type="Script" uid="uid://bhgboyg8ipyan" path="res://addons/TopDownCamera2D/top_down_camera_2d.gd" id="4_1f1us"]
+[ext_resource type="Texture2D" uid="uid://s1xbs2m0k5ld" path="res://Assets/sprites/town_assets/horizontal_wall.png" id="4_yl1gb"]
 [ext_resource type="Script" uid="uid://b83omkj4aqsph" path="res://Scenes/gameplay/gameplay.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://qgdl3y7erkxf" path="res://Scenes/houses/peasant_block_1.tscn" id="5_31yuw"]
+[ext_resource type="Texture2D" uid="uid://cdtwj6hhfnndb" path="res://Assets/sprites/town_assets/church.png" id="5_qhov8"]
+[ext_resource type="PackedScene" uid="uid://dp3cqhq2flqft" path="res://Scenes/houses/peasant_block_2.tscn" id="6_n5exm"]
+[ext_resource type="PackedScene" uid="uid://cuoex3pjbvpv6" path="res://Scenes/houses/peasant_block_2_flipped.tscn" id="7_n5exm"]
+[ext_resource type="PackedScene" uid="uid://c8ddgtyra7np7" path="res://Scenes/houses/peasant_block_1_flipped.tscn" id="8_cgywe"]
+[ext_resource type="Texture2D" uid="uid://t7plj7wxdw7p" path="res://Assets/sprites/town_assets/vertical_wall.png" id="11_7ogvl"]
+[ext_resource type="Texture2D" uid="uid://cflqatn1l7xa4" path="res://Assets/sprites/town_assets/gate_wall.png" id="12_7h54k"]
 
 [node name="Gameplay" type="Node"]
 script = ExtResource("5")
@@ -14,8 +23,8 @@ zoom_out_input = "zoom_out"
 zoom_follow_cursor = false
 zoom_factor = 0.07
 use_boundaries = true
-boundary_X = 1600.0
-boundary_Y = 900.0
+boundary_X = 3600.0
+boundary_Y = 2400.0
 metadata/_custom_type_script = "uid://bhgboyg8ipyan"
 
 [node name="PauseLayer" parent="." instance=ExtResource("2")]
@@ -29,8 +38,162 @@ visible = false
 
 [node name="Map" type="Node2D" parent="."]
 
+[node name="Walls2" type="Node2D" parent="Map"]
+
+[node name="HorizontalWall9" type="Sprite2D" parent="Map/Walls2"]
+position = Vector2(53.5, -2261)
+scale = Vector2(1.02552, 1)
+texture = ExtResource("4_yl1gb")
+
+[node name="HorizontalWall5" type="Sprite2D" parent="Map/Walls2"]
+position = Vector2(-2720, -2252)
+texture = ExtResource("4_yl1gb")
+
+[node name="HorizontalWall6" type="Sprite2D" parent="Map/Walls2"]
+position = Vector2(-1348, -2261)
+texture = ExtResource("4_yl1gb")
+
+[node name="HorizontalWall7" type="Sprite2D" parent="Map/Walls2"]
+position = Vector2(1449, -2276)
+texture = ExtResource("4_yl1gb")
+
+[node name="HorizontalWall8" type="Sprite2D" parent="Map/Walls2"]
+position = Vector2(2821, -2285)
+texture = ExtResource("4_yl1gb")
+
 [node name="PossibleEventNodes" type="Node2D" parent="Map"]
 unique_name_in_owner = true
+
+[node name="Church" type="Sprite2D" parent="Map/PossibleEventNodes"]
+position = Vector2(54, -1501)
+texture = ExtResource("5_qhov8")
+
+[node name="PeasantBlock3" parent="Map/PossibleEventNodes" instance=ExtResource("6_n5exm")]
+position = Vector2(934, 226)
+
+[node name="PeasantBlock4" parent="Map/PossibleEventNodes" instance=ExtResource("6_n5exm")]
+position = Vector2(2718, -1518)
+
+[node name="PeasantBlock12" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
+position = Vector2(-2277, 1123)
+
+[node name="PeasantBlock5" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
+position = Vector2(-1003, -578)
+
+[node name="PeasantBlock6" parent="Map/PossibleEventNodes" instance=ExtResource("6_n5exm")]
+position = Vector2(-928, 191)
+
+[node name="PeasantBlock7" parent="Map/PossibleEventNodes" instance=ExtResource("6_n5exm")]
+position = Vector2(-2435, -603)
+
+[node name="PeasantBlock1" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
+position = Vector2(2355, 273)
+
+[node name="PeasantBlock2Flipped" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
+position = Vector2(-875, 1096)
+
+[node name="PeasantBlock2Flipped3" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
+position = Vector2(968, -586)
+
+[node name="PeasantBlock2Flipped4" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
+position = Vector2(-2691, -1501)
+
+[node name="PeasantBlock2Flipped2" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
+position = Vector2(2351, 1066)
+
+[node name="PeasantBlock8" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
+position = Vector2(1153, 1072)
+
+[node name="PeasantBlock9" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
+position = Vector2(-2119, 275)
+
+[node name="PeasantBlock10" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
+position = Vector2(2258, -525)
+
+[node name="NobleHouse3" parent="Map/PossibleEventNodes" instance=ExtResource("4_1f1h4")]
+position = Vector2(-1162, -1635)
+
+[node name="NobleHouse" parent="Map/PossibleEventNodes" instance=ExtResource("4_1f1h4")]
+position = Vector2(1325, -1692)
+
+[node name="Walls" type="Node2D" parent="Map"]
+
+[node name="VerticalWall12" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(-3481, -2052)
+rotation = -0.0466016
+texture = ExtResource("11_7ogvl")
+
+[node name="VerticalWall8" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(-3473.89, -1444.86)
+rotation = -0.0466016
+texture = ExtResource("11_7ogvl")
+
+[node name="VerticalWall9" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(-3473.89, -782.865)
+rotation = -0.0466016
+texture = ExtResource("11_7ogvl")
+
+[node name="VerticalWall10" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(-3453.89, -64.865)
+rotation = -0.0466016
+texture = ExtResource("11_7ogvl")
+
+[node name="VerticalWall3" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(-3457.89, 663.135)
+texture = ExtResource("11_7ogvl")
+
+[node name="VerticalWall11" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(-3488.89, 1381.14)
+texture = ExtResource("11_7ogvl")
+
+[node name="HorizontalWall" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(-2742, 1825.25)
+texture = ExtResource("4_yl1gb")
+
+[node name="VerticalWall7" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(3453, -1615)
+rotation = -0.0466016
+texture = ExtResource("11_7ogvl")
+
+[node name="VerticalWall5" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(3453, -953)
+rotation = -0.0466016
+texture = ExtResource("11_7ogvl")
+
+[node name="VerticalWall6" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(3473, -235)
+rotation = -0.0466016
+texture = ExtResource("11_7ogvl")
+
+[node name="VerticalWall4" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(3473, -235)
+rotation = -0.0466016
+texture = ExtResource("11_7ogvl")
+
+[node name="VerticalWall2" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(3469, 493)
+texture = ExtResource("11_7ogvl")
+
+[node name="VerticalWall" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(3438, 1211)
+texture = ExtResource("11_7ogvl")
+
+[node name="HorizontalWall2" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(-1370, 1816.25)
+texture = ExtResource("4_yl1gb")
+
+[node name="HorizontalWall3" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(1427, 1801.25)
+texture = ExtResource("4_yl1gb")
+
+[node name="HorizontalWall4" type="Sprite2D" parent="Map/Walls"]
+position = Vector2(2799, 1792.25)
+texture = ExtResource("4_yl1gb")
+
+[node name="GateWall" type="Sprite2D" parent="."]
+position = Vector2(-96, 1654.25)
+scale = Vector2(1.45046, 1.45046)
+texture = ExtResource("12_7h54k")
 
 [connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]
 [connection signal="timeout" from="Timers/PopulationStatusUpdateTimer" to="." method="_on_population_status_update_timer_timeout"]
