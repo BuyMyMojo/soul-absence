@@ -103,6 +103,10 @@ drag={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="House"
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
