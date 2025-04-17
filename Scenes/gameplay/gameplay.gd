@@ -1,15 +1,10 @@
 extends Node
 
 #region Vars and consts
-var elapsed = 0
-
-@onready var sprite_2d: Sprite2D = $Sprite2D
-
 @onready var timers_node: Node = $Timers
 @onready var random_event_timer: Timer = $Timers/RandomEventTimer
-@onready var event_pins_node: Node2D = $EventPins
 
-@onready var possible_event_nodes: Node2D = $PossibleEventNodes
+@onready var possible_event_nodes: Node2D = %PossibleEventNodes
 
 const START_TIMER_WAIT_TIME: float = 2.0 #should be 10.0
 #endregion
@@ -23,7 +18,6 @@ func pre_start(params):
 		for key in params:
 			var val = params[key]
 			print("   ", key, " = ", val)
-	sprite_2d.position = Game.size / 2
 
 
 # `start()` is called after pre_start and after the graphic transition ends.
@@ -36,11 +30,7 @@ func _ready() -> void:
 	random_event_timer.start()
 
 func _process(delta):
-	elapsed += delta
-	sprite_2d.position.x = 0 + 150 * sin(2 * 0.4 * PI * elapsed)
-	sprite_2d.position.y = 0 + 100 * sin(2 * 0.2 * PI * elapsed)
-	#Game.size.x / 2
-	#Game.size.y / 2
+	pass
 
 func random_house_select() -> Node2D:
 	var random_index = randi() % possible_event_nodes.get_child_count()
