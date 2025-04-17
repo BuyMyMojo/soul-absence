@@ -1,13 +1,17 @@
-[gd_scene load_steps=5 format=3 uid="uid://barl4q1kugrmm"]
+[gd_scene load_steps=7 format=3 uid="uid://barl4q1kugrmm"]
 
 [ext_resource type="Script" uid="uid://do7kkb4ijqk5p" path="res://Scenes/gameplay/pause-layer/pause-layer.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="2_ja7s0"]
 [ext_resource type="Theme" uid="uid://ducfept6pmkkm" path="res://Resources/theme/theme-main.tres" id="3"]
+[ext_resource type="AudioStream" uid="uid://dvbk3bchhy270" path="res://Assets/sfx/select.wav" id="3_wbfxq"]
 [ext_resource type="Texture2D" uid="uid://byniue2cdd2yv" path="res://Scenes/gameplay/pause-layer/pause_button.png" id="4"]
 [ext_resource type="PackedScene" uid="uid://glhpumkx46qg" path="res://examples-from-addons/gwj_options_menu/scenes/options_menu_example.tscn" id="4_1i0yg"]
 
 [node name="PauseLayer" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("2")
+button_focus_sound = ExtResource("2_ja7s0")
+button_click_sound = ExtResource("3_wbfxq")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -109,7 +113,13 @@ color = Color(0, 0, 0, 0.705882)
 [node name="PauseMenuAudioPlayer" type="AudioStreamPlayer" parent="."]
 
 [connection signal="pressed" from="MarginContainer/Control/PauseButton" to="." method="_on_PauseButton_pressed"]
+[connection signal="focus_entered" from="MarginContainer/Control/VBoxOptions/Resume" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="MarginContainer/Control/VBoxOptions/Resume" to="." method="_on_buton_mouse_enter"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/Resume" to="." method="_on_Resume_pressed"]
+[connection signal="focus_entered" from="MarginContainer/Control/VBoxOptions/Options" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="MarginContainer/Control/VBoxOptions/Options" to="." method="_on_buton_mouse_enter"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/Options" to="." method="_on_options_button_pressed"]
+[connection signal="focus_entered" from="MarginContainer/Control/VBoxOptions/MainMenu" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="MarginContainer/Control/VBoxOptions/MainMenu" to="." method="_on_buton_mouse_enter"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="visibility_changed" from="OptionsLayer" to="." method="_on_options_layer_visibility_changed"]
