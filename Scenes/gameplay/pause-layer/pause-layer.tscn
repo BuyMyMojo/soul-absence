@@ -56,18 +56,25 @@ theme_override_constants/separation = 20
 
 [node name="Resume" type="LinkButton" parent="MarginContainer/Control/VBoxOptions"]
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../Options")
+focus_next = NodePath("../Options")
 focus_mode = 2
 mouse_filter = 1
 text = "RESUME"
 
 [node name="Options" type="LinkButton" parent="MarginContainer/Control/VBoxOptions"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../Resume")
+focus_neighbor_bottom = NodePath("../MainMenu")
+focus_next = NodePath("../MainMenu")
 focus_mode = 2
 mouse_filter = 1
 text = "OPTIONS"
 
 [node name="MainMenu" type="LinkButton" parent="MarginContainer/Control/VBoxOptions"]
 layout_mode = 2
+focus_neighbor_top = NodePath("../Options")
+focus_next = NodePath("../Resume")
 focus_mode = 2
 mouse_filter = 1
 text = "MAIN MENU"
@@ -99,7 +106,10 @@ color = Color(0, 0, 0, 0.705882)
 
 [node name="MarginContainer2" parent="OptionsLayer" instance=ExtResource("4_1i0yg")]
 
+[node name="PauseMenuAudioPlayer" type="AudioStreamPlayer" parent="."]
+
 [connection signal="pressed" from="MarginContainer/Control/PauseButton" to="." method="_on_PauseButton_pressed"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/Resume" to="." method="_on_Resume_pressed"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/Options" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="visibility_changed" from="OptionsLayer" to="." method="_on_options_layer_visibility_changed"]

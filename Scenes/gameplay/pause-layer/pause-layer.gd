@@ -10,7 +10,10 @@ extends CanvasLayer
 @onready var nodes_grp1 := [pause_button, label] # should be visible during gamemplay and hidden during pause
 @onready var nodes_grp2 := [pause_options, color_rect] # should be visible only in pause menu
 
+@onready var options_button: LinkButton = $MarginContainer/Control/VBoxOptions/Options
 @onready var options_layer: CanvasLayer = $OptionsLayer
+
+@onready var pause_menu_audio_player: AudioStreamPlayer = $PauseMenuAudioPlayer
 
 
 func _ready() -> void:
@@ -18,20 +21,22 @@ func _ready() -> void:
 
 
 func pause_show() -> void:
-	for n in nodes_grp1:
-		n.hide()
-	for n in nodes_grp2:
-		n.show()
+	show()
+	#for n in nodes_grp1:
+		#n.hide()
+	#for n in nodes_grp2:
+		#n.show()
 
 
 func pause_hide() -> void:
-	for n in nodes_grp1:
-		if n:
-			n.show()
-
-	for n in nodes_grp2:
-		if n:
-			n.hide()
+	#for n in nodes_grp1:
+		#if n:
+			#n.show()
+#
+	#for n in nodes_grp2:
+		#if n:
+			#n.hide()
+	hide()
 
 
 func _unhandled_input(event) -> void:
@@ -69,3 +74,9 @@ func _on_main_menu_pressed() -> void:
 
 func _on_options_button_pressed() -> void:
 	options_layer.visible = true
+
+
+func _on_options_layer_visibility_changed() -> void:
+	if !$OptionsLayer.visible:
+		await get_tree().create_timer(0.1).timeout # Doesn't work unless we wait for a sec?
+		options_button.grab_focus()
