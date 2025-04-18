@@ -4,6 +4,7 @@ class_name NavPoint
 
 @export var connections: Array[NavPoint]
 
+@export var debug_texture: Texture2D = preload("res://Assets/sprites/DEBUG_NavPoint.png")
 var debug_sprite: Sprite2D
 
 func _ready() -> void:
@@ -16,7 +17,7 @@ func debug_visuals() -> void:
 	if Global.debug_mode:
 		if !debug_sprite:
 			debug_sprite = Sprite2D.new()
-			debug_sprite.texture = preload("res://Assets/sprites/DEBUG_NavPoint.png")
+			debug_sprite.texture = debug_texture
 			add_child(debug_sprite)
 	else:
 		if debug_sprite:
