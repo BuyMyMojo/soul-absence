@@ -33,6 +33,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="PauseButton" type="TextureButton" parent="MarginContainer/Control"]
+visible = false
 layout_mode = 1
 offset_right = 42.0
 offset_bottom = 42.0
@@ -84,6 +85,7 @@ mouse_filter = 1
 text = "MAIN MENU"
 
 [node name="Label" type="Label" parent="MarginContainer/Control"]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
