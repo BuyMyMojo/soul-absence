@@ -1,6 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://c2gocuhw2o7py"]
+[gd_scene load_steps=8 format=3 uid="uid://c2gocuhw2o7py"]
 
+[ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="2_7g6em"]
 [ext_resource type="PackedScene" uid="uid://glhpumkx46qg" path="res://examples-from-addons/gwj_options_menu/scenes/options_menu_example.tscn" id="2_od2wv"]
+[ext_resource type="AudioStream" uid="uid://dvbk3bchhy270" path="res://Assets/sfx/select.wav" id="3_puqa6"]
 [ext_resource type="FontFile" uid="uid://da2t6lyf41wty" path="res://Assets/fonts/open-sans/open-sans-bold.ttf" id="4"]
 [ext_resource type="Script" uid="uid://dfnwymtygg1to" path="res://Scenes/menu/game_version.gd" id="4_3hod2"]
 [ext_resource type="Script" uid="uid://cvc42inud8fxx" path="res://Scenes/menu/menu.gd" id="5"]
@@ -14,6 +16,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5")
+button_focus_sound = ExtResource("2_7g6em")
+button_click_sound = ExtResource("3_puqa6")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 1
@@ -84,13 +88,14 @@ theme_override_constants/separation = 16
 [node name="PlayButton" type="Button" parent="MarginContainer/Control/VBoxContainer"]
 custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../ExitButton")
-focus_next = NodePath("../ExitButton")
+focus_neighbor_bottom = NodePath("../OptionsButton")
+focus_next = NodePath("../OptionsButton")
 text = "START"
 
 [node name="OptionsButton" type="Button" parent="MarginContainer/Control/VBoxContainer"]
 custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
+focus_neighbor_top = NodePath("../PlayButton")
 focus_neighbor_bottom = NodePath("../ExitButton")
 focus_next = NodePath("../ExitButton")
 text = "OPTIONS"
@@ -98,7 +103,7 @@ text = "OPTIONS"
 [node name="ExitButton" type="Button" parent="MarginContainer/Control/VBoxContainer"]
 custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
-focus_neighbor_top = NodePath("../PlayButton")
+focus_neighbor_top = NodePath("../OptionsButton")
 focus_previous = NodePath("../PlayButton")
 text = "EXIT"
 
@@ -174,6 +179,16 @@ theme_type_variation = &"LabelSmall"
 theme_override_colors/font_color = Color(0.886275, 0.87451, 0.87451, 1)
 text = "Raptor"
 
+[node name="MenuSFXPlayer" type="AudioStreamPlayer" parent="."]
+bus = &"SFX"
+
+[connection signal="visibility_changed" from="OptionsLayer" to="." method="_on_options_layer_visibility_changed"]
+[connection signal="focus_entered" from="MarginContainer/Control/VBoxContainer/PlayButton" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="MarginContainer/Control/VBoxContainer/PlayButton" to="." method="_on_buton_mouse_enter"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxContainer/PlayButton" to="." method="_on_PlayButton_pressed"]
+[connection signal="focus_entered" from="MarginContainer/Control/VBoxContainer/OptionsButton" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="MarginContainer/Control/VBoxContainer/OptionsButton" to="." method="_on_buton_mouse_enter"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="focus_entered" from="MarginContainer/Control/VBoxContainer/ExitButton" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="MarginContainer/Control/VBoxContainer/ExitButton" to="." method="_on_buton_mouse_enter"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxContainer/ExitButton" to="." method="_on_ExitButton_pressed"]

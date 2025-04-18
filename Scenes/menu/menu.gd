@@ -1,9 +1,15 @@
 extends Control
 
 @onready var btn_play: Button = $MarginContainer/Control/VBoxContainer/PlayButton
+@onready var options_button: Button = $MarginContainer/Control/VBoxContainer/OptionsButton
 @onready var btn_exit: Button = $MarginContainer/Control/VBoxContainer/ExitButton
 
 @onready var options_layer: CanvasLayer = $OptionsLayer
+
+@onready var menu_sfx_player: AudioStreamPlayer = $MenuSFXPlayer
+
+@export var button_focus_sound: AudioStream
+@export var button_click_sound: AudioStream
 
 
 func _ready() -> void:
@@ -14,6 +20,9 @@ func _ready() -> void:
 
 
 func _on_PlayButton_pressed() -> void:
+	play_button_click_sound()
+	await menu_sfx_player.finished
+	
 	var params := {
 		"show_progress_bar": true,
 		"a_number": 10,
@@ -28,6 +37,8 @@ func _on_PlayButton_pressed() -> void:
 
 
 func _on_ExitButton_pressed() -> void:
+	play_button_click_sound()
+	await menu_sfx_player.finished
 	# gently shutdown the game
 	var transitions := get_node_or_null("/root/Transitions")
 	if transitions:
@@ -40,4 +51,33 @@ func _on_ExitButton_pressed() -> void:
 
 
 func _on_options_button_pressed() -> void:
+	play_button_click_sound()
 	options_layer.visible = true
+
+var block_menu_sound: bool = true
+func _on_button_focused() -> void:
+	if block_menu_sound:
+		block_menu_sound = false
+	else:
+		play_button_focus_sound()
+
+func _on_buton_mouse_enter() -> void:
+	play_button_focus_sound()
+
+func play_button_focus_sound() -> void:
+	# Don't overwite button click sound while it's playing
+	if menu_sfx_player.stream == button_click_sound and menu_sfx_player.playing:
+		pass
+	else:
+		menu_sfx_player.stream = button_focus_sound
+		menu_sfx_player.play()
+
+func play_button_click_sound() -> void:
+	menu_sfx_player.stream = button_click_sound
+	menu_sfx_player.play()
+
+
+func _on_options_layer_visibility_changed() -> void:
+	if !$OptionsLayer.visible:
+		await get_tree().create_timer(0.1).timeout # Doesn't work unless we wait for a sec?
+		options_button.grab_focus()

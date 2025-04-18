@@ -1,12 +1,19 @@
-[gd_scene load_steps=8 format=3 uid="uid://glhpumkx46qg"]
+[gd_scene load_steps=15 format=3 uid="uid://glhpumkx46qg"]
 
 [ext_resource type="Script" uid="uid://q5u6ll3j24br" path="res://Scripts/options_menu.gd" id="1_065bb"]
 [ext_resource type="PackedScene" uid="uid://ce2r6mevl3dp2" path="res://addons/gwj_accessibility_scripts/options/rebindable_action.tscn" id="1_ee5m2"]
 [ext_resource type="FontFile" uid="uid://da2t6lyf41wty" path="res://Assets/fonts/open-sans/open-sans-bold.ttf" id="2_avw1f"]
 [ext_resource type="PackedScene" uid="uid://cxch7x2j3wv3p" path="res://addons/gwj_accessibility_scripts/options/volume_slider.tscn" id="2_vxtyn"]
-[ext_resource type="AudioStream" uid="uid://nb5bufmvmchf" path="res://examples-from-addons/gwj_options_menu/assets/feedback_sound.wav" id="3_vlk37"]
 [ext_resource type="PackedScene" uid="uid://cf00wkvfngqp2" path="res://addons/gwj_accessibility_scripts/options/mute_button.tscn" id="4_sokce"]
+[ext_resource type="AudioStream" uid="uid://bhnrews1wxh02" path="res://Assets/sfx/cough_male/cough_male_advanced03.wav" id="5_avw1f"]
 [ext_resource type="PackedScene" uid="uid://dh5kn8bfiy1wn" path="res://addons/gwj_accessibility_scripts/options/setting_slider.tscn" id="5_jc3wj"]
+[ext_resource type="Script" uid="uid://dj732cm3q0hhe" path="res://Scripts/volume_slider_random_audio.gd" id="6_lhsem"]
+[ext_resource type="AudioStream" uid="uid://djdls7gry35v3" path="res://Assets/sfx/cough_female/cough_female_advanced01.wav" id="7_hg4ey"]
+[ext_resource type="AudioStream" uid="uid://dgkiw40ewavra" path="res://Assets/sfx/cough_female/cough_female_dying01.wav" id="8_galyv"]
+[ext_resource type="AudioStream" uid="uid://bau3adrenygy4" path="res://Assets/sfx/cough_female/cough_female_sick01.wav" id="9_5idlf"]
+[ext_resource type="AudioStream" uid="uid://c37sgowobd70u" path="res://Assets/sfx/cough_male/cough_male_advanced01.wav" id="10_5cwfm"]
+[ext_resource type="AudioStream" uid="uid://bds5ldgkox4g6" path="res://Assets/sfx/cough_male/cough_male_dying01.wav" id="11_v58jt"]
+[ext_resource type="AudioStream" uid="uid://bkk8xqaorss3i" path="res://Assets/sfx/cough_male/cough_male_sick01.wav" id="12_f0tyn"]
 
 [node name="MarginContainer" type="CenterContainer"]
 anchors_preset = 15
@@ -111,7 +118,9 @@ value = 1.0
 feedback_sound_path = NodePath("AudioStreamPlayer")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="VBoxContainer/HotkeysContainer/VolumeContainer/VolumeSlider"]
-stream = ExtResource("3_vlk37")
+stream = ExtResource("5_avw1f")
+script = ExtResource("6_lhsem")
+sounds = Array[AudioStream]([ExtResource("7_hg4ey"), ExtResource("8_galyv"), ExtResource("9_5idlf"), ExtResource("10_5cwfm"), ExtResource("11_v58jt"), ExtResource("12_f0tyn")])
 
 [node name="MuteContainer" type="HBoxContainer" parent="VBoxContainer/HotkeysContainer/VolumeContainer"]
 layout_mode = 2
@@ -176,6 +185,8 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "Close Options"
 
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="finished" from="VBoxContainer/HotkeysContainer/VolumeContainer/VolumeSlider/AudioStreamPlayer" to="VBoxContainer/HotkeysContainer/VolumeContainer/VolumeSlider/AudioStreamPlayer" method="_on_finished"]
 [connection signal="pressed" from="VBoxContainer/CloseButton" to="." method="_close_menu"]
 
 [editable path="VBoxContainer/HotkeysContainer/GridContainer/HBoxContainer/RebindableAction"]

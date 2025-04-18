@@ -1,13 +1,17 @@
-[gd_scene load_steps=5 format=3 uid="uid://barl4q1kugrmm"]
+[gd_scene load_steps=7 format=3 uid="uid://barl4q1kugrmm"]
 
 [ext_resource type="Script" uid="uid://do7kkb4ijqk5p" path="res://Scenes/gameplay/pause-layer/pause-layer.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="2_ja7s0"]
 [ext_resource type="Theme" uid="uid://ducfept6pmkkm" path="res://Resources/theme/theme-main.tres" id="3"]
+[ext_resource type="AudioStream" uid="uid://dvbk3bchhy270" path="res://Assets/sfx/select.wav" id="3_wbfxq"]
 [ext_resource type="Texture2D" uid="uid://byniue2cdd2yv" path="res://Scenes/gameplay/pause-layer/pause_button.png" id="4"]
 [ext_resource type="PackedScene" uid="uid://glhpumkx46qg" path="res://examples-from-addons/gwj_options_menu/scenes/options_menu_example.tscn" id="4_1i0yg"]
 
 [node name="PauseLayer" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("2")
+button_focus_sound = ExtResource("2_ja7s0")
+button_click_sound = ExtResource("3_wbfxq")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -29,6 +33,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="PauseButton" type="TextureButton" parent="MarginContainer/Control"]
+visible = false
 layout_mode = 1
 offset_right = 42.0
 offset_bottom = 42.0
@@ -46,9 +51,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -58.0
-offset_top = -38.0
+offset_top = -62.0
 offset_right = 58.0
-offset_bottom = 38.0
+offset_bottom = 62.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -56,23 +61,34 @@ theme_override_constants/separation = 20
 
 [node name="Resume" type="LinkButton" parent="MarginContainer/Control/VBoxOptions"]
 layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_bottom = NodePath("../Options")
+focus_next = NodePath("../Options")
 focus_mode = 2
 mouse_filter = 1
 text = "RESUME"
 
 [node name="Options" type="LinkButton" parent="MarginContainer/Control/VBoxOptions"]
 layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../Resume")
+focus_neighbor_bottom = NodePath("../MainMenu")
+focus_next = NodePath("../MainMenu")
 focus_mode = 2
 mouse_filter = 1
 text = "OPTIONS"
 
 [node name="MainMenu" type="LinkButton" parent="MarginContainer/Control/VBoxOptions"]
 layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../Options")
+focus_next = NodePath("../Resume")
 focus_mode = 2
 mouse_filter = 1
 text = "MAIN MENU"
 
 [node name="Label" type="Label" parent="MarginContainer/Control"]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -99,7 +115,16 @@ color = Color(0, 0, 0, 0.705882)
 
 [node name="MarginContainer2" parent="OptionsLayer" instance=ExtResource("4_1i0yg")]
 
+[node name="PauseMenuAudioPlayer" type="AudioStreamPlayer" parent="."]
+
 [connection signal="pressed" from="MarginContainer/Control/PauseButton" to="." method="_on_PauseButton_pressed"]
+[connection signal="focus_entered" from="MarginContainer/Control/VBoxOptions/Resume" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="MarginContainer/Control/VBoxOptions/Resume" to="." method="_on_buton_mouse_enter"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/Resume" to="." method="_on_Resume_pressed"]
+[connection signal="focus_entered" from="MarginContainer/Control/VBoxOptions/Options" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="MarginContainer/Control/VBoxOptions/Options" to="." method="_on_buton_mouse_enter"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/Options" to="." method="_on_options_button_pressed"]
+[connection signal="focus_entered" from="MarginContainer/Control/VBoxOptions/MainMenu" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="MarginContainer/Control/VBoxOptions/MainMenu" to="." method="_on_buton_mouse_enter"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxOptions/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="visibility_changed" from="OptionsLayer" to="." method="_on_options_layer_visibility_changed"]
