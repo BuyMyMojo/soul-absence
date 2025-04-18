@@ -7,6 +7,9 @@ script/source = "extends Node2D
 
 @onready var event_signal_ping: Area2D = $EventSignalPing
 var has_event: bool = false
+signal is_clicked()
+
+@export var house_type: Global.HouseType
 
 func _ready() -> void:
 	event_signal_ping.visible = false

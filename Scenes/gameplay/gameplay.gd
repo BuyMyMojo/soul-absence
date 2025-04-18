@@ -5,8 +5,10 @@ extends Node
 @onready var random_event_timer: Timer = $Timers/RandomEventTimer
 
 @onready var possible_event_nodes: Node2D = %PossibleEventNodes
+@onready var dialogue_container: Control = %DialogueContainer
 
-const START_TIMER_WAIT_TIME: float = 2.0 #should be 10.0
+const START_TIMER_WAIT_TIME: float = 	3.0
+const EVENT_WAIT_TIME: float = 			5.0
 #endregion
 
 # `pre_start()` is called when a scene is loaded.
@@ -60,6 +62,5 @@ func _on_random_event_timer_timeout() -> void:
 	#print("Selected: " + str(selected_house.name))
 	
 
-
 func _on_population_status_update_timer_timeout() -> void:
-	Global.people_sick += randi() % 5 + 1
+	Global.people_sick += randi() % int(EVENT_WAIT_TIME) + 1

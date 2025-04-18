@@ -13,6 +13,7 @@ var available_doctors: int = 2
 var available_priests: int = 3
 
 enum UnitType {DOCTOR, PRIEST}
+enum HouseType {PEASANT, NOBLE}
 #endregion
 
 func _init() -> void:
