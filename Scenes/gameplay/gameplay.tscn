@@ -17,6 +17,14 @@
 [node name="Gameplay" type="Node"]
 script = ExtResource("5")
 
+[node name="UI Layer" type="CanvasLayer" parent="."]
+
+[node name="UI" parent="UI Layer" instance=ExtResource("5_y31l6")]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = -640.0
+offset_bottom = -360.0
+
 [node name="TopDownCamera2D" type="Camera2D" parent="."]
 script = ExtResource("4_1f1us")
 zoom_in_input = "zoom_in"
@@ -29,6 +37,7 @@ boundary_Y = 2400.0
 metadata/_custom_type_script = "uid://bhgboyg8ipyan"
 
 [node name="PauseLayer" parent="." instance=ExtResource("2")]
+layer = 100
 visible = false
 
 [node name="PossibleEventNodes" type="Node2D" parent="."]
@@ -197,12 +206,6 @@ texture = ExtResource("4_yl1gb")
 position = Vector2(-96, 1654.25)
 scale = Vector2(1.45046, 1.45046)
 texture = ExtResource("12_7h54k")
-
-[node name="UI" parent="." instance=ExtResource("5_y31l6")]
-offset_left = -640.0
-offset_top = -360.0
-offset_right = -640.0
-offset_bottom = -360.0
 
 [connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]
 [connection signal="timeout" from="Timers/PopulationStatusUpdateTimer" to="." method="_on_population_status_update_timer_timeout"]
