@@ -4,7 +4,7 @@ class_name NavPoint
 
 @export var connections: Array[NavPoint]
 
-@export var debug_texture: Texture2D = preload("res://Assets/sprites/DEBUG_NavPoint.png")
+@export var debug_texture: Texture2D = preload("res://Assets/sprites/DEBUG/DEBUG_NavPoint.png")
 var debug_sprite: Sprite2D
 
 func _ready() -> void:

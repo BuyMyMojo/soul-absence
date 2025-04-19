@@ -1,4 +1,6 @@
-[gd_scene format=3 uid="uid://bld26qu1653j7"]
+[gd_scene load_steps=2 format=3 uid="uid://bld26qu1653j7"]
+
+[ext_resource type="Texture2D" uid="uid://da653ustssjlf" path="res://Assets/sprites/doctor_image.png" id="1_a1ce6"]
 
 [node name="DialogueContainer" type="Control"]
 custom_minimum_size = Vector2(0, 192)
@@ -62,12 +64,12 @@ custom_minimum_size = Vector2(360, 300)
 layout_mode = 2
 alignment = 2
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer/VBoxContainer2/HBoxContainer"]
-custom_minimum_size = Vector2(192, 0)
+[node name="DocImage" type="TextureRect" parent="HBoxContainer/VBoxContainer2/HBoxContainer"]
 layout_mode = 2
-color = Color(0.2106, 0.70408, 0.78, 1)
+texture = ExtResource("1_a1ce6")
+expand_mode = 3
 
-[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/VBoxContainer2/HBoxContainer"]
-custom_minimum_size = Vector2(192, 0)
+[node name="DocImage2" type="TextureRect" parent="HBoxContainer/VBoxContainer2/HBoxContainer"]
 layout_mode = 2
-color = Color(1, 0.45, 0.45, 1)
+texture = ExtResource("1_a1ce6")
+expand_mode = 3

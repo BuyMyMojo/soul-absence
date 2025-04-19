@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nfnmjjjeg4xv"
-path="res://.godot/imported/tree.png-4050923f578e07102f717982812cacd2.ctex"
+uid="uid://cpwnhsrnjc2m5"
+path="res://.godot/imported/button.png-df427941ad4fa721e48a85175ea160bf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/town_assets/tree.png"
-dest_files=["res://.godot/imported/tree.png-4050923f578e07102f717982812cacd2.ctex"]
+source_file="res://Assets/sprites/button.png"
+dest_files=["res://.godot/imported/button.png-df427941ad4fa721e48a85175ea160bf.ctex"]
 
 [params]
 

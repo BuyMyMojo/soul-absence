@@ -1,11 +1,9 @@
 [gd_scene load_steps=3 format=3 uid="uid://chise44bjuof6"]
 
 [ext_resource type="PackedScene" uid="uid://cwxtebv520vtj" path="res://Scenes/house_base/house_base.tscn" id="1_gcmh1"]
-[ext_resource type="Texture2D" uid="uid://kms1y54ee4f7" path="res://Assets/sprites/town_assets/noble_house.png" id="2_iwa08"]
+[ext_resource type="Texture2D" uid="uid://bf5kjiuku0pnb" path="res://Assets/sprites/town_assets/rich_house.png" id="2_iwa08"]
 
 [node name="NobleHouse" instance=ExtResource("1_gcmh1")]
 
 [node name="Sprite2D" parent="." index="0"]
-position = Vector2(131, -7.62939e-06)
-scale = Vector2(1.25, 1.25)
 texture = ExtResource("2_iwa08")

@@ -1,15 +1,21 @@
 [gd_scene load_steps=4 format=3 uid="uid://cwxtebv520vtj"]
 
-[ext_resource type="Texture2D" uid="uid://wgw88tinig5v" path="res://Assets/sprites/icon.svg" id="1_uxphk"]
+[ext_resource type="Texture2D" uid="uid://dl5tfdpakeovp" path="res://Assets/sprites/illness_icon.png" id="1_7f05f"]
 
 [sub_resource type="GDScript" id="GDScript_uxphk"]
 script/source = "extends Node2D
 
-@onready var event_signal_ping: Area2D = $EventSignalPing
+#region Variables
+const TWEEN_ANIMATION_DURATION: float = .15
+
 var has_event: bool = false
 signal is_clicked()
 
+@onready var event_signal_ping: Area2D = $EventSignalPing
+@onready var event_signal_sprite: Sprite2D = $EventSignalPing/EventSignalSprite
+
 @export var house_type: Global.HouseType
+#endregion
 
 func _ready() -> void:
 	event_signal_ping.visible = false
@@ -25,10 +31,20 @@ func _on_event_signal_ping_input_event(viewport: Node, event: InputEvent, shape_
 	if event.is_action_pressed(\"interact\"):
 		event_signal_ping.visible = false
 		has_event = false
+
+
+func _on_event_signal_ping_mouse_entered() -> void:
+	var tween: Tween = get_tree().create_tween()
+	tween.tween_property(event_signal_sprite, \"scale\", event_signal_sprite.scale * 1.25, TWEEN_ANIMATION_DURATION).set_ease(Tween.EASE_IN_OUT)
+
+
+func _on_event_signal_ping_mouse_exited() -> void:
+	var tween: Tween = get_tree().create_tween()
+	tween.tween_property(event_signal_sprite, \"scale\", event_signal_sprite.scale * 0.75, TWEEN_ANIMATION_DURATION).set_ease(Tween.EASE_IN_OUT)
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uxphk"]
-size = Vector2(30, 88)
+size = Vector2(126, 164)
 
 [node name="House" type="Node2D"]
 script = SubResource("GDScript_uxphk")
@@ -44,7 +60,9 @@ shape = SubResource("RectangleShape2D_uxphk")
 [node name="EventSignalSprite" type="Sprite2D" parent="EventSignalPing"]
 modulate = Color(1, 0.397701, 0.329255, 1)
 position = Vector2(0, -64)
-scale = Vector2(0.328125, 0.995687)
-texture = ExtResource("1_uxphk")
+scale = Vector2(0.188612, 0.188612)
+texture = ExtResource("1_7f05f")
 
 [connection signal="input_event" from="EventSignalPing" to="." method="_on_event_signal_ping_input_event"]
+[connection signal="mouse_entered" from="EventSignalPing" to="." method="_on_event_signal_ping_mouse_entered"]
+[connection signal="mouse_exited" from="EventSignalPing" to="." method="_on_event_signal_ping_mouse_exited"]

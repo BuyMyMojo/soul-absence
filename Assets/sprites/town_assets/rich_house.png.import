@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://be0pdaffbs0ws"
-path="res://.godot/imported/DEBUG_NavPoint.png-ce3867310d95b37955f8b212d80115c1.ctex"
+uid="uid://bf5kjiuku0pnb"
+path="res://.godot/imported/rich_house.png-7e0ab62b477500eb6638d7525dc8f97a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/DEBUG_NavPoint.png"
-dest_files=["res://.godot/imported/DEBUG_NavPoint.png-ce3867310d95b37955f8b212d80115c1.ctex"]
+source_file="res://Assets/sprites/town_assets/rich_house.png"
+dest_files=["res://.godot/imported/rich_house.png-7e0ab62b477500eb6638d7525dc8f97a.ctex"]
 
 [params]
 

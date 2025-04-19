@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cflqatn1l7xa4"
-path="res://.godot/imported/gate_wall.png-c884b9ac0a6d55b0a9b46972c287fd80.ctex"
+uid="uid://dtwpm3uclaspj"
+path="res://.godot/imported/icon.png-ada119262bfa43d3c90ea3a83c6c1814.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/town_assets/gate_wall.png"
-dest_files=["res://.godot/imported/gate_wall.png-c884b9ac0a6d55b0a9b46972c287fd80.ctex"]
+source_file="res://Assets/sprites/DEBUG/icon.png"
+dest_files=["res://.godot/imported/icon.png-ada119262bfa43d3c90ea3a83c6c1814.ctex"]
 
 [params]
 

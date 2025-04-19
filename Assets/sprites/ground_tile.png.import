@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kms1y54ee4f7"
-path="res://.godot/imported/noble_house.png-6be3b58e031674b34ae1ce35cbc41622.ctex"
+uid="uid://d03vrxnc161uy"
+path="res://.godot/imported/ground_tile.png-d48848568929bfdf572b04d32c79ab53.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/town_assets/noble_house.png"
-dest_files=["res://.godot/imported/noble_house.png-6be3b58e031674b34ae1ce35cbc41622.ctex"]
+source_file="res://Assets/sprites/ground_tile.png"
+dest_files=["res://.godot/imported/ground_tile.png-d48848568929bfdf572b04d32c79ab53.ctex"]
 
 [params]
 

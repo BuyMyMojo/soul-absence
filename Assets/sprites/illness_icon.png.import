@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ylvuroypcswa"
-path="res://.godot/imported/peasant_block_1.png-16aa69f34b2547f5489b114e86867852.ctex"
+uid="uid://dl5tfdpakeovp"
+path="res://.godot/imported/illness_icon.png-97ea63422cd9122554105ad2ae545d50.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/town_assets/peasant_block_1.png"
-dest_files=["res://.godot/imported/peasant_block_1.png-16aa69f34b2547f5489b114e86867852.ctex"]
+source_file="res://Assets/sprites/illness_icon.png"
+dest_files=["res://.godot/imported/illness_icon.png-97ea63422cd9122554105ad2ae545d50.ctex"]
 
 [params]
 
