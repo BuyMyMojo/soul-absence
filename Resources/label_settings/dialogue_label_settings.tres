@@ -1,6 +1,7 @@
 [gd_resource type="LabelSettings" format=3 uid="uid://0j6iv7y6s63s"]
 
 [resource]
-font_size = 20
+font_size = 32
 shadow_size = 8
-shadow_color = Color(0.103744, 0.103744, 0.103744, 0.745098)
+shadow_color = Color(0.0475577, 0.0475576, 0.0475576, 0.745098)
+shadow_offset = Vector2(1, 2)

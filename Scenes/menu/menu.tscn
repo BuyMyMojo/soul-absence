@@ -97,6 +97,7 @@ custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../ExitButton")
 focus_next = NodePath("../ExitButton")
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("5_wksr7")
 
 [node name="OptionsButton" type="TextureButton" parent="MarginContainer/Control/VBoxContainer"]
@@ -104,6 +105,7 @@ custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../ExitButton")
 focus_next = NodePath("../ExitButton")
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("6_bro2n")
 
 [node name="ExitButton" type="TextureButton" parent="MarginContainer/Control/VBoxContainer"]
@@ -111,6 +113,7 @@ custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
 focus_neighbor_top = NodePath("../PlayButton")
 focus_previous = NodePath("../PlayButton")
+mouse_default_cursor_shape = 2
 texture_normal = ExtResource("7_tumgr")
 
 [node name="Version" type="VBoxContainer" parent="MarginContainer/Control"]

@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cu4yig4opf6xt"]
+[gd_scene load_steps=5 format=3 uid="uid://cu4yig4opf6xt"]
 
 [ext_resource type="Theme" uid="uid://ducfept6pmkkm" path="res://Resources/theme/theme-main.tres" id="1_5ldll"]
 [ext_resource type="Script" uid="uid://di6b0xk7def1x" path="res://Scenes/ui/ui.gd" id="1_oak0x"]
 [ext_resource type="LabelSettings" uid="uid://0j6iv7y6s63s" path="res://Resources/label_settings/dialogue_label_settings.tres" id="2_ag0dx"]
+[ext_resource type="Texture2D" uid="uid://o4jylfwvb4my" path="res://Assets/sprites/paper_background.png" id="2_atbq8"]
 
 [node name="UI" type="Control"]
 layout_mode = 3
@@ -16,42 +17,54 @@ script = ExtResource("1_oak0x")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Metrics" type="HBoxContainer" parent="CanvasLayer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -416.0
-offset_bottom = 100.0
+offset_left = -336.0
+offset_bottom = 194.0
 grow_horizontal = 0
-mouse_filter = 2
-theme_override_constants/separation = 36
-alignment = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Metrics"]
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/MarginContainer"]
+modulate = Color(1, 1, 1, 0.686275)
+layout_mode = 2
+texture = ExtResource("2_atbq8")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+
+[node name="Metrics" type="HBoxContainer" parent="CanvasLayer/MarginContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/MarginContainer/Metrics"]
 layout_mode = 2
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Metrics/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/MarginContainer/Metrics/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/MarginContainer/Metrics/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/MarginContainer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer"]
 layout_mode = 2
 text = "Sick"
 label_settings = ExtResource("2_ag0dx")
 horizontal_alignment = 1
 
-[node name="SickPeopleCounter" type="Label" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="SickPeopleCounter" type="Label" parent="CanvasLayer/MarginContainer/MarginContainer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "[num]"
 label_settings = ExtResource("2_ag0dx")
 horizontal_alignment = 1
 
-[node name="SickPeople" type="ProgressBar" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="SickPeople" type="ProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 32)
 layout_mode = 2
@@ -59,23 +72,23 @@ theme = ExtResource("1_5ldll")
 step = 1.0
 value = 50.0
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/MarginContainer/MarginContainer/Metrics/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer2"]
+[node name="Label2" type="Label" parent="CanvasLayer/MarginContainer/MarginContainer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer2"]
 layout_mode = 2
 text = "Cured"
 label_settings = ExtResource("2_ag0dx")
 horizontal_alignment = 1
 
-[node name="CuredPeopleCounter" type="Label" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer2"]
+[node name="CuredPeopleCounter" type="Label" parent="CanvasLayer/MarginContainer/MarginContainer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer2"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "[num]"
 label_settings = ExtResource("2_ag0dx")
 horizontal_alignment = 1
 
-[node name="CuredPeople" type="ProgressBar" parent="CanvasLayer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer2"]
+[node name="CuredPeople" type="ProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/Metrics/VBoxContainer/HBoxContainer/VBoxContainer2"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 32)
 layout_mode = 2
@@ -83,47 +96,52 @@ theme = ExtResource("1_5ldll")
 step = 1.0
 value = 50.0
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Metrics"]
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer"]
+offset_right = 602.0
+offset_bottom = 164.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MarginContainer2"]
+modulate = Color(1, 1, 1, 0.686275)
+layout_mode = 2
+texture = ExtResource("2_atbq8")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer2"]
 layout_mode = 2
 
-[node name="AvailableDoctorsPriestsCounters" type="HBoxContainer" parent="CanvasLayer"]
+[node name="AvailableDoctorsPriestsCounters" type="HBoxContainer" parent="CanvasLayer/MarginContainer2/MarginContainer"]
 custom_minimum_size = Vector2(0, 100)
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 2
 theme_override_constants/separation = 36
 
-[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/AvailableDoctorsPriestsCounters"]
-layout_mode = 2
-
-[node name="Doctors" type="VBoxContainer" parent="CanvasLayer/AvailableDoctorsPriestsCounters"]
+[node name="Doctors" type="VBoxContainer" parent="CanvasLayer/MarginContainer2/MarginContainer/AvailableDoctorsPriestsCounters"]
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/AvailableDoctorsPriestsCounters/Doctors"]
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer2/MarginContainer/AvailableDoctorsPriestsCounters/Doctors"]
 layout_mode = 2
 text = "Available Doctors"
 label_settings = ExtResource("2_ag0dx")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="DoctorCounter" type="Label" parent="CanvasLayer/AvailableDoctorsPriestsCounters/Doctors"]
+[node name="DoctorCounter" type="Label" parent="CanvasLayer/MarginContainer2/MarginContainer/AvailableDoctorsPriestsCounters/Doctors"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "[num]"
 label_settings = ExtResource("2_ag0dx")
 horizontal_alignment = 1
 
-[node name="Priests" type="VBoxContainer" parent="CanvasLayer/AvailableDoctorsPriestsCounters"]
+[node name="Priests" type="VBoxContainer" parent="CanvasLayer/MarginContainer2/MarginContainer/AvailableDoctorsPriestsCounters"]
 layout_mode = 2
 alignment = 1
 
-[node name="Label" type="Label" parent="CanvasLayer/AvailableDoctorsPriestsCounters/Priests"]
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer2/MarginContainer/AvailableDoctorsPriestsCounters/Priests"]
 layout_mode = 2
 text = "Available Priests"
 label_settings = ExtResource("2_ag0dx")
 horizontal_alignment = 1
 
-[node name="PriestCounter" type="Label" parent="CanvasLayer/AvailableDoctorsPriestsCounters/Priests"]
+[node name="PriestCounter" type="Label" parent="CanvasLayer/MarginContainer2/MarginContainer/AvailableDoctorsPriestsCounters/Priests"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "[num]"

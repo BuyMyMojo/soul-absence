@@ -1,6 +1,7 @@
-[gd_scene load_steps=21 format=4 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=22 format=4 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://dargaogktwt8h" path="res://Scenes/tutorial_layer/tutorial_layer.tscn" id="2_b51cm"]
 [ext_resource type="PackedScene" uid="uid://chise44bjuof6" path="res://Scenes/houses/noble_house.tscn" id="4_1f1h4"]
 [ext_resource type="Script" uid="uid://bhgboyg8ipyan" path="res://addons/TopDownCamera2D/top_down_camera_2d.gd" id="4_1f1us"]
 [ext_resource type="Texture2D" uid="uid://c5gj7o2qp5ksm" path="res://Assets/sprites/town_assets/horizontal_wall.png" id="4_yl1gb"]
@@ -34,6 +35,9 @@ sources/1 = SubResource("TileSetAtlasSource_lq6rj")
 [node name="Gameplay" type="Node"]
 script = ExtResource("5")
 
+[node name="TutorialLayer" parent="." instance=ExtResource("2_b51cm")]
+layer = 100
+
 [node name="UI Layer" type="CanvasLayer" parent="."]
 unique_name_in_owner = true
 
@@ -48,6 +52,7 @@ visible = false
 script = ExtResource("4_1f1us")
 zoom_in_input = "zoom_in"
 zoom_out_input = "zoom_out"
+min_zoom_level = 0.25
 zoom_factor = 0.07
 use_boundaries = true
 boundary_X = 3600.0

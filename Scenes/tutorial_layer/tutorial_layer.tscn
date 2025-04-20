@@ -1,0 +1,145 @@
+[gd_scene load_steps=8 format=3 uid="uid://dargaogktwt8h"]
+
+[ext_resource type="Script" uid="uid://qll3h7wiodps" path="res://Scenes/tutorial_layer/tutorial_layer.gd" id="1_p7pcl"]
+[ext_resource type="LabelSettings" uid="uid://dv2ya5871ubbv" path="res://Resources/label_settings/tutorial_text.tres" id="2_dkefk"]
+[ext_resource type="Texture2D" uid="uid://dl5tfdpakeovp" path="res://Assets/sprites/illness_icon.png" id="3_24ww1"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_10da3"]
+font_size = 32
+font_color = Color(1, 0.37, 0.37, 1)
+shadow_size = 8
+shadow_color = Color(0.103744, 0.103744, 0.103744, 0.745098)
+
+[sub_resource type="LabelSettings" id="LabelSettings_c4jnk"]
+font_size = 32
+font_color = Color(1, 0.368627, 0.368627, 1)
+shadow_size = 8
+shadow_color = Color(0.103744, 0.103744, 0.103744, 0.745098)
+
+[sub_resource type="LabelSettings" id="LabelSettings_dkefk"]
+font_size = 32
+font_color = Color(1, 0.368627, 0.368627, 1)
+shadow_size = 8
+shadow_color = Color(0.103744, 0.103744, 0.103744, 0.745098)
+
+[sub_resource type="LabelSettings" id="LabelSettings_p7pcl"]
+font_size = 32
+shadow_size = 8
+shadow_color = Color(0.103744, 0.103744, 0.103744, 0.745098)
+
+[node name="TutorialLayer" type="CanvasLayer"]
+script = ExtResource("1_p7pcl")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.243137, 0.211765, 0.290196, 0.717647)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Control" type="Control" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+layout_mode = 2
+text = "The Church of the Soultree was created once Soul magic was discovered,
+ and they would frequently make massive rituals to harness Soul fragments from believers. 
+These rituals would take place in churches and town squares"
+label_settings = ExtResource("2_dkefk")
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 161
+
+[node name="Label2" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+layout_mode = 2
+text = "Members of the Church of the Soultree used soul magic for future sight, called Soulsearchers. 
+They saw a coming plague, they called it \"Absence\", and they kept using soul magic to look for a cure. 
+However, by looking for it, they caused it."
+label_settings = ExtResource("2_dkefk")
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 161
+
+[node name="Label3" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+layout_mode = 2
+text = "Common symptoms of Abscence are:"
+label_settings = SubResource("LabelSettings_10da3")
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 161
+
+[node name="Label4" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+layout_mode = 2
+text = "- Emotional numbness and apathy
+- Cold fingers
+- Fading eyes and pale skin"
+label_settings = ExtResource("2_dkefk")
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 161
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Control/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/Control/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Click the Infection icon
+"
+label_settings = SubResource("LabelSettings_c4jnk")
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/Control/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 128)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("3_24ww1")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Label2" type="Label" parent="MarginContainer/Control/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "to interact with a patient. Based on their dialogue and your analysis, 
+send the right type of unit to their doorstep."
+label_settings = SubResource("LabelSettings_dkefk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+layout_mode = 2
+text = "Reach the cured threshold to finish the day."
+label_settings = SubResource("LabelSettings_p7pcl")
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 161
+
+[node name="Button" type="Button" parent="MarginContainer/Control/VBoxContainer"]
+custom_minimum_size = Vector2(192, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Begin"
+
+[connection signal="pressed" from="MarginContainer/Control/VBoxContainer/Button" to="." method="_on_button_pressed"]
