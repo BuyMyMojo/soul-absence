@@ -9,7 +9,6 @@ script/source = "extends Node2D
 const TWEEN_ANIMATION_DURATION: float = .15
 
 var has_event: bool = false
-signal is_clicked()
 
 @onready var event_signal_ping: Area2D = $EventSignalPing
 @onready var event_signal_sprite: Sprite2D = $EventSignalPing/EventSignalSprite
@@ -32,7 +31,7 @@ func _on_event_signal_ping_input_event(viewport: Node, event: InputEvent, shape_
 	if event.is_action_pressed(\"interact\"):
 		event_signal_ping.visible = false
 		has_event = false
-
+		SignalBus.event_pin_clicked.emit()
 
 func _on_event_signal_ping_mouse_entered() -> void:
 	var tween: Tween = get_tree().create_tween()

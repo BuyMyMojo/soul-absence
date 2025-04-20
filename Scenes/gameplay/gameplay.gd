@@ -30,9 +30,15 @@ func _ready() -> void:
 	# Spawn the first event at the same time, after this it's random in the timeout function of said timer
 	random_event_timer.wait_time = START_TIMER_WAIT_TIME
 	random_event_timer.start()
+	SignalBus.event_pin_clicked.connect(_event_pin_clicked)
+	
 
 func _process(delta):
 	pass
+
+func _event_pin_clicked():
+	dialogue_container.visible = true
+	
 
 func random_house_select() -> Node2D:
 	var random_index = randi() % possible_event_nodes.get_child_count()
@@ -44,9 +50,6 @@ func _on_random_event_timer_timeout() -> void:
 	random_event_timer.wait_time = float((randi() % 20) + START_TIMER_WAIT_TIME)
 	
 	#print("Event!!!!!! next event: " + str(random_event_timer.wait_time))
-	
-	random_event_timer.start()
-	
 	# House selected for random event
 	var selected_house: Node2D = random_house_select()
 	
@@ -54,13 +57,16 @@ func _on_random_event_timer_timeout() -> void:
 	while !selected_house.has_method("get_has_event"):
 		selected_house = random_house_select()
 	
+	# Make sure it's not already selected
 	while selected_house.get_has_event():
 		selected_house = random_house_select()
 	
 	selected_house.trigger_event()
-	
+	Global.people_sick += randi() % 3 + 1
 	#print("Selected: " + str(selected_house.name))
 	
-
+	random_event_timer.start()
+	
+# Creates more sick people every second
 func _on_population_status_update_timer_timeout() -> void:
-	Global.people_sick += randi() % int(EVENT_WAIT_TIME) + 1
+	Global.people_sick += randi() % 3 + 1

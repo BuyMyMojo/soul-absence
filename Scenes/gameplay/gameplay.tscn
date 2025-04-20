@@ -422,7 +422,13 @@ debug_texture = ExtResource("14_vdeau")
 metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="EventNavPoint22" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(90, -1114)
+position = Vector2(26, -2134)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
+[node name="EventNavPoint26" type="Marker2D" parent="Map/EventSpawnLocations"]
+position = Vector2(49, -1638)
 script = ExtResource("13_7h54k")
 debug_texture = ExtResource("14_vdeau")
 metadata/_custom_type_script = "uid://bci4yqiufxhnm"
