@@ -44,7 +44,7 @@ func _on_event_signal_ping_mouse_exited() -> void:
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uxphk"]
-size = Vector2(126, 164)
+size = Vector2(184, 228)
 
 [node name="House" type="Node2D"]
 script = SubResource("GDScript_uxphk")

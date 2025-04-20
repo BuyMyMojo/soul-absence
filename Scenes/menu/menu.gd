@@ -1,7 +1,7 @@
 extends Control
 
-@onready var btn_play: Button = $MarginContainer/Control/VBoxContainer/PlayButton
-@onready var btn_exit: Button = $MarginContainer/Control/VBoxContainer/ExitButton
+@onready var btn_play: TextureButton = $MarginContainer/Control/VBoxContainer/PlayButton
+@onready var btn_exit: TextureButton = $MarginContainer/Control/VBoxContainer/ExitButton
 
 @onready var options_layer: CanvasLayer = $OptionsLayer
 

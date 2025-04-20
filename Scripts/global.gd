@@ -4,23 +4,37 @@ extends Node
 var debug_mode: bool = true
 var rng := RandomNumberGenerator.new()
 
-var current_money: int = 0
 var population_total: int = 150
-var people_cured: int = 0
-var people_sick: int = 0
+
+var people_cured: int = 0:
+	get:
+		return people_cured
+	set(value):
+		people_cured = value
+		SignalBus.update_ui_metrics.emit()
+		
+var people_sick: int = 0:
+	get:
+		return people_sick
+	set(value):
+		people_sick = value
+		SignalBus.update_ui_metrics.emit()
 
 var available_doctors: int = 2
 var available_priests: int = 3
 
 enum UnitType {DOCTOR, PRIEST}
 enum HouseType {PEASANT, NOBLE}
+
+const STARTER_SICK_COUNTER: int = 15
 #endregion
 
 func _init() -> void:
 	Console.register_custom_command("debug", _toggle_debug_mode)
 	Console.register_custom_command("spawn_doctor", _spawn_unit)
 
-
+func set_cured():
+	pass
 
 
 
