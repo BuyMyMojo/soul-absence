@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bld26qu1653j7"]
+[gd_scene load_steps=3 format=3 uid="uid://bld26qu1653j7"]
 
 [ext_resource type="Texture2D" uid="uid://da653ustssjlf" path="res://Assets/sprites/doctor_image.png" id="1_a1ce6"]
+[ext_resource type="Texture2D" uid="uid://blimkuqy7it1d" path="res://Assets/sprites/priest_image.png" id="2_weph6"]
 
 [node name="DialogueContainer" type="Control"]
 custom_minimum_size = Vector2(0, 192)
@@ -71,5 +72,5 @@ expand_mode = 3
 
 [node name="DocImage2" type="TextureRect" parent="HBoxContainer/VBoxContainer2/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_a1ce6")
+texture = ExtResource("2_weph6")
 expand_mode = 3
