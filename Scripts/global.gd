@@ -27,6 +27,8 @@ enum UnitType {DOCTOR, PRIEST}
 enum HouseType {PEASANT, NOBLE}
 
 const STARTER_SICK_COUNTER: int = 15
+
+var target_location: Vector2
 #endregion
 
 func _init() -> void:
@@ -36,6 +38,8 @@ func _init() -> void:
 func set_cured():
 	pass
 
+func get_target_location() -> Vector2:
+	return target_location
 
 
 

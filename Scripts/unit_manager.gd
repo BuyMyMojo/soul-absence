@@ -4,14 +4,70 @@ class_name UnitManager extends Node
 @onready var possible_event_nodes: Node2D = %PossibleEventNodes
 @onready var church_nav_point: NavPoint = %ChurchNavPoint
 
-func _ready() -> void:
-	SignalBus.spawn_unit_request.connect(_spawn_unit)
+var doctor_unit = preload("res://Scenes/unit/unit_doctor.tscn")
+var priest_unit = preload("res://Scenes/unit/unit_preist.tscn")
 
-func _spawn_unit(type: Global.UnitType) -> void:
-	var nav_points := unit_nav_points.get_children()
+var astar = AStar2D.new()
+
+var debug_line: Line2D = Line2D.new()
+
+func _ready() -> void:
+	setup_astar()
+	SignalBus.spawn_unit_request.connect(_spawn_unit)
+	
+	if Global.debug_mode:
+		add_child(debug_line)
+
+func _spawn_unit(type: Global.UnitType, target_location: Vector2) -> void:
 	
 	# Units will always spawn at the church
 	var spawn_point: NavPoint = church_nav_point
 	
-	# TODO: Spawn the requested unit by adding a children to the scene (unit_doctor.tscn or preist) 
-	#		and then setting the destination to the unit in code
+	var unit: Unit
+	
+	if type == Global.UnitType.DOCTOR:
+		unit = doctor_unit.instantiate()
+	else:
+		unit = priest_unit.instantiate()
+	
+	# Spawn at church
+	unit.global_position = spawn_point.global_position
+	
+	# Get Path to target
+	unit.path = calculate_path(target_location)
+	
+	# Create copy of path in reverse to traveling back to church
+	unit.reverse_path = calculate_path(target_location)
+	unit.reverse_path.reverse()
+	
+	add_child(unit)
+	
+	if Global.debug_mode:
+		debug_line.points = unit.path
+
+
+func setup_astar() -> void:
+	var nav_points := unit_nav_points.get_children()
+	
+	for child in possible_event_nodes.get_children():
+		if child is NavPoint:
+			nav_points.push_back(child)
+		
+	var point_index: int = 0
+	for point: NavPoint in nav_points:
+		point.set_point_index(point_index)
+		astar.add_point(point.get_point_index(), point.global_position)
+		point_index = astar.get_available_point_id()
+		
+	for point: NavPoint in nav_points:
+		for connection: NavPoint in point.connections:
+			
+			if connection.get_point_index() == -1:
+				connection.set_point_index(point_index)
+				astar.add_point(connection.get_point_index(), connection.global_position)
+				point_index = astar.get_available_point_id()
+				
+			astar.connect_points(point.get_point_index(), connection.get_point_index())
+
+func calculate_path(target_position: Vector2) -> PackedVector2Array:
+	return astar.get_point_path(astar.get_closest_point(church_nav_point.global_position), astar.get_closest_point(target_position))

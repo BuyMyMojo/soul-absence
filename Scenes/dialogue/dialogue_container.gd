@@ -55,6 +55,7 @@ func choice_check(choice):
 	queue_free()
 
 func _on_doc_button_pressed() -> void:
+	SignalBus.spawn_unit_request.emit(Global.UnitType.DOCTOR, Global.get_target_location())
 	choice_check(Global.UnitType.DOCTOR)
 
 

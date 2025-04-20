@@ -1,9 +1,9 @@
 extends Node
 
 signal debug_mode_changed
-signal spawn_unit_request(type: Global.UnitType)
+signal spawn_unit_request(type: Global.UnitType, target_location: Vector2)
 
-signal event_pin_clicked
+signal event_pin_clicked(name: String, target_pos: Vector2)
 
 signal update_ui_metrics
 

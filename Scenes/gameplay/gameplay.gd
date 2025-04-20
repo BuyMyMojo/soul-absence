@@ -18,10 +18,6 @@ const EVENT_WAIT_TIME: float = 			3.0
 
 #endregion
 
-#region Debug Related
-@onready var path_line_2d: Line2D = $Debug/PathLine2D
-#endregion
-
 # `pre_start()` is called when a scene is loaded.
 # Use this function to receive params from `Game.change_scene(params)`.
 func pre_start(params):
@@ -48,11 +44,12 @@ func _ready() -> void:
 	SignalBus.play_sick.connect(play_sick)
 
 
-func _on_event_pin_clicked(house_name: String):
+func _on_event_pin_clicked(house_name: String, target_location: Vector2):
 	var new_dialogue_container = DIALOGUE_CONTAINER.instantiate()
 	ui_layer.add_child(new_dialogue_container)
 
 	# Use the house_name variable to send the icon of the doctor or preist to the event point that has that house name as its parent
+	Global.target_location = target_location
 	
 func random_house_select() -> Node2D:
 	var random_index = randi() % possible_event_nodes.get_child_count()
