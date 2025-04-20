@@ -7,6 +7,18 @@ class_name NavPoint
 @export var debug_texture: Texture2D = preload("res://Assets/sprites/DEBUG/DEBUG_NavPoint.png")
 var debug_sprite: Sprite2D
 
+var point_index: int = -1
+
+func set_point_index(x: int) -> void:
+	point_index = x
+	if Global.debug_mode:
+		var text: Label = Label.new()
+		text.text = str(point_index)
+		add_child(text)
+
+func get_point_index() -> int:
+	return point_index
+
 func _ready() -> void:
 	if !Engine.is_editor_hint():
 		# Handle In Game
@@ -35,10 +47,10 @@ func _draw() -> void:
 			var mini_lines: PackedVector2Array
 			for point in connections:
 				if point:
-					lines.append(to_local(position))
-					mini_lines.append(to_local(position))
-					lines.append(to_local(point.position))
-					mini_lines.append(position.direction_to(point.position).normalized())
+					lines.append(to_local(global_position))
+					mini_lines.append(to_local(global_position))
+					lines.append(to_local(point.global_position))
+					mini_lines.append(global_position.direction_to(point.global_position).normalized())
 			
 			if connections.front():
 				draw_multiline(lines, Color.AQUA, 16)

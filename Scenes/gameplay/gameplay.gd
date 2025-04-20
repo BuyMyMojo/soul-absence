@@ -18,6 +18,10 @@ const EVENT_WAIT_TIME: float = 			3.0
 
 #endregion
 
+#region Debug Related
+@onready var path_line_2d: Line2D = $Debug/PathLine2D
+#endregion
+
 # `pre_start()` is called when a scene is loaded.
 # Use this function to receive params from `Game.change_scene(params)`.
 func pre_start(params):
