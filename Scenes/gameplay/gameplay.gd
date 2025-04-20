@@ -2,17 +2,14 @@ extends Node
 
 #region Vars and consts
 const DIALOGUE_CONTAINER = preload("res://Scenes/dialogue/dialogue_container.tscn")
+const START_TIMER_WAIT_TIME: float = 	2.0
+const EVENT_WAIT_TIME: float = 			3.0
 
 @onready var timers_node: Node = $Timers
 @onready var random_event_timer: Timer = $Timers/RandomEventTimer
 
 @onready var possible_event_nodes: Node2D = %PossibleEventNodes
-@onready var dialogue_container: Control = %DialogueContainer
-
 @onready var ui_layer: CanvasLayer = %"UI Layer"
-
-const START_TIMER_WAIT_TIME: float = 	2.0
-const EVENT_WAIT_TIME: float = 			3.0
 #endregion
 
 # `pre_start()` is called when a scene is loaded.
@@ -29,20 +26,23 @@ func pre_start(params):
 # `start()` is called after pre_start and after the graphic transition ends.
 func start():
 	print("gameplay.gd: start() called")
+	
 
 func _ready() -> void:
 	# Spawn the first event at the same time, after this it's random in the timeout function of said timer
 	random_event_timer.wait_time = START_TIMER_WAIT_TIME
 	random_event_timer.start()
-	SignalBus.event_pin_clicked.connect(_event_pin_clicked)
+	SignalBus.event_pin_clicked.connect(_on_event_pin_clicked)
 	
 func _process(delta):
 	pass
 
-func _event_pin_clicked():
+func _on_event_pin_clicked(house_name: String):
 	var new_dialogue_container = DIALOGUE_CONTAINER.instantiate()
 	ui_layer.add_child(new_dialogue_container)
 
+	# Use the house_name variable to send the icon of the doctor or preist to the event point that has that house name as its parent
+	
 func random_house_select() -> Node2D:
 	var random_index = randi() % possible_event_nodes.get_child_count()
 	#print(random_index)

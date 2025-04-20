@@ -1,19 +1,16 @@
-class_name UnitManager extends Node2D
+class_name UnitManager extends Node
 
-@export var nav_point_container: Node2D
+@onready var unit_nav_points: Node2D = %UnitNavPoints
+@onready var church_nav_point: NavPoint = %ChurchNavPoint
 
 func _ready() -> void:
 	SignalBus.spawn_unit_request.connect(_spawn_unit)
 
 func _spawn_unit(type: Global.UnitType) -> void:
-	var nav_points := nav_point_container.get_children()
+	var nav_points := unit_nav_points.get_children()
 	
-	var random_point: int = Global.rng.randi_range(0, nav_points.size())
+	# Units will always spawn at the church
+	var spawn_point: NavPoint = church_nav_point
 	
-	var spawn_point: NavPoint = nav_points[random_point]
-	
-	# === TEMP===
-	var tmp_unit := Sprite2D.new()
-	tmp_unit.texture = preload("res://Assets/sprites/icon.svg")
-	spawn_point.add_child(tmp_unit)
-	# === TEMP===
+	# TODO: Spawn the requested unit by adding a children to the scene (unit_doctor.tscn or preist) 
+	#		and then setting the destination to the unit in code

@@ -30,7 +30,8 @@ func _on_event_signal_ping_input_event(viewport: Node, event: InputEvent, shape_
 	if event.is_action_pressed(\"interact\"):
 		event_signal_ping.visible = false
 		has_event = false
-		SignalBus.event_pin_clicked.emit()
+		SignalBus.event_pin_clicked.emit(name)
+		print(name)
 
 func _on_event_signal_ping_mouse_entered() -> void:
 	var tween: Tween = get_tree().create_tween()

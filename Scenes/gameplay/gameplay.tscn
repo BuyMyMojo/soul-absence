@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=21 format=4 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://chise44bjuof6" path="res://Scenes/houses/noble_house.tscn" id="4_1f1h4"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cvshivxh1amh0" path="res://Assets/sprites/town_assets/vertical_wall.png" id="14_lq6rj"]
 [ext_resource type="Texture2D" uid="uid://cewy58syyx6p0" path="res://Assets/sprites/DEBUG/DEBUG_EventNavPoint.png" id="14_vdeau"]
 [ext_resource type="Texture2D" uid="uid://cgqiqjcl4vxj7" path="res://Assets/sprites/ground_tile.png" id="15_lq6rj"]
+[ext_resource type="Script" uid="uid://dw5qb45i50q2h" path="res://Scripts/unit_manager.gd" id="18_lq6rj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lq6rj"]
 texture = ExtResource("15_lq6rj")
@@ -47,7 +48,6 @@ visible = false
 script = ExtResource("4_1f1us")
 zoom_in_input = "zoom_in"
 zoom_out_input = "zoom_out"
-zoom_follow_cursor = false
 zoom_factor = 0.07
 use_boundaries = true
 boundary_X = 3600.0
@@ -626,6 +626,7 @@ metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 position = Vector2(-637, -1169)
 
 [node name="UnitNavPoints" type="Node2D" parent="Map"]
+unique_name_in_owner = true
 
 [node name="NavPoint" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1, 2018)
@@ -660,7 +661,7 @@ metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 [node name="NavPoint6" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-2, -740)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint7"), NodePath("../NavPoint25"), NodePath("../NavPoint32"), NodePath("../NavPoint5"), NodePath("../../PossibleEventNodes/NobleHouse3/EventNavPoint58"), NodePath("")]
+connections = [NodePath("../NavPoint7"), NodePath("../NavPoint25"), NodePath("../NavPoint32"), NodePath("../NavPoint5"), NodePath("../../PossibleEventNodes/NobleHouse3/EventNavPoint58"), null]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint7" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
@@ -892,6 +893,7 @@ connections = [NodePath("../NavPoint26"), NodePath("../NavPoint42"), NodePath(".
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="ChurchNavPoint" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
+unique_name_in_owner = true
 position = Vector2(-437, -1061)
 script = ExtResource("13_7ogvl")
 connections = [NodePath("../NavPoint6"), NodePath("../NavPoint7")]
@@ -1070,6 +1072,9 @@ texture = ExtResource("4_yl1gb")
 position = Vector2(2912.5, 2133.75)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_yl1gb")
+
+[node name="UnitManager" type="Node" parent="."]
+script = ExtResource("18_lq6rj")
 
 [connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]
 [connection signal="timeout" from="Timers/PopulationStatusUpdateTimer" to="." method="_on_population_status_update_timer_timeout"]
