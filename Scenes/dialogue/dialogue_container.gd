@@ -60,4 +60,5 @@ func _on_doc_button_pressed() -> void:
 
 
 func _on_priest_button_pressed() -> void:
+	SignalBus.spawn_unit_request.emit(Global.UnitType.PRIEST, Global.get_target_location())
 	choice_check(Global.UnitType.PRIEST)
