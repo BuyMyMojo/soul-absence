@@ -50,7 +50,8 @@ enabled=PackedStringArray("res://addons/TopDownCamera2D/plugin.cfg", "res://addo
 folder_colors={
 "res://Assets/": "green",
 "res://Resources/": "orange",
-"res://Scenes/": "blue"
+"res://Scenes/": "blue",
+"res://Scripts/": "yellow"
 }
 
 [gui]
@@ -110,3 +111,4 @@ drag={
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.235294, 0.403922, 0.243137, 1)

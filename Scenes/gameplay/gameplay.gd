@@ -7,8 +7,8 @@ extends Node
 @onready var possible_event_nodes: Node2D = %PossibleEventNodes
 @onready var dialogue_container: Control = %DialogueContainer
 
-const START_TIMER_WAIT_TIME: float = 	3.0
-const EVENT_WAIT_TIME: float = 			5.0
+const START_TIMER_WAIT_TIME: float = 	2.0
+const EVENT_WAIT_TIME: float = 			3.0
 #endregion
 
 # `pre_start()` is called when a scene is loaded.

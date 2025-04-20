@@ -19,6 +19,7 @@ signal is_clicked()
 
 func _ready() -> void:
 	event_signal_ping.visible = false
+	
 
 func get_has_event() -> bool:
 	return has_event
