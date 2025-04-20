@@ -1,8 +1,8 @@
 extends Control
 
-@onready var btn_play: Button = $MarginContainer/Control/VBoxContainer/PlayButton
-@onready var options_button: Button = $MarginContainer/Control/VBoxContainer/OptionsButton
-@onready var btn_exit: Button = $MarginContainer/Control/VBoxContainer/ExitButton
+@onready var btn_play: TextureButton = $MarginContainer/Control/VBoxContainer/PlayButton
+@onready var options_button: TextureButton = $MarginContainer/Control/VBoxContainer/OptionsButton
+@onready var btn_exit: TextureButton = $MarginContainer/Control/VBoxContainer/ExitButton
 
 @onready var options_layer: CanvasLayer = $OptionsLayer
 
@@ -15,6 +15,8 @@ extends Control
 func _ready() -> void:
 	# needed for gamepads to work
 	btn_play.grab_focus()
+	if true:
+		options_button.queue_free() # remove options button for now, it is only a volume slider which isn't really needed right now...
 	if OS.has_feature('web'):
 		btn_exit.queue_free() # exit button dosn't make sense on HTML5
 

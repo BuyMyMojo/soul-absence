@@ -1,12 +1,10 @@
-
-[gd_scene load_steps=12 format=3 uid="uid://c2gocuhw2o7py"]
+[gd_scene load_steps=14 format=3 uid="uid://c2gocuhw2o7py"]
 
 [ext_resource type="Texture2D" uid="uid://1qgmm6hsagsh" path="res://Assets/sprites/main_menu.png" id="2_0l81c"]
+[ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="2_7g6em"]
 [ext_resource type="PackedScene" uid="uid://glhpumkx46qg" path="res://examples-from-addons/gwj_options_menu/scenes/options_menu_example.tscn" id="2_od2wv"]
 [ext_resource type="FontFile" uid="uid://dh20y7wl6p0hh" path="res://Assets/fonts/text-font/MrsSaintDelafield-Regular.ttf" id="3_od2wv"]
-[ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="2_7g6em"]
 [ext_resource type="AudioStream" uid="uid://dvbk3bchhy270" path="res://Assets/sfx/select.wav" id="3_puqa6"]
-
 [ext_resource type="Script" uid="uid://dfnwymtygg1to" path="res://Scenes/menu/game_version.gd" id="4_3hod2"]
 [ext_resource type="Script" uid="uid://cvc42inud8fxx" path="res://Scenes/menu/menu.gd" id="5"]
 [ext_resource type="Script" uid="uid://baky6bgu7psf2" path="res://Scenes/menu/godot_version.gd" id="5_fdyjp"]
@@ -105,7 +103,6 @@ focus_neighbor_bottom = NodePath("../OptionsButton")
 focus_next = NodePath("../OptionsButton")
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("5_wksr7")
-
 
 [node name="OptionsButton" type="TextureButton" parent="MarginContainer/Control/VBoxContainer"]
 custom_minimum_size = Vector2(200, 70)
