@@ -5,11 +5,17 @@ const DIALOGUE_CONTAINER = preload("res://Scenes/dialogue/dialogue_container.tsc
 const START_TIMER_WAIT_TIME: float = 	2.0
 const EVENT_WAIT_TIME: float = 			3.0
 
-@onready var timers_node: Node = $Timers
 @onready var random_event_timer: Timer = $Timers/RandomEventTimer
+@onready var population_status_update_timer: Timer = $Timers/PopulationStatusUpdateTimer
 
 @onready var possible_event_nodes: Node2D = %PossibleEventNodes
 @onready var ui_layer: CanvasLayer = %"UI Layer"
+
+@onready var sfx_random_cough_female: AudioStreamPlayer = $Audio/SfxRandomCoughFemale
+@onready var sfx_random_cough_male: AudioStreamPlayer = $Audio/SfxRandomCoughMale
+@onready var sfx_cured: AudioStreamPlayer = $Audio/SfxCured
+@onready var sfx_sick: AudioStreamPlayer = $Audio/SfxSick
+
 #endregion
 
 # `pre_start()` is called when a scene is loaded.
@@ -22,11 +28,11 @@ func pre_start(params):
 			var val = params[key]
 			print("   ", key, " = ", val)
 
-
 # `start()` is called after pre_start and after the graphic transition ends.
 func start():
 	print("gameplay.gd: start() called")
 	
+
 
 func _ready() -> void:
 	# Spawn the first event at the same time, after this it's random in the timeout function of said timer
@@ -34,8 +40,9 @@ func _ready() -> void:
 	random_event_timer.start()
 	SignalBus.event_pin_clicked.connect(_on_event_pin_clicked)
 	
-func _process(delta):
-	pass
+	SignalBus.play_cured.connect(play_cured)
+	SignalBus.play_sick.connect(play_sick)
+
 
 func _on_event_pin_clicked(house_name: String):
 	var new_dialogue_container = DIALOGUE_CONTAINER.instantiate()
@@ -49,8 +56,7 @@ func random_house_select() -> Node2D:
 	return possible_event_nodes.get_child(random_index)
 
 func _on_random_event_timer_timeout() -> void:
-	# Set next timer to be from 10 to 30 seconds from the end of the last one
-	random_event_timer.wait_time = float((randi() % 20) + START_TIMER_WAIT_TIME)
+	random_event_timer.wait_time = float(randi_range(EVENT_WAIT_TIME, EVENT_WAIT_TIME * 2))
 
 	#print("Event!!!!!! next event: " + str(random_event_timer.wait_time))
 	# House selected for random event
@@ -65,11 +71,27 @@ func _on_random_event_timer_timeout() -> void:
 		selected_house = random_house_select()
 	
 	selected_house.trigger_event()
-	Global.people_sick += randi() % 3 + 1
 	#print("Selected: " + str(selected_house.name))
 	
 	random_event_timer.start()
 	
 # Creates more sick people every second
 func _on_population_status_update_timer_timeout() -> void:
-	Global.people_sick += randi() % 3 + 1
+	var people_sick_addition: int = randi_range(1, 3)
+	
+	Global.people_sick += people_sick_addition
+	population_status_update_timer.wait_time = float(people_sick_addition * 2)
+	population_status_update_timer.start()
+	
+	var random_choice: bool = randi_range(0, 1)
+	
+	if random_choice:
+		sfx_random_cough_male.play()
+	else:
+		sfx_random_cough_female.play()
+
+func play_cured():
+	sfx_cured.play()
+	
+func play_sick():
+	sfx_sick.play()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=45 format=4 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://dargaogktwt8h" path="res://Scenes/tutorial_layer/tutorial_layer.tscn" id="2_b51cm"]
@@ -19,6 +19,27 @@
 [ext_resource type="Texture2D" uid="uid://cewy58syyx6p0" path="res://Assets/sprites/DEBUG/DEBUG_EventNavPoint.png" id="14_vdeau"]
 [ext_resource type="Texture2D" uid="uid://cgqiqjcl4vxj7" path="res://Assets/sprites/ground_tile.png" id="15_lq6rj"]
 [ext_resource type="Script" uid="uid://dw5qb45i50q2h" path="res://Scripts/unit_manager.gd" id="18_lq6rj"]
+[ext_resource type="AudioStream" uid="uid://xub2rcspyho2" path="res://Assets/audio/sfx/crowd.wav" id="20_qtnlu"]
+[ext_resource type="AudioStream" uid="uid://f8cfyuevlpw" path="res://Assets/audio/sfx/cough_male/cough_male_advanced01.wav" id="21_vm31h"]
+[ext_resource type="AudioStream" uid="uid://by13mya88inil" path="res://Assets/audio/sfx/cough_male/cough_male_advanced02.wav" id="22_d7sfq"]
+[ext_resource type="AudioStream" uid="uid://bc4jc4nih7oev" path="res://Assets/audio/sfx/cough_male/cough_male_sick03.wav" id="23_l77dt"]
+[ext_resource type="AudioStream" uid="uid://b1kxa30fxejve" path="res://Assets/audio/sfx/cough_male/cough_male_advanced03.wav" id="24_k4mi4"]
+[ext_resource type="AudioStream" uid="uid://bwgp7y7rh4oyo" path="res://Assets/audio/sfx/cough_male/cough_male_advanced04.wav" id="25_e25m7"]
+[ext_resource type="AudioStream" uid="uid://c2ansdhxkihyg" path="res://Assets/audio/sfx/cough_male/cough_male_dying01.wav" id="26_waxki"]
+[ext_resource type="AudioStream" uid="uid://b2tgfg5dfry35" path="res://Assets/audio/sfx/cough_male/cough_male_dying02.wav" id="27_rnnym"]
+[ext_resource type="AudioStream" uid="uid://ox1jts5pi2nk" path="res://Assets/audio/sfx/cough_male/cough_male_dying03.wav" id="28_xw70r"]
+[ext_resource type="AudioStream" uid="uid://cexjvph7ovk0g" path="res://Assets/audio/sfx/cough_male/cough_male_dying04.wav" id="29_6ndji"]
+[ext_resource type="AudioStream" uid="uid://dfsbyqlwiin6y" path="res://Assets/audio/sfx/cough_male/cough_male_sick01.wav" id="30_vpbpw"]
+[ext_resource type="AudioStream" uid="uid://bottt0b781qmr" path="res://Assets/audio/sfx/cough_male/cough_male_sick02.wav" id="31_iv8n1"]
+[ext_resource type="AudioStream" uid="uid://dt040sufy0xgm" path="res://Assets/audio/sfx/cough_female/cough_female_advanced01.wav" id="32_v31kb"]
+[ext_resource type="AudioStream" uid="uid://bwtlpf648p7tl" path="res://Assets/audio/sfx/cough_female/cough_female_advanced02.wav" id="33_yimbf"]
+[ext_resource type="AudioStream" uid="uid://drhjuabs320bd" path="res://Assets/audio/sfx/cough_female/cough_female_advanced03.wav" id="34_mom1u"]
+[ext_resource type="AudioStream" uid="uid://bhrl85eaoxy0d" path="res://Assets/audio/sfx/cough_female/cough_female_dying01.wav" id="35_ojmt5"]
+[ext_resource type="AudioStream" uid="uid://bi5qon4sb8kia" path="res://Assets/audio/sfx/cough_female/cough_female_dying02.wav" id="36_r78hs"]
+[ext_resource type="AudioStream" uid="uid://b16byd2qh1qgc" path="res://Assets/audio/sfx/cough_female/cough_female_sick01.wav" id="37_mxwk1"]
+[ext_resource type="AudioStream" uid="uid://bt8d1y7nhbgq" path="res://Assets/audio/sfx/cough_female/cough_female_sick02.wav" id="38_b04s2"]
+[ext_resource type="AudioStream" uid="uid://brxmuhw8tnce2" path="res://Assets/audio/sfx/get_cured.wav" id="39_l77dt"]
+[ext_resource type="AudioStream" uid="uid://didtnaovhud2c" path="res://Assets/audio/sfx/get_sick.wav" id="40_k4mi4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lq6rj"]
 texture = ExtResource("15_lq6rj")
@@ -31,6 +52,30 @@ texture_region_size = Vector2i(414, 413)
 [sub_resource type="TileSet" id="TileSet_qtnlu"]
 tile_size = Vector2i(414, 413)
 sources/1 = SubResource("TileSetAtlasSource_lq6rj")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8814m"]
+streams_count = 11
+stream_0/stream = ExtResource("21_vm31h")
+stream_1/stream = ExtResource("22_d7sfq")
+stream_2/stream = ExtResource("24_k4mi4")
+stream_3/stream = ExtResource("25_e25m7")
+stream_4/stream = ExtResource("26_waxki")
+stream_5/stream = ExtResource("27_rnnym")
+stream_6/stream = ExtResource("28_xw70r")
+stream_7/stream = ExtResource("29_6ndji")
+stream_8/stream = ExtResource("30_vpbpw")
+stream_9/stream = ExtResource("31_iv8n1")
+stream_10/stream = ExtResource("23_l77dt")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ievcx"]
+streams_count = 7
+stream_0/stream = ExtResource("32_v31kb")
+stream_1/stream = ExtResource("33_yimbf")
+stream_2/stream = ExtResource("34_mom1u")
+stream_3/stream = ExtResource("35_ojmt5")
+stream_4/stream = ExtResource("36_r78hs")
+stream_5/stream = ExtResource("37_mxwk1")
+stream_6/stream = ExtResource("38_b04s2")
 
 [node name="Gameplay" type="Node"]
 script = ExtResource("5")
@@ -62,8 +107,11 @@ metadata/_custom_type_script = "uid://bhgboyg8ipyan"
 [node name="Timers" type="Node" parent="."]
 
 [node name="RandomEventTimer" type="Timer" parent="Timers"]
+one_shot = true
 
 [node name="PopulationStatusUpdateTimer" type="Timer" parent="Timers"]
+one_shot = true
+autostart = true
 
 [node name="Map" type="Node2D" parent="."]
 
@@ -1080,6 +1128,36 @@ texture = ExtResource("4_yl1gb")
 
 [node name="UnitManager" type="Node" parent="."]
 script = ExtResource("18_lq6rj")
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="SfxCrowd" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("20_qtnlu")
+volume_db = -10.0
+autoplay = true
+bus = &"SFX"
+
+[node name="SfxRandomCoughMale" type="AudioStreamPlayer" parent="Audio"]
+stream = SubResource("AudioStreamRandomizer_8814m")
+volume_db = -17.5
+autoplay = true
+bus = &"SFX"
+
+[node name="SfxRandomCoughFemale" type="AudioStreamPlayer" parent="Audio"]
+stream = SubResource("AudioStreamRandomizer_ievcx")
+volume_db = -17.5
+autoplay = true
+bus = &"SFX"
+
+[node name="SfxCured" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("39_l77dt")
+volume_db = -10.0
+bus = &"SFX"
+
+[node name="SfxSick" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("40_k4mi4")
+volume_db = -10.0
+bus = &"SFX"
 
 [connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]
 [connection signal="timeout" from="Timers/PopulationStatusUpdateTimer" to="." method="_on_population_status_update_timer_timeout"]

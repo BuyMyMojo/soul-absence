@@ -46,9 +46,11 @@ func _ready() -> void:
 func choice_check(choice):
 	if choice == correct_choice:
 		Global.people_cured += 1
-		Global.people_sick -= 1
+		Global.people_sick -= 3
+		SignalBus.play_cured.emit()
 	else:
 		Global.people_sick += 2
+		SignalBus.play_sick.emit()
 	
 	queue_free()
 
