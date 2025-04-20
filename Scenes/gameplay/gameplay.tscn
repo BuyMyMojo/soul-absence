@@ -121,518 +121,516 @@ unique_name_in_owner = true
 [node name="PeasantBlock1Flipped" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
 position = Vector2(1356, -31)
 
+[node name="EventNavPoint42" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock1Flipped"]
+position = Vector2(47, 156)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock1" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(-752, -84)
+
+[node name="EventNavPoint4" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock1"]
+position = Vector2(166, 146)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock4" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(2188, -484)
 
+[node name="EventNavPoint38" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock4"]
+position = Vector2(-48, 160)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2" parent="Map/PossibleEventNodes" instance=ExtResource("6_n5exm")]
 position = Vector2(-1360, -548)
+
+[node name="EventNavPoint6" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2"]
+position = Vector2(-147, 178)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-1387, -116)
 
+[node name="EventNavPoint3" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped"]
+position = Vector2(145, 177)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped17" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-703, -545)
+
+[node name="EventNavPoint5" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped17"]
+position = Vector2(150, 184)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock3" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(809, -486)
 
+[node name="EventNavPoint40" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock3"]
+position = Vector2(-271, 144)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped4" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(1440, -504)
+
+[node name="EventNavPoint39" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped4"]
+position = Vector2(146, 184)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped2" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(718, -69)
 
+[node name="EventNavPoint41" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped2"]
+position = Vector2(150, 179)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock1Flipped5" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
 position = Vector2(2719, 923)
+
+[node name="EventNavPoint47" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock1Flipped5"]
+position = Vector2(47, 158)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock7" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(2179, 477)
 
+[node name="EventNavPoint45" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock7"]
+position = Vector2(170, 148)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped10" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(2810, 459)
+
+[node name="EventNavPoint46" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped10"]
+position = Vector2(148, 181)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped11" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(2081, 885)
 
+[node name="EventNavPoint48" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped11"]
+position = Vector2(152, 174)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped5" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(2818, -502)
+
+[node name="EventNavPoint37" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped5"]
+position = Vector2(152, 182)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock14" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(2190, 1795)
 
+[node name="EventNavPoint54" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock14"]
+position = Vector2(-46, 157)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock15" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(711, 1776)
 
+[node name="EventNavPoint52" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock15"]
+position = Vector2(-270, 140)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped9" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
-position = Vector2(1342, 1758)
+position = Vector2(1330, 1744)
+
+[node name="EventNavPoint53" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped9"]
+position = Vector2(146, 180)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped24" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(2820, 1777)
 
+[node name="EventNavPoint55" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped24"]
+position = Vector2(153, 174)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock1Flipped2" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
 position = Vector2(2719, -5)
+
+[node name="EventNavPoint44" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock1Flipped2"]
+position = Vector2(47, 153)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped3" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(2083, -43)
 
+[node name="EventNavPoint43" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped3"]
+position = Vector2(148, 177)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock8" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(-2650, -2031)
+
+[node name="EventNavPoint27" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock8"]
+position = Vector2(-263, 151)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock1Flipped6" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
 position = Vector2(-2119, -509)
 
+[node name="EventNavPoint7" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock1Flipped6"]
+position = Vector2(49, 164)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock9" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(-2659, -1033)
+
+[node name="EventNavPoint23" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock9"]
+position = Vector2(-43, 150)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped12" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-2028, -1051)
 
+[node name="EventNavPoint22" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped12"]
+position = Vector2(147, 180)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped13" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-2757, -547)
+
+[node name="EventNavPoint8" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped13"]
+position = Vector2(144, 179)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped14" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-2020, -2049)
 
+[node name="EventNavPoint26" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped14"]
+position = Vector2(148, 182)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock1Flipped7" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
 position = Vector2(-2119, -1501)
+
+[node name="EventNavPoint25" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock1Flipped7"]
+position = Vector2(45, 153)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped15" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-2757, -1539)
 
+[node name="EventNavPoint24" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped15"]
+position = Vector2(157, 178)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock1Flipped3" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
 position = Vector2(-2066, 1280)
+
+[node name="EventNavPoint13" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock1Flipped3"]
+position = Vector2(196, 158)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock5" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(-1231, 782)
 
+[node name="EventNavPoint18" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock5"]
+position = Vector2(-45, 155)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock6" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(-2615, 778)
+
+[node name="EventNavPoint11" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock6"]
+position = Vector2(-272, 143)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped6" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-1984, 760)
 
+[node name="EventNavPoint10" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped6"]
+position = Vector2(147, 178)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock10" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
-position = Vector2(-1287, 339)
+position = Vector2(-1277, 347)
+
+[node name="EventNavPoint2" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock10"]
+position = Vector2(166, 151)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock17" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(-1271, -1043)
 
+[node name="EventNavPoint21" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock17"]
+position = Vector2(-195, 147)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped16" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-656, 321)
+
+[node name="EventNavPoint" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped16"]
+position = Vector2(156, 181)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock11" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(-2597, 1758)
 
+[node name="EventNavPoint15" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock11"]
+position = Vector2(-194, 144)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped23" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-1966, 1740)
+
+[node name="EventNavPoint14" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped23"]
+position = Vector2(150, 180)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped7" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-2704, 1242)
 
+[node name="EventNavPoint12" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped7"]
+position = Vector2(153, 181)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped8" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(-606, 762)
+
+[node name="EventNavPoint17" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped8"]
+position = Vector2(146, 174)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock1Flipped9" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
 position = Vector2(1325, 1329)
 
+[node name="EventNavPoint50" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock1Flipped9"]
+position = Vector2(-166, 147)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped21" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(687, 1291)
+
+[node name="EventNavPoint51" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped21"]
+position = Vector2(150, 185)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock1Flipped10" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
 position = Vector2(2715, 1381)
 
+[node name="EventNavPoint56" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock1Flipped10"]
+position = Vector2(202, 145)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped22" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(2077, 1343)
+
+[node name="EventNavPoint57" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped22"]
+position = Vector2(146, 181)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock12" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(2179, -1479)
 
+[node name="EventNavPoint34" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock12"]
+position = Vector2(164, 146)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock13" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(2134, -1916)
+
+[node name="EventNavPoint31" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock13"]
+position = Vector2(-271, 142)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped18" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(2765, -1934)
 
+[node name="EventNavPoint32" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped18"]
+position = Vector2(145, 178)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock16" parent="Map/PossibleEventNodes" instance=ExtResource("8_cgywe")]
 position = Vector2(794, -1916)
 
+[node name="EventNavPoint29" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock16"]
+position = Vector2(-44, 155)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock2Flipped25" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
-position = Vector2(1425, -1934)
+position = Vector2(1417, -1935)
+
+[node name="EventNavPoint30" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped25"]
+position = Vector2(149, 178)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped19" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(2809, -1497)
 
+[node name="EventNavPoint33" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped19"]
+position = Vector2(150, 183)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="PeasantBlock1Flipped8" parent="Map/PossibleEventNodes" instance=ExtResource("5_31yuw")]
 position = Vector2(2719, -971)
+
+[node name="EventNavPoint36" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock1Flipped8"]
+position = Vector2(49, 155)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="PeasantBlock2Flipped20" parent="Map/PossibleEventNodes" instance=ExtResource("7_n5exm")]
 position = Vector2(2081, -1009)
 
+[node name="EventNavPoint35" type="Marker2D" parent="Map/PossibleEventNodes/PeasantBlock2Flipped20"]
+position = Vector2(150, 178)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="NobleHouse" parent="Map/PossibleEventNodes" instance=ExtResource("4_1f1h4")]
 position = Vector2(-2400, 4)
+
+[node name="EventNavPoint9" type="Marker2D" parent="Map/PossibleEventNodes/NobleHouse"]
+position = Vector2(328, 414)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="NobleHouse3" parent="Map/PossibleEventNodes" instance=ExtResource("4_1f1h4")]
 position = Vector2(1071, -1290)
 
+[node name="EventNavPoint58" type="Marker2D" parent="Map/PossibleEventNodes/NobleHouse3"]
+position = Vector2(-278, 431)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="NobleHouse4" parent="Map/PossibleEventNodes" instance=ExtResource("4_1f1h4")]
 position = Vector2(-1005, -1912)
+
+[node name="EventNavPoint28" type="Marker2D" parent="Map/PossibleEventNodes/NobleHouse4"]
+position = Vector2(-289, 435)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="NobleHouse5" parent="Map/PossibleEventNodes" instance=ExtResource("4_1f1h4")]
 position = Vector2(-906, 1450)
 
+[node name="EventNavPoint16" type="Marker2D" parent="Map/PossibleEventNodes/NobleHouse5"]
+position = Vector2(326, 414)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="NobleHouse2" parent="Map/PossibleEventNodes" instance=ExtResource("4_1f1h4")]
 position = Vector2(1076, 569)
 
+[node name="EventNavPoint49" type="Marker2D" parent="Map/PossibleEventNodes/NobleHouse2"]
+position = Vector2(328, 407)
+script = ExtResource("13_7h54k")
+debug_texture = ExtResource("14_vdeau")
+metadata/_custom_type_script = "uid://bci4yqiufxhnm"
+
 [node name="Church" parent="Map/PossibleEventNodes" instance=ExtResource("11_7ogvl")]
 position = Vector2(-637, -1169)
-
-[node name="EventSpawnLocations" type="Node2D" parent="Map"]
-
-[node name="EventNavPoint" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-500, 502)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint2" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1115, 479)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint3" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1242, 61)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint4" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-589, 76)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint5" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-551, -357)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint6" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1504, -372)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint7" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-2070, -345)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint8" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-2613, -368)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint9" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-2072, 418)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint10" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1827, 938)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint11" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-2887, 921)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint12" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-2551, 1423)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint13" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1870, 1438)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint14" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1816, 1920)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint15" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-2791, 1902)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint16" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-586, 1862)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint17" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-460, 936)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint18" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1271, 942)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint21" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1474, -896)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint22" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1881, -871)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint23" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-2702, -883)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint24" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-2600, -1361)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint25" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-2074, -1348)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint26" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1872, -1867)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint27" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-2913, -1880)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint28" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(-1294, -1477)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint29" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(753, -1762)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint30" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(1580, -1755)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint31" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(1857, -1763)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint32" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2910, -1756)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint33" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2959, -1314)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint34" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2331, -1343)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint35" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2231, -831)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint58" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(785, -859)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint36" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2768, -816)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint37" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2970, -320)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint38" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2140, -324)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint39" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(1586, -320)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint40" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(538, -342)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint41" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(868, 110)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint42" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(1398, 128)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint43" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2228, 142)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint44" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2766, 148)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint45" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2349, 625)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint46" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2958, 640)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint47" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2766, 1081)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint48" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2233, 1059)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint49" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(1404, 976)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint50" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(1159, 1476)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint51" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(837, 1476)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint52" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(442, 1930)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint53" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(1488, 1938)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint54" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2155, 1949)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint55" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2978, 1949)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint56" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2917, 1526)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
-
-[node name="EventNavPoint57" type="Marker2D" parent="Map/EventSpawnLocations"]
-position = Vector2(2223, 1524)
-script = ExtResource("13_7h54k")
-debug_texture = ExtResource("14_vdeau")
-metadata/_custom_type_script = "uid://bci4yqiufxhnm"
 
 [node name="UnitNavPoints" type="Node2D" parent="Map"]
 
 [node name="NavPoint" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1, 2018)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint44"), NodePath("../NavPoint26"), NodePath("../NavPoint19"), NodePath("../../EventSpawnLocations/EventNavPoint16"), NodePath("../../EventSpawnLocations/EventNavPoint52")]
+connections = [NodePath("../NavPoint44"), NodePath("../NavPoint26"), NodePath("../NavPoint19"), NodePath("../../PossibleEventNodes/NobleHouse5/EventNavPoint16"), NodePath("../../PossibleEventNodes/PeasantBlock15/EventNavPoint52")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint2" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
@@ -644,25 +642,25 @@ metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 [node name="NavPoint3" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1, 612)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint4"), NodePath("../NavPoint2"), NodePath("../NavPoint22"), NodePath("../../EventSpawnLocations/EventNavPoint")]
+connections = [NodePath("../NavPoint4"), NodePath("../NavPoint2"), NodePath("../NavPoint22"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped16/EventNavPoint")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint4" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(4, 212)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint23"), NodePath("../NavPoint30"), NodePath("../NavPoint3"), NodePath("../NavPoint5"), NodePath("../../EventSpawnLocations/EventNavPoint41"), NodePath("../../EventSpawnLocations/EventNavPoint4")]
+connections = [NodePath("../NavPoint23"), NodePath("../NavPoint30"), NodePath("../NavPoint3"), NodePath("../NavPoint5"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped2/EventNavPoint41"), NodePath("../../PossibleEventNodes/PeasantBlock1/EventNavPoint4")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint5" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(2, -274)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint4"), NodePath("../NavPoint6"), NodePath("../NavPoint24"), NodePath("../NavPoint31"), NodePath("../../EventSpawnLocations/EventNavPoint40"), NodePath("../../EventSpawnLocations/EventNavPoint5")]
+connections = [NodePath("../NavPoint4"), NodePath("../NavPoint6"), NodePath("../NavPoint24"), NodePath("../NavPoint31"), NodePath("../../PossibleEventNodes/PeasantBlock3/EventNavPoint40"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped17/EventNavPoint5")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint6" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-2, -740)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint7"), NodePath("../NavPoint25"), NodePath("../NavPoint32"), NodePath("../NavPoint5"), NodePath("../../EventSpawnLocations/EventNavPoint58"), NodePath("")]
+connections = [NodePath("../NavPoint7"), NodePath("../NavPoint25"), NodePath("../NavPoint32"), NodePath("../NavPoint5"), NodePath("../../PossibleEventNodes/NobleHouse3/EventNavPoint58"), NodePath("")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint7" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
@@ -674,43 +672,43 @@ metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 [node name="NavPoint8" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(14, -1654)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint7"), NodePath("../NavPoint34"), NodePath("../../EventSpawnLocations/EventNavPoint29")]
+connections = [NodePath("../NavPoint7"), NodePath("../NavPoint34"), NodePath("../../PossibleEventNodes/PeasantBlock16/EventNavPoint29")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint9" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-1688, -1250)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint12"), NodePath("../NavPoint10"), NodePath("../NavPoint7"), NodePath("../NavPoint25"), NodePath("../../EventSpawnLocations/EventNavPoint28"), NodePath("../../EventSpawnLocations/EventNavPoint25")]
+connections = [NodePath("../NavPoint12"), NodePath("../NavPoint10"), NodePath("../NavPoint7"), NodePath("../NavPoint25"), NodePath("../../PossibleEventNodes/NobleHouse4/EventNavPoint28"), NodePath("../../PossibleEventNodes/PeasantBlock1Flipped7/EventNavPoint25")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint10" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-1690, -1736)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint11"), NodePath("../NavPoint9"), NodePath("../../EventSpawnLocations/EventNavPoint26")]
+connections = [NodePath("../NavPoint11"), NodePath("../NavPoint9"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped14/EventNavPoint26")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint11" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-3099, -1787)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint10"), NodePath("../NavPoint12"), NodePath("../../EventSpawnLocations/EventNavPoint27")]
+connections = [NodePath("../NavPoint10"), NodePath("../NavPoint12"), NodePath("../../PossibleEventNodes/PeasantBlock8/EventNavPoint27")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint12" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-3093, -1253)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint11"), NodePath("../NavPoint9"), NodePath("../NavPoint13"), NodePath("../../EventSpawnLocations/EventNavPoint24")]
+connections = [NodePath("../NavPoint11"), NodePath("../NavPoint9"), NodePath("../NavPoint13"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped15/EventNavPoint24")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint13" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-3115, -758)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint25"), NodePath("../NavPoint12"), NodePath("../NavPoint14"), NodePath("../../EventSpawnLocations/EventNavPoint23")]
+connections = [NodePath("../NavPoint25"), NodePath("../NavPoint12"), NodePath("../NavPoint14"), NodePath("../../PossibleEventNodes/PeasantBlock9/EventNavPoint23")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint14" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-3121, -296)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint24"), NodePath("../NavPoint13"), NodePath("../NavPoint15"), NodePath("../../EventSpawnLocations/EventNavPoint8")]
+connections = [NodePath("../NavPoint24"), NodePath("../NavPoint13"), NodePath("../NavPoint15"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped13/EventNavPoint8")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint15" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
@@ -722,179 +720,179 @@ metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 [node name="NavPoint16" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-3090, 1035)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint21"), NodePath("../NavPoint15"), NodePath("../NavPoint17"), NodePath("../../EventSpawnLocations/EventNavPoint11")]
+connections = [NodePath("../NavPoint21"), NodePath("../NavPoint15"), NodePath("../NavPoint17"), NodePath("../../PossibleEventNodes/PeasantBlock6/EventNavPoint11")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint17" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-3066, 1539)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint20"), NodePath("../NavPoint16"), NodePath("../NavPoint18"), NodePath("../../EventSpawnLocations/EventNavPoint12")]
+connections = [NodePath("../NavPoint20"), NodePath("../NavPoint16"), NodePath("../NavPoint18"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped7/EventNavPoint12")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint18" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-3060, 1989)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint17"), NodePath("../NavPoint19"), NodePath("../../EventSpawnLocations/EventNavPoint15")]
+connections = [NodePath("../NavPoint17"), NodePath("../NavPoint19"), NodePath("../../PossibleEventNodes/PeasantBlock11/EventNavPoint15")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint19" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-1619, 2018)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint20"), NodePath("../NavPoint18"), NodePath("../NavPoint"), NodePath("../../EventSpawnLocations/EventNavPoint14")]
+connections = [NodePath("../NavPoint20"), NodePath("../NavPoint18"), NodePath("../NavPoint"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped23/EventNavPoint14")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint20" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-1604, 1533)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint17"), NodePath("../NavPoint21"), NodePath("../NavPoint19"), NodePath("../../EventSpawnLocations/EventNavPoint13")]
+connections = [NodePath("../NavPoint17"), NodePath("../NavPoint21"), NodePath("../NavPoint19"), NodePath("../../PossibleEventNodes/PeasantBlock1Flipped3/EventNavPoint13")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint21" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-1649, 1069)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint16"), NodePath("../NavPoint22"), NodePath("../NavPoint2"), NodePath("../NavPoint20"), NodePath("../../EventSpawnLocations/EventNavPoint10"), NodePath("../../EventSpawnLocations/EventNavPoint18")]
+connections = [NodePath("../NavPoint16"), NodePath("../NavPoint22"), NodePath("../NavPoint2"), NodePath("../NavPoint20"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped6/EventNavPoint10"), NodePath("../../PossibleEventNodes/PeasantBlock5/EventNavPoint18")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint22" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-1688, 569)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint23"), NodePath("../NavPoint15"), NodePath("../NavPoint3"), NodePath("../NavPoint21"), NodePath("../../EventSpawnLocations/EventNavPoint2"), NodePath("../../EventSpawnLocations/EventNavPoint9")]
+connections = [NodePath("../NavPoint23"), NodePath("../NavPoint15"), NodePath("../NavPoint3"), NodePath("../NavPoint21"), NodePath("../../PossibleEventNodes/PeasantBlock10/EventNavPoint2"), NodePath("../../PossibleEventNodes/NobleHouse/EventNavPoint9")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint23" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-1700, 159)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint4"), NodePath("../NavPoint22"), NodePath("../NavPoint24"), NodePath("../../EventSpawnLocations/EventNavPoint3")]
+connections = [NodePath("../NavPoint4"), NodePath("../NavPoint22"), NodePath("../NavPoint24"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped/EventNavPoint3")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint24" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-1706, -271)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint14"), NodePath("../NavPoint25"), NodePath("../NavPoint5"), NodePath("../NavPoint23"), NodePath("../../EventSpawnLocations/EventNavPoint7"), NodePath("../../EventSpawnLocations/EventNavPoint6")]
+connections = [NodePath("../NavPoint14"), NodePath("../NavPoint25"), NodePath("../NavPoint5"), NodePath("../NavPoint23"), NodePath("../../PossibleEventNodes/PeasantBlock1Flipped6/EventNavPoint7"), NodePath("../../PossibleEventNodes/PeasantBlock2/EventNavPoint6")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint25" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(-1698, -741)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint13"), NodePath("../NavPoint6"), NodePath("../NavPoint9"), NodePath("../NavPoint24"), NodePath("../../EventSpawnLocations/EventNavPoint21"), NodePath("../../EventSpawnLocations/EventNavPoint22")]
+connections = [NodePath("../NavPoint13"), NodePath("../NavPoint6"), NodePath("../NavPoint9"), NodePath("../NavPoint24"), NodePath("../../PossibleEventNodes/PeasantBlock17/EventNavPoint21"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped12/EventNavPoint22")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint26" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1732, 2006)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint"), NodePath("../NavPoint27"), NodePath("../NavPoint43"), NodePath("../../EventSpawnLocations/EventNavPoint53"), NodePath("../../EventSpawnLocations/EventNavPoint54")]
+connections = [NodePath("../NavPoint"), NodePath("../NavPoint27"), NodePath("../NavPoint43"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped9/EventNavPoint53"), NodePath("../../PossibleEventNodes/PeasantBlock14/EventNavPoint54")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint27" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1732, 1611)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint44"), NodePath("../NavPoint26"), NodePath("../NavPoint28"), NodePath("../NavPoint42"), NodePath("../../EventSpawnLocations/EventNavPoint57"), NodePath("../../EventSpawnLocations/EventNavPoint50")]
+connections = [NodePath("../NavPoint44"), NodePath("../NavPoint26"), NodePath("../NavPoint28"), NodePath("../NavPoint42"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped22/EventNavPoint57"), NodePath("../../PossibleEventNodes/PeasantBlock1Flipped9/EventNavPoint50")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint44" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(2, 1593)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint"), NodePath("../NavPoint2"), NodePath("../NavPoint27"), NodePath("../../EventSpawnLocations/EventNavPoint51")]
+connections = [NodePath("../NavPoint"), NodePath("../NavPoint2"), NodePath("../NavPoint27"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped21/EventNavPoint51")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint28" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1751, 1124)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint2"), NodePath("../NavPoint29"), NodePath("../NavPoint27"), NodePath("../NavPoint41"), NodePath("../../EventSpawnLocations/EventNavPoint48"), NodePath("../../EventSpawnLocations/EventNavPoint49")]
+connections = [NodePath("../NavPoint2"), NodePath("../NavPoint29"), NodePath("../NavPoint27"), NodePath("../NavPoint41"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped11/EventNavPoint48"), NodePath("../../PossibleEventNodes/NobleHouse2/EventNavPoint49")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint29" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1755, 699)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint30"), NodePath("../NavPoint28"), NodePath("../NavPoint40"), NodePath("../../EventSpawnLocations/EventNavPoint45")]
+connections = [NodePath("../NavPoint30"), NodePath("../NavPoint28"), NodePath("../NavPoint40"), NodePath("../../PossibleEventNodes/PeasantBlock7/EventNavPoint45")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint30" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1775, 242)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint4"), NodePath("../NavPoint31"), NodePath("../NavPoint29"), NodePath("../NavPoint39"), NodePath("../../EventSpawnLocations/EventNavPoint42"), NodePath("../../EventSpawnLocations/EventNavPoint43")]
+connections = [NodePath("../NavPoint4"), NodePath("../NavPoint31"), NodePath("../NavPoint29"), NodePath("../NavPoint39"), NodePath("../../PossibleEventNodes/PeasantBlock1Flipped/EventNavPoint42"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped3/EventNavPoint43")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint31" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1758, -217)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint5"), NodePath("../NavPoint30"), NodePath("../NavPoint32"), NodePath("../NavPoint38"), NodePath("../../EventSpawnLocations/EventNavPoint39"), NodePath("../../EventSpawnLocations/EventNavPoint38")]
+connections = [NodePath("../NavPoint5"), NodePath("../NavPoint30"), NodePath("../NavPoint32"), NodePath("../NavPoint38"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped4/EventNavPoint39"), NodePath("../../PossibleEventNodes/PeasantBlock4/EventNavPoint38")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint32" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1757, -730)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint6"), NodePath("../NavPoint31"), NodePath("../NavPoint33"), NodePath("../NavPoint37"), NodePath("../../EventSpawnLocations/EventNavPoint35")]
+connections = [NodePath("../NavPoint6"), NodePath("../NavPoint31"), NodePath("../NavPoint33"), NodePath("../NavPoint37"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped20/EventNavPoint35")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint33" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1767, -1214)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint34"), NodePath("../NavPoint32"), NodePath("../NavPoint36"), NodePath("../../EventSpawnLocations/EventNavPoint34")]
+connections = [NodePath("../NavPoint34"), NodePath("../NavPoint32"), NodePath("../NavPoint36"), NodePath("../../PossibleEventNodes/PeasantBlock12/EventNavPoint34")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint34" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(1751, -1653)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint8"), NodePath("../NavPoint35"), NodePath("../NavPoint33"), NodePath("../../EventSpawnLocations/EventNavPoint31"), NodePath("../../EventSpawnLocations/EventNavPoint30")]
+connections = [NodePath("../NavPoint8"), NodePath("../NavPoint35"), NodePath("../NavPoint33"), NodePath("../../PossibleEventNodes/PeasantBlock13/EventNavPoint31"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped25/EventNavPoint30")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint35" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(3135, -1666)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint34"), NodePath("../NavPoint36"), NodePath("../../EventSpawnLocations/EventNavPoint32")]
+connections = [NodePath("../NavPoint34"), NodePath("../NavPoint36"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped18/EventNavPoint32")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint36" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(3134, -1174)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint37"), NodePath("../NavPoint35"), NodePath("../NavPoint33"), NodePath("../../EventSpawnLocations/EventNavPoint33")]
+connections = [NodePath("../NavPoint37"), NodePath("../NavPoint35"), NodePath("../NavPoint33"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped19/EventNavPoint33")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint37" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(3136, -710)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint38"), NodePath("../NavPoint32"), NodePath("../NavPoint36"), NodePath("../../EventSpawnLocations/EventNavPoint36")]
+connections = [NodePath("../NavPoint38"), NodePath("../NavPoint32"), NodePath("../NavPoint36"), NodePath("../../PossibleEventNodes/PeasantBlock1Flipped8/EventNavPoint36")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint38" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(3133, -185)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint31"), NodePath("../NavPoint39"), NodePath("../NavPoint37"), NodePath("../../EventSpawnLocations/EventNavPoint37")]
+connections = [NodePath("../NavPoint31"), NodePath("../NavPoint39"), NodePath("../NavPoint37"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped5/EventNavPoint37")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint39" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(3137, 269)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint40"), NodePath("../NavPoint38"), NodePath("../NavPoint30"), NodePath("../../EventSpawnLocations/EventNavPoint44")]
+connections = [NodePath("../NavPoint40"), NodePath("../NavPoint38"), NodePath("../NavPoint30"), NodePath("../../PossibleEventNodes/PeasantBlock1Flipped2/EventNavPoint44")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint40" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(3130, 743)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint39"), NodePath("../NavPoint41"), NodePath("../NavPoint29"), NodePath("../../EventSpawnLocations/EventNavPoint46")]
+connections = [NodePath("../NavPoint39"), NodePath("../NavPoint41"), NodePath("../NavPoint29"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped10/EventNavPoint46")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint41" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(3127, 1194)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint40"), NodePath("../NavPoint42"), NodePath("../NavPoint28"), NodePath("../../EventSpawnLocations/EventNavPoint47")]
+connections = [NodePath("../NavPoint40"), NodePath("../NavPoint42"), NodePath("../NavPoint28"), NodePath("../../PossibleEventNodes/PeasantBlock1Flipped5/EventNavPoint47")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint42" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(3142, 1617)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint43"), NodePath("../NavPoint27"), NodePath("../NavPoint41"), NodePath("../../EventSpawnLocations/EventNavPoint56")]
+connections = [NodePath("../NavPoint43"), NodePath("../NavPoint27"), NodePath("../NavPoint41"), NodePath("../../PossibleEventNodes/PeasantBlock1Flipped10/EventNavPoint56")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="NavPoint43" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
 position = Vector2(3150, 2027)
 script = ExtResource("13_7ogvl")
-connections = [NodePath("../NavPoint26"), NodePath("../NavPoint42"), NodePath("../../EventSpawnLocations/EventNavPoint55")]
+connections = [NodePath("../NavPoint26"), NodePath("../NavPoint42"), NodePath("../../PossibleEventNodes/PeasantBlock2Flipped24/EventNavPoint55")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="ChurchNavPoint" type="Marker2D" parent="Map/UnitNavPoints" node_paths=PackedStringArray("connections")]
-position = Vector2(-423, -1054)
+position = Vector2(-437, -1061)
 script = ExtResource("13_7ogvl")
 connections = [NodePath("../NavPoint6"), NodePath("../NavPoint7")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
