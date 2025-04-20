@@ -1,12 +1,25 @@
-[gd_scene load_steps=8 format=3 uid="uid://c2gocuhw2o7py"]
 
-[ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="2_7g6em"]
+[gd_scene load_steps=12 format=3 uid="uid://c2gocuhw2o7py"]
+
+[ext_resource type="Texture2D" uid="uid://1qgmm6hsagsh" path="res://Assets/sprites/main_menu.png" id="2_0l81c"]
 [ext_resource type="PackedScene" uid="uid://glhpumkx46qg" path="res://examples-from-addons/gwj_options_menu/scenes/options_menu_example.tscn" id="2_od2wv"]
+[ext_resource type="FontFile" uid="uid://dh20y7wl6p0hh" path="res://Assets/fonts/text-font/MrsSaintDelafield-Regular.ttf" id="3_od2wv"]
+[ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="2_7g6em"]
 [ext_resource type="AudioStream" uid="uid://dvbk3bchhy270" path="res://Assets/sfx/select.wav" id="3_puqa6"]
-[ext_resource type="FontFile" uid="uid://da2t6lyf41wty" path="res://Assets/fonts/open-sans/open-sans-bold.ttf" id="4"]
+
 [ext_resource type="Script" uid="uid://dfnwymtygg1to" path="res://Scenes/menu/game_version.gd" id="4_3hod2"]
 [ext_resource type="Script" uid="uid://cvc42inud8fxx" path="res://Scenes/menu/menu.gd" id="5"]
 [ext_resource type="Script" uid="uid://baky6bgu7psf2" path="res://Scenes/menu/godot_version.gd" id="5_fdyjp"]
+[ext_resource type="Texture2D" uid="uid://dl8fligor74wb" path="res://Assets/sprites/buttons/start_button.png" id="5_wksr7"]
+[ext_resource type="Texture2D" uid="uid://0jm5q4t84lp7" path="res://Assets/sprites/buttons/options_button.png" id="6_bro2n"]
+[ext_resource type="Texture2D" uid="uid://cirpswi23jmms" path="res://Assets/sprites/buttons/exit_button.png" id="7_tumgr"]
+[ext_resource type="LabelSettings" uid="uid://0j6iv7y6s63s" path="res://Resources/label_settings/dialogue_label_settings.tres" id="8_pofsc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fpwaj"]
+font_size = 128
+shadow_size = 16
+shadow_color = Color(0, 0, 0, 0.282353)
+shadow_offset = Vector2(0, 4)
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -19,14 +32,14 @@ script = ExtResource("5")
 button_focus_sound = ExtResource("2_7g6em")
 button_click_sound = ExtResource("3_puqa6")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.176471, 0.682353, 0.647059, 1)
+texture = ExtResource("2_0l81c")
 
 [node name="OptionsLayer" type="CanvasLayer" parent="."]
 visible = false
@@ -59,16 +72,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -8.0
 offset_right = -8.0
-offset_bottom = -339.0
+offset_bottom = -401.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Title" type="Label" parent="MarginContainer/Control/CenterContainer"]
 layout_mode = 2
-theme_override_fonts/font = ExtResource("4")
-theme_override_font_sizes/font_size = 60
-text = "Godot Wild Jam #80"
-uppercase = true
+theme_override_fonts/font = ExtResource("3_od2wv")
+theme_override_font_sizes/font_size = 128
+text = "Soul Absence"
+label_settings = SubResource("LabelSettings_fpwaj")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Control"]
 layout_mode = 1
@@ -85,27 +98,31 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 16
 
-[node name="PlayButton" type="Button" parent="MarginContainer/Control/VBoxContainer"]
+[node name="PlayButton" type="TextureButton" parent="MarginContainer/Control/VBoxContainer"]
 custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
 focus_neighbor_bottom = NodePath("../OptionsButton")
 focus_next = NodePath("../OptionsButton")
-text = "START"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_wksr7")
 
-[node name="OptionsButton" type="Button" parent="MarginContainer/Control/VBoxContainer"]
+
+[node name="OptionsButton" type="TextureButton" parent="MarginContainer/Control/VBoxContainer"]
 custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
 focus_neighbor_top = NodePath("../PlayButton")
 focus_neighbor_bottom = NodePath("../ExitButton")
 focus_next = NodePath("../ExitButton")
-text = "OPTIONS"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_bro2n")
 
-[node name="ExitButton" type="Button" parent="MarginContainer/Control/VBoxContainer"]
+[node name="ExitButton" type="TextureButton" parent="MarginContainer/Control/VBoxContainer"]
 custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
 focus_neighbor_top = NodePath("../OptionsButton")
 focus_previous = NodePath("../PlayButton")
-text = "EXIT"
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("7_tumgr")
 
 [node name="Version" type="VBoxContainer" parent="MarginContainer/Control"]
 layout_mode = 1
@@ -120,6 +137,7 @@ grow_vertical = 0
 layout_mode = 2
 theme_type_variation = &"LabelSmall"
 text = "<x.y.z>"
+label_settings = ExtResource("8_pofsc")
 script = ExtResource("4_3hod2")
 
 [node name="GodotVersion" type="Label" parent="MarginContainer/Control/Version"]
@@ -127,6 +145,7 @@ layout_mode = 2
 theme_type_variation = &"LabelSmall"
 theme_override_colors/font_color = Color(0.92549, 0.92549, 0.92549, 1)
 text = "<GodotVersion>"
+label_settings = ExtResource("8_pofsc")
 script = ExtResource("5_fdyjp")
 
 [node name="Credits" type="VBoxContainer" parent="MarginContainer/Control"]
@@ -154,30 +173,35 @@ layout_mode = 2
 theme_type_variation = &"LabelSmall"
 theme_override_colors/font_color = Color(0.92549, 0.92549, 0.92549, 1)
 text = "Aria (BuyMyMojo)"
+label_settings = ExtResource("8_pofsc")
 
 [node name="Developer2" type="Label" parent="MarginContainer/Control/Credits"]
 layout_mode = 2
 theme_type_variation = &"LabelSmall"
 theme_override_colors/font_color = Color(0.886275, 0.87451, 0.87451, 1)
 text = "Edward Ikor"
+label_settings = ExtResource("8_pofsc")
 
 [node name="Developer3" type="Label" parent="MarginContainer/Control/Credits"]
 layout_mode = 2
 theme_type_variation = &"LabelSmall"
 theme_override_colors/font_color = Color(0.886275, 0.87451, 0.87451, 1)
 text = "Francisco"
+label_settings = ExtResource("8_pofsc")
 
 [node name="Developer4" type="Label" parent="MarginContainer/Control/Credits"]
 layout_mode = 2
 theme_type_variation = &"LabelSmall"
 theme_override_colors/font_color = Color(0.886275, 0.87451, 0.87451, 1)
 text = "Joyss"
+label_settings = ExtResource("8_pofsc")
 
 [node name="Developer5" type="Label" parent="MarginContainer/Control/Credits"]
 layout_mode = 2
 theme_type_variation = &"LabelSmall"
 theme_override_colors/font_color = Color(0.886275, 0.87451, 0.87451, 1)
 text = "Raptor"
+label_settings = ExtResource("8_pofsc")
 
 [node name="MenuSFXPlayer" type="AudioStreamPlayer" parent="."]
 bus = &"SFX"

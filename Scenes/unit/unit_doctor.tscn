@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://lmu1ghy3x6xw"]
+
+[ext_resource type="PackedScene" uid="uid://b56hnxnj7ylg8" path="res://Scenes/unit/unit_parent.tscn" id="1_swhp4"]
+
+[node name="Unit" instance=ExtResource("1_swhp4")]
+
+[node name="DoctorSprite" parent="." index="0"]
+visible = true

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bi7qnrg3bmnte"]
+
+[ext_resource type="PackedScene" uid="uid://b56hnxnj7ylg8" path="res://Scenes/unit/unit_parent.tscn" id="1_y346h"]
+
+[node name="Unit" instance=ExtResource("1_y346h")]
+unit_type = 1
+
+[node name="PreistSprite" parent="." index="1"]
+visible = true

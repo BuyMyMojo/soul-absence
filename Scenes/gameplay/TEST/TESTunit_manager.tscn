@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://wbss7rtj2nrf"]
+
+[ext_resource type="Script" uid="uid://clkpn8v3v40b8" path="res://Scripts/TEST_unit_manager.gd" id="1_lmv0w"]
+
+[node name="TESTUnitManager" type="Node2D"]
+script = ExtResource("1_lmv0w")

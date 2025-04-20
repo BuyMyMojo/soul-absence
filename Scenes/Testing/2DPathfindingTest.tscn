@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://prnhs6jbi2y5"]
 
-[ext_resource type="Texture2D" uid="uid://wgw88tinig5v" path="res://Assets/sprites/icon.svg" id="1_8x0qq"]
-[ext_resource type="Texture2D" uid="uid://dtwpm3uclaspj" path="res://Assets/sprites/icon.png" id="2_qvykp"]
+[ext_resource type="Texture2D" uid="uid://wgw88tinig5v" path="res://Assets/sprites/DEBUG/icon.svg" id="1_8x0qq"]
+[ext_resource type="Texture2D" uid="uid://dtwpm3uclaspj" path="res://Assets/sprites/DEBUG/icon.png" id="2_qvykp"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_qvykp"]
 vertices = PackedVector2Array(56, 55, 1207, 59, 1203, 85, 527.422, 74.6562, 1198, 625, 1199, 673, 104, 663, 146, 642, 122, 498, 154, 514, 1189, 498, 1214, 515, 1209, 407, 1176, 427, 124, 402, 96, 419, 109, 267, 135, 284, 1180, 282, 1206, 299, 1190, 209, 1170, 222, 120, 182, 96, 198, 93, 68, 517, 144, 440, 144, 435.273, 73.2422)

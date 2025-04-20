@@ -1,0 +1,115 @@
+[gd_scene load_steps=7 format=3 uid="uid://bld26qu1653j7"]
+
+[ext_resource type="Script" uid="uid://klc3667wvlap" path="res://Scenes/dialogue/dialogue_container.gd" id="1_2bcfh"]
+[ext_resource type="Texture2D" uid="uid://da653ustssjlf" path="res://Assets/sprites/doctor_image.png" id="1_a1ce6"]
+[ext_resource type="Texture2D" uid="uid://o4jylfwvb4my" path="res://Assets/sprites/paper_background.png" id="2_gbuxj"]
+[ext_resource type="LabelSettings" uid="uid://0j6iv7y6s63s" path="res://Resources/label_settings/dialogue_label_settings.tres" id="2_gsca2"]
+[ext_resource type="Texture2D" uid="uid://blimkuqy7it1d" path="res://Assets/sprites/priest_image.png" id="2_weph6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gbuxj"]
+font_size = 48
+shadow_size = 8
+shadow_color = Color(0.0687983, 0.0687983, 0.0687983, 0.745098)
+shadow_offset = Vector2(1, 2)
+
+[node name="DialogueContainer" type="Control"]
+custom_minimum_size = Vector2(0, 192)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -360.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 4
+script = ExtResource("1_2bcfh")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -656.0
+offset_top = -413.0
+offset_right = 656.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer"]
+modulate = Color(1, 1, 1, 0.686275)
+layout_mode = 2
+texture = ExtResource("2_gbuxj")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="NpcNameLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Citizen"
+label_settings = SubResource("LabelSettings_gbuxj")
+
+[node name="NpcTextLabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+text = "[NPC DIALOGUE]"
+label_settings = ExtResource("2_gsca2")
+autowrap_mode = 2
+
+[node name="FactListlabel" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "[FACT LIST]"
+label_settings = ExtResource("2_gsca2")
+autowrap_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer2"]
+layout_mode = 2
+text = "Who will you send?"
+label_settings = ExtResource("2_gsca2")
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(360, 300)
+layout_mode = 2
+alignment = 2
+
+[node name="DocButton" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer"]
+custom_minimum_size = Vector2(192, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_a1ce6")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="PriestButton" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer"]
+custom_minimum_size = Vector2(192, 0)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_weph6")
+ignore_texture_size = true
+stretch_mode = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/DocButton" to="." method="_on_doc_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/PriestButton" to="." method="_on_priest_button_pressed"]

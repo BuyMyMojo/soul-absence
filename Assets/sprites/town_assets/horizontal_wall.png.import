@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://be0pdaffbs0ws"
-path="res://.godot/imported/DEBUG_NavPoint.png-ce3867310d95b37955f8b212d80115c1.ctex"
+uid="uid://c5gj7o2qp5ksm"
+path="res://.godot/imported/horizontal_wall.png-0cdebf732622be9b6c175d8420a44c9b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/DEBUG_NavPoint.png"
-dest_files=["res://.godot/imported/DEBUG_NavPoint.png-ce3867310d95b37955f8b212d80115c1.ctex"]
+source_file="res://Assets/sprites/town_assets/horizontal_wall.png"
+dest_files=["res://.godot/imported/horizontal_wall.png-0cdebf732622be9b6c175d8420a44c9b.ctex"]
 
 [params]
 

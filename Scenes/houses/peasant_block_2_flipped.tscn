@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cuoex3pjbvpv6"]
+
+[ext_resource type="PackedScene" uid="uid://cwxtebv520vtj" path="res://Scenes/house_base/house_base.tscn" id="1_gp6nd"]
+[ext_resource type="Texture2D" uid="uid://cg5xlwhghgqvn" path="res://Assets/sprites/town_assets/house_peasant_1.png" id="2_gp6nd"]
+
+[node name="PeasantBlock2Flipped" instance=ExtResource("1_gp6nd")]
+
+[node name="Sprite2D" parent="." index="0"]
+position = Vector2(3.05176e-05, 2)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("2_gp6nd")
