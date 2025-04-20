@@ -27,13 +27,13 @@ func _on_PlayButton_pressed() -> void:
 	
 	var params := {
 		"show_progress_bar": true,
-		"a_number": 10,
-		"a_string": "Ciao!",
-		"an_array": [1, 2, 3, 4],
-		"a_dict": {
-			"name": "test",
-			"val": 15
-		},
+		#"a_number": 10,
+		#"a_string": "Ciao!",
+		#"an_array": [1, 2, 3, 4],
+		#"a_dict": {
+			#"name": "test",
+			#"val": 15
+		#},
 	}
 	Game.change_scene_to_file("res://Scenes/gameplay/gameplay.tscn", params)
 
