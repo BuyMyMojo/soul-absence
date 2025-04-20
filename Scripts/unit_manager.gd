@@ -4,8 +4,8 @@ class_name UnitManager extends Node
 @onready var possible_event_nodes: Node2D = %PossibleEventNodes
 @onready var church_nav_point: NavPoint = %ChurchNavPoint
 
-var doctor_unit = preload("res://Scenes/unit/unit_doctor.tscn")
-var priest_unit = preload("res://Scenes/unit/unit_preist.tscn")
+const DOCTOR_UNIT = preload("res://Scenes/unit/unit_doctor.tscn")
+const PRIEST_UNIT = preload("res://Scenes/unit/unit_preist.tscn")
 
 var astar = AStar2D.new()
 
@@ -26,9 +26,9 @@ func _spawn_unit(type: Global.UnitType, target_location: Vector2) -> void:
 	var unit: Unit
 	
 	if type == Global.UnitType.DOCTOR:
-		unit = doctor_unit.instantiate()
+		unit = DOCTOR_UNIT.instantiate()
 	else:
-		unit = priest_unit.instantiate()
+		unit = PRIEST_UNIT.instantiate()
 	
 	# Spawn at church
 	unit.global_position = spawn_point.global_position
