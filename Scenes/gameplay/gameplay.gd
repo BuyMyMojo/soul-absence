@@ -1,11 +1,15 @@
 extends Node
 
 #region Vars and consts
+const DIALOGUE_CONTAINER = preload("res://Scenes/dialogue/dialogue_container.tscn")
+
 @onready var timers_node: Node = $Timers
 @onready var random_event_timer: Timer = $Timers/RandomEventTimer
 
 @onready var possible_event_nodes: Node2D = %PossibleEventNodes
 @onready var dialogue_container: Control = %DialogueContainer
+
+@onready var ui_layer: CanvasLayer = %"UI Layer"
 
 const START_TIMER_WAIT_TIME: float = 	2.0
 const EVENT_WAIT_TIME: float = 			3.0
@@ -32,13 +36,12 @@ func _ready() -> void:
 	random_event_timer.start()
 	SignalBus.event_pin_clicked.connect(_event_pin_clicked)
 	
-
 func _process(delta):
 	pass
 
 func _event_pin_clicked():
-	dialogue_container.visible = true
-	
+	var new_dialogue_container = DIALOGUE_CONTAINER.instantiate()
+	ui_layer.add_child(new_dialogue_container)
 
 func random_house_select() -> Node2D:
 	var random_index = randi() % possible_event_nodes.get_child_count()
@@ -48,7 +51,7 @@ func random_house_select() -> Node2D:
 func _on_random_event_timer_timeout() -> void:
 	# Set next timer to be from 10 to 30 seconds from the end of the last one
 	random_event_timer.wait_time = float((randi() % 20) + START_TIMER_WAIT_TIME)
-	
+
 	#print("Event!!!!!! next event: " + str(random_event_timer.wait_time))
 	# House selected for random event
 	var selected_house: Node2D = random_house_select()

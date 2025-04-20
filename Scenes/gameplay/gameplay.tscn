@@ -1,7 +1,6 @@
-[gd_scene load_steps=21 format=4 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=20 format=4 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
-[ext_resource type="PackedScene" uid="uid://bld26qu1653j7" path="res://Scenes/dialogue/dialogue_container.tscn" id="3_2klpb"]
 [ext_resource type="PackedScene" uid="uid://chise44bjuof6" path="res://Scenes/houses/noble_house.tscn" id="4_1f1h4"]
 [ext_resource type="Script" uid="uid://bhgboyg8ipyan" path="res://addons/TopDownCamera2D/top_down_camera_2d.gd" id="4_1f1us"]
 [ext_resource type="Texture2D" uid="uid://c5gj7o2qp5ksm" path="res://Assets/sprites/town_assets/horizontal_wall.png" id="4_yl1gb"]
@@ -35,13 +34,10 @@ sources/1 = SubResource("TileSetAtlasSource_lq6rj")
 script = ExtResource("5")
 
 [node name="UI Layer" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
 
 [node name="UI" parent="UI Layer" instance=ExtResource("5_y31l6")]
 metadata/_edit_lock_ = true
-
-[node name="DialogueContainer" parent="UI Layer" instance=ExtResource("3_2klpb")]
-unique_name_in_owner = true
-visible = false
 
 [node name="PauseLayer" parent="." instance=ExtResource("2")]
 layer = 100

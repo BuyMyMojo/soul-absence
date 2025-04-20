@@ -7,9 +7,33 @@ extends Control
 var correct_choice: int 
 
 var dialogues_array: Array = [
-	["Help... I can't feel my legs...",
-	"The patient does not seem to be able to walk, and their eyes are turning pale.",
+	['"Help... I can\'t feel my legs..."',
+	"The patient does not seem to be able to walk, is shivering, and their eyes are turning pale.",
 	Global.UnitType.PRIEST],
+	
+	['"I feel a terrible emptiness inside me."',
+	"Patient's voice is cold and distant.",
+	Global.UnitType.PRIEST],
+	
+	['"It is over for me... I cannot be saved..."',
+	"Patient's fingers are frostbitten.",
+	Global.UnitType.DOCTOR],
+	
+	['(The patient is silent.)',
+	"The patient's breath is shallow, and they are missing a finger, yet they do not react to the pain.",
+	Global.UnitType.PRIEST],
+	
+	['"I have dreams of a huge void swallowing me."',
+	"The patient clutching a Church insignia, and seems to have a high fever with an infected wound.",
+	Global.UnitType.DOCTOR],
+	
+	['"God won\'t hear our prayers. He has forsaken us."',
+	"The patient limps and struggles to put weight on their left leg.",
+	Global.UnitType.DOCTOR],
+	
+	['"Church scum! Soulstealer! Wretched crook!"',
+	'"Patient is wheezing, shivering and has pale eyes."',
+	Global.UnitType.PRIEST]
 ]
 
 func _ready() -> void:
@@ -18,24 +42,19 @@ func _ready() -> void:
 	npc_text_label.text = dialogues_array[random_dialogue_index][0]
 	fact_listlabel.text = dialogues_array[random_dialogue_index][1]
 	correct_choice = dialogues_array[random_dialogue_index][2]
+
+func choice_check(choice):
+	if choice == correct_choice:
+		Global.people_cured += 1
+		Global.people_sick -= 1
+	else:
+		Global.people_sick += 2
 	
-	visible = false
+	queue_free()
 
 func _on_doc_button_pressed() -> void:
-	#print("Doctor chosen")
-	if correct_choice == Global.UnitType.DOCTOR:
-		print('true!!!!')
-	else:
-		print('womp womp')
-	
-	visible = false
+	choice_check(Global.UnitType.DOCTOR)
 
 
 func _on_priest_button_pressed() -> void:
-	#print("Priest chosen")
-	if correct_choice == Global.UnitType.PRIEST:
-		print('lesgo!!!!')
-	else:
-		print('wompity womp')
-		
-	visible = false
+	choice_check(Global.UnitType.PRIEST)

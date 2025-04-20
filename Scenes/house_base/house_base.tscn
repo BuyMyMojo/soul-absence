@@ -12,7 +12,6 @@ var has_event: bool = false
 
 @onready var event_signal_ping: Area2D = $EventSignalPing
 @onready var event_signal_sprite: Sprite2D = $EventSignalPing/EventSignalSprite
-
 @export var house_type: Global.HouseType
 #endregion
 
