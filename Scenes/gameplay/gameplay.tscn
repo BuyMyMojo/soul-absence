@@ -676,9 +676,6 @@ script = ExtResource("13_7ogvl")
 debug_texture = ExtResource("14_vdeau")
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
-[node name="Church" parent="Map/PossibleEventNodes" instance=ExtResource("11_7ogvl")]
-position = Vector2(-637, -1169)
-
 [node name="UnitNavPoints" type="Node2D" parent="Map"]
 unique_name_in_owner = true
 
@@ -998,6 +995,7 @@ connections = [NodePath("../NavPoint6"), NodePath("../NavPoint7")]
 metadata/_custom_type_script = "uid://7pp7nxmr0c54"
 
 [node name="WallsSouth" type="Node2D" parent="Map"]
+y_sort_enabled = true
 
 [node name="VerticalWall" type="Sprite2D" parent="Map/WallsSouth"]
 position = Vector2(-3281, -2249)
@@ -1170,6 +1168,9 @@ texture = ExtResource("4_yl1gb")
 position = Vector2(2912.5, 2133.75)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_yl1gb")
+
+[node name="Church" parent="." instance=ExtResource("11_7ogvl")]
+position = Vector2(-637, -1169)
 
 [node name="UnitManager" type="Node" parent="."]
 script = ExtResource("18_lq6rj")
