@@ -20,6 +20,9 @@ const EVENT_WAIT_TIME: float = 			3.0
 @onready var game_over: CanvasLayer = $GameOver
 @onready var victory: CanvasLayer = $Victory
 
+@onready var main_theme_layer_2: AudioStreamPlayer = $Audio/MainThemeLayer2
+@onready var main_theme_layer_3: AudioStreamPlayer = $Audio/MainThemeLayer3
+
 var is_game_over: bool = false
 
 #endregion
@@ -115,6 +118,29 @@ func _on_population_status_update_timer_timeout() -> void:
 		sfx_random_cough_male.play()
 	else:
 		sfx_random_cough_female.play()
+	
+	const DEFAULT_MUSIC_DB: float = -2.0
+	const FADE_IN_OUT_DURATION: float = 2.0
+	const DISABLED_DB: float = -80.0
+	
+	# If sick are less than 30%
+	if Global.people_sick < Global.POPULATION_30_PERCENT:
+		# If the two layers are not disabled
+		if main_theme_layer_2.volume_db != DISABLED_DB and main_theme_layer_3.volume_db != DISABLED_DB:
+			var layer2_disabler_tween: Tween = get_tree().create_tween()
+			var layer3_disabler_tween: Tween = get_tree().create_tween()
+			layer2_disabler_tween.tween_property(main_theme_layer_2, "volume_db", DISABLED_DB, FADE_IN_OUT_DURATION)
+			layer3_disabler_tween.tween_property(main_theme_layer_3, "volume_db", DISABLED_DB, FADE_IN_OUT_DURATION)
+			
+	# If sick are between 30% and 60%
+	elif Global.people_sick >= Global.POPULATION_30_PERCENT and Global.people_sick < Global.POPULATION_60_PERCENT:
+		var layer2_tween: Tween = get_tree().create_tween()
+		layer2_tween.tween_property(main_theme_layer_2, "volume_db", DEFAULT_MUSIC_DB, FADE_IN_OUT_DURATION)
+		
+	# If sick are more than 60%
+	elif Global.people_sick >= Global.POPULATION_60_PERCENT:
+		var layer3_tween: Tween = get_tree().create_tween()
+		layer3_tween.tween_property(main_theme_layer_3, "volume_db", DEFAULT_MUSIC_DB, FADE_IN_OUT_DURATION)
 
 func play_cured():
 	sfx_cured.play()

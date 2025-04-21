@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://c2gocuhw2o7py"]
+[gd_scene load_steps=19 format=3 uid="uid://c2gocuhw2o7py"]
 
 [ext_resource type="Texture2D" uid="uid://1qgmm6hsagsh" path="res://Assets/sprites/main_menu.png" id="2_0l81c"]
 [ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="2_7g6em"]
@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cq7nfagxg3i3u" path="res://Assets/sprites/Controls/keyboard_question_outline.svg" id="14_fpwaj"]
 [ext_resource type="Texture2D" uid="uid://c0rwxroj1e6da" path="res://Assets/sprites/Controls/keyboard_question.svg" id="15_fj2fy"]
 [ext_resource type="FontFile" uid="uid://da2t6lyf41wty" path="res://Assets/fonts/open-sans/open-sans-bold.ttf" id="16_fj2fy"]
+[ext_resource type="AudioStream" uid="uid://ben3n46h65n0p" path="res://Assets/audio/music/Soul Abscence.mp3" id="17_d2wo7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fpwaj"]
 font_size = 128
@@ -232,8 +233,17 @@ Controls & Info"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MenuSFXPlayer" type="AudioStreamPlayer" parent="."]
+[node name="Audio" type="Node" parent="."]
+
+[node name="MenuSFXPlayer" type="AudioStreamPlayer" parent="Audio"]
+volume_db = -5.0
 bus = &"SFX"
+
+[node name="MainMenuTheme" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("17_d2wo7")
+volume_db = -2.0
+autoplay = true
+bus = &"BGM"
 
 [connection signal="visibility_changed" from="OptionsLayer" to="." method="_on_options_layer_visibility_changed"]
 [connection signal="focus_entered" from="MarginContainer/Control/VBoxContainer/PlayButton" to="." method="_on_button_focused"]

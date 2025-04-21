@@ -7,7 +7,7 @@ extends Control
 @onready var options_layer: CanvasLayer = $OptionsLayer
 @onready var controls_layer: CanvasLayer = $ControlsLayer
 
-@onready var menu_sfx_player: AudioStreamPlayer = $MenuSFXPlayer
+@onready var menu_sfx_player: AudioStreamPlayer = $Audio/MenuSFXPlayer
 
 @export var button_focus_sound: AudioStream
 @export var button_click_sound: AudioStream

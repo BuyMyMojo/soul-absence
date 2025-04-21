@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=4 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=51 format=4 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://dargaogktwt8h" path="res://Scenes/tutorial_layer/tutorial_layer.tscn" id="2_b51cm"]
@@ -42,7 +42,10 @@
 [ext_resource type="AudioStream" uid="uid://brxmuhw8tnce2" path="res://Assets/audio/sfx/get_cured.wav" id="39_l77dt"]
 [ext_resource type="AudioStream" uid="uid://didtnaovhud2c" path="res://Assets/audio/sfx/get_sick.wav" id="40_k4mi4"]
 [ext_resource type="AudioStream" uid="uid://b8sfas0ojasj6" path="res://Assets/sfx/error_008.ogg" id="40_l77dt"]
-[ext_resource type="Script" uid="uid://bvi6tiacxi6i4" path="res://Scenes/gameplay/spawn_sfx.gd" id="43_waxki"]
+[ext_resource type="AudioStream" uid="uid://3jaj72rn4n2x" path="res://Assets/audio/music/SfS_Layer_1.mp3" id="43_6ndji"]
+[ext_resource type="Script" path="res://Scenes/gameplay/spawn_sfx.gd" id="43_waxki"]
+[ext_resource type="AudioStream" uid="uid://cj4o7eayji28" path="res://Assets/audio/music/SfS_Layer_2.mp3" id="44_vpbpw"]
+[ext_resource type="AudioStream" uid="uid://ccdfdxpmj3wir" path="res://Assets/audio/music/SfS_Layer_3.mp3" id="45_iv8n1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lq6rj"]
 texture = ExtResource("15_lq6rj")
@@ -1201,13 +1204,13 @@ bus = &"SFX"
 
 [node name="SfxRandomCoughMale" type="AudioStreamPlayer" parent="Audio"]
 stream = SubResource("AudioStreamRandomizer_8814m")
-volume_db = -17.5
+volume_db = -12.5
 autoplay = true
 bus = &"SFX"
 
 [node name="SfxRandomCoughFemale" type="AudioStreamPlayer" parent="Audio"]
 stream = SubResource("AudioStreamRandomizer_ievcx")
-volume_db = -17.5
+volume_db = -12.5
 autoplay = true
 bus = &"SFX"
 
@@ -1224,6 +1227,21 @@ bus = &"SFX"
 [node name="SfxError" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("40_l77dt")
 bus = &"SFX"
+
+[node name="MainThemeLayer1" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("43_6ndji")
+volume_db = -2.0
+autoplay = true
+
+[node name="MainThemeLayer2" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("44_vpbpw")
+volume_db = -80.0
+autoplay = true
+
+[node name="MainThemeLayer3" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("45_iv8n1")
+volume_db = -80.0
+autoplay = true
 
 [node name="SpawnSFX" type="Node" parent="Audio"]
 script = ExtResource("43_waxki")

@@ -11,6 +11,8 @@ var is_currently_in_decision: bool = false
 @onready var rng := RandomNumberGenerator.new()
 
 const population_total: int = 120
+const POPULATION_30_PERCENT: int = int(population_total * .3)
+const POPULATION_60_PERCENT: int = int(population_total * .6)
 
 var people_cured: int = 0:
 	get:
