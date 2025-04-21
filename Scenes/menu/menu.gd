@@ -88,3 +88,29 @@ func _on_options_layer_visibility_changed() -> void:
 
 func _on_controls_button_pressed() -> void:
 	controls_layer.visible = true
+
+enum BUTTON_TYPE {PLAY, OPTIONS, EXIT}
+
+func _on_button_mouse_entered_style(target: BUTTON_TYPE) -> void:
+	var target_node: Control
+	match target:
+		BUTTON_TYPE.PLAY:
+			target_node = btn_play
+		BUTTON_TYPE.OPTIONS:
+			target_node = options_button
+		BUTTON_TYPE.EXIT:
+			target_node = btn_exit
+			
+	target_node.modulate = Color.from_rgba8(200, 200, 200, 255)
+
+func _on_button_mouse_exit_style(target: BUTTON_TYPE) -> void:
+	var target_node: Control
+	match target:
+		BUTTON_TYPE.PLAY:
+			target_node = btn_play
+		BUTTON_TYPE.OPTIONS:
+			target_node = options_button
+		BUTTON_TYPE.EXIT:
+			target_node = btn_exit
+			
+	target_node.modulate = Color.from_rgba8(255, 255, 255, 255)
