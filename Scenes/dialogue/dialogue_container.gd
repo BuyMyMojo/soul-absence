@@ -67,7 +67,7 @@ var dialogues_array: Array = [
 	],
 	
 	['"It\'s a bit cold in here, could you light my fire please?"',
-	'"Every cold breath of the patient\'s is visible from how cold their body is"',
+	'"Every cold breath of the patient is visible from how cold their body is"',
 	Global.UnitType.PRIEST
 	],
 	
