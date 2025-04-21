@@ -43,7 +43,7 @@
 [ext_resource type="AudioStream" uid="uid://didtnaovhud2c" path="res://Assets/audio/sfx/get_sick.wav" id="40_k4mi4"]
 [ext_resource type="AudioStream" uid="uid://b8sfas0ojasj6" path="res://Assets/sfx/error_008.ogg" id="40_l77dt"]
 [ext_resource type="AudioStream" uid="uid://3jaj72rn4n2x" path="res://Assets/audio/music/SfS_Layer_1.mp3" id="43_6ndji"]
-[ext_resource type="Script" path="res://Scenes/gameplay/spawn_sfx.gd" id="43_waxki"]
+[ext_resource type="Script" uid="uid://bvi6tiacxi6i4" path="res://Scenes/gameplay/spawn_sfx.gd" id="43_waxki"]
 [ext_resource type="AudioStream" uid="uid://cj4o7eayji28" path="res://Assets/audio/music/SfS_Layer_2.mp3" id="44_vpbpw"]
 [ext_resource type="AudioStream" uid="uid://ccdfdxpmj3wir" path="res://Assets/audio/music/SfS_Layer_3.mp3" id="45_iv8n1"]
 
