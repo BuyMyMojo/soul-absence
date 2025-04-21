@@ -15,6 +15,8 @@ const EVENT_WAIT_TIME: float = 			3.0
 @onready var sfx_random_cough_male: AudioStreamPlayer = $Audio/SfxRandomCoughMale
 @onready var sfx_cured: AudioStreamPlayer = $Audio/SfxCured
 @onready var sfx_sick: AudioStreamPlayer = $Audio/SfxSick
+@onready var sfx_error: AudioStreamPlayer = $Audio/SfxError
+
 
 #endregion
 
@@ -42,6 +44,7 @@ func _ready() -> void:
 	
 	SignalBus.play_cured.connect(play_cured)
 	SignalBus.play_sick.connect(play_sick)
+	SignalBus.play_error.connect(play_error)
 
 
 func _on_event_pin_clicked(house_name: String, target_location: Vector2):
@@ -96,3 +99,6 @@ func play_cured():
 	
 func play_sick():
 	sfx_sick.play()
+
+func play_error():
+	sfx_error.play()

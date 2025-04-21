@@ -31,6 +31,9 @@ const STARTER_SICK_COUNTER: int = 15
 var target_location: Vector2
 #endregion
 
+func can_spawn_unit() -> bool:
+	return (available_doctors + available_priests > 0)
+
 func handle_choice_result(result: bool) -> void:
 	if result:
 		people_cured += 1
@@ -42,7 +45,7 @@ func handle_choice_result(result: bool) -> void:
 
 func _init() -> void:
 	Console.register_custom_command("debug", _toggle_debug_mode)
-	Console.register_custom_command("spawn_doctor", _spawn_unit)
+	#Console.register_custom_command("spawn_doctor", _spawn_unit)
 
 func set_cured():
 	pass

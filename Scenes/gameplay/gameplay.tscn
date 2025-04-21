@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=4 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=45 format=4 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://dargaogktwt8h" path="res://Scenes/tutorial_layer/tutorial_layer.tscn" id="2_b51cm"]
@@ -39,6 +39,7 @@
 [ext_resource type="AudioStream" uid="uid://bt8d1y7nhbgq" path="res://Assets/audio/sfx/cough_female/cough_female_sick02.wav" id="38_b04s2"]
 [ext_resource type="AudioStream" uid="uid://brxmuhw8tnce2" path="res://Assets/audio/sfx/get_cured.wav" id="39_l77dt"]
 [ext_resource type="AudioStream" uid="uid://didtnaovhud2c" path="res://Assets/audio/sfx/get_sick.wav" id="40_k4mi4"]
+[ext_resource type="AudioStream" uid="uid://b8sfas0ojasj6" path="res://Assets/sfx/error_008.ogg" id="40_l77dt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lq6rj"]
 texture = ExtResource("15_lq6rj")
@@ -1203,6 +1204,10 @@ bus = &"SFX"
 [node name="SfxSick" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("40_k4mi4")
 volume_db = -10.0
+bus = &"SFX"
+
+[node name="SfxError" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("40_l77dt")
 bus = &"SFX"
 
 [connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]

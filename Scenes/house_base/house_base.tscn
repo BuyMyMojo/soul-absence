@@ -27,11 +27,14 @@ func trigger_event():
 
 func _on_event_signal_ping_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed(\"interact\"):
-		event_signal_ping.visible = false
-		has_event = false
-		var nav: NavPoint = find_children(\"*\", \"NavPoint\").front()
-		SignalBus.event_pin_clicked.emit(name, nav.global_position)
-		print(name)
+		if Global.can_spawn_unit():
+			event_signal_ping.visible = false
+			has_event = false
+			var nav: NavPoint = find_children(\"*\", \"NavPoint\").front()
+			SignalBus.event_pin_clicked.emit(name, nav.global_position)
+			print(name)
+		else:
+			SignalBus.play_error.emit()
 
 func _on_event_signal_ping_mouse_entered() -> void:
 	var tween: Tween = get_tree().create_tween()
