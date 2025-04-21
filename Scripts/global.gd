@@ -31,6 +31,15 @@ const STARTER_SICK_COUNTER: int = 15
 var target_location: Vector2
 #endregion
 
+func handle_choice_result(result: bool) -> void:
+	if result:
+		people_cured += 1
+		people_sick -= 3
+		#SignalBus.play_cured.emit()
+	else:
+		people_sick += 2
+		#SignalBus.play_sick.emit()
+
 func _init() -> void:
 	Console.register_custom_command("debug", _toggle_debug_mode)
 	Console.register_custom_command("spawn_doctor", _spawn_unit)

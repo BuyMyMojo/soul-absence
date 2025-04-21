@@ -13,7 +13,7 @@ func _ready() -> void:
 	setup_astar()
 	SignalBus.spawn_unit_request.connect(_spawn_unit)
 
-func _spawn_unit(type: Global.UnitType, target_location: Vector2) -> void:
+func _spawn_unit(type: Global.UnitType, target_location: Vector2, was_correct: bool) -> void:
 	
 	# Units will always spawn at the church
 	var spawn_point: NavPoint = church_nav_point
@@ -34,6 +34,10 @@ func _spawn_unit(type: Global.UnitType, target_location: Vector2) -> void:
 	# Create copy of path in reverse to traveling back to church
 	unit.reverse_path = calculate_path(target_location)
 	unit.reverse_path.reverse()
+	
+	# Store value of question for modifying points later
+	# Moving state around like this isn't really good but it's fine for now
+	unit.was_correct = was_correct
 	
 	add_child(unit)
 

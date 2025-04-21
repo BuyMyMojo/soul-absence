@@ -43,22 +43,24 @@ func _ready() -> void:
 	fact_listlabel.text = dialogues_array[random_dialogue_index][1]
 	correct_choice = dialogues_array[random_dialogue_index][2]
 
-func choice_check(choice):
+func choice_check(choice) -> bool:
 	if choice == correct_choice:
-		Global.people_cured += 1
-		Global.people_sick -= 3
+		#Global.people_cured += 1
+		#Global.people_sick -= 3
 		SignalBus.play_cured.emit()
 	else:
-		Global.people_sick += 2
+		#Global.people_sick += 2
 		SignalBus.play_sick.emit()
 	
-	queue_free()
+	return (choice == correct_choice)
 
 func _on_doc_button_pressed() -> void:
-	SignalBus.spawn_unit_request.emit(Global.UnitType.DOCTOR, Global.get_target_location())
-	choice_check(Global.UnitType.DOCTOR)
+	var was_correct := choice_check(Global.UnitType.DOCTOR)
+	SignalBus.spawn_unit_request.emit(Global.UnitType.DOCTOR, Global.get_target_location(), was_correct)
+	queue_free()
 
 
 func _on_priest_button_pressed() -> void:
-	SignalBus.spawn_unit_request.emit(Global.UnitType.PRIEST, Global.get_target_location())
-	choice_check(Global.UnitType.PRIEST)
+	var was_correct := choice_check(Global.UnitType.PRIEST)
+	SignalBus.spawn_unit_request.emit(Global.UnitType.PRIEST, Global.get_target_location(), was_correct)
+	queue_free()
