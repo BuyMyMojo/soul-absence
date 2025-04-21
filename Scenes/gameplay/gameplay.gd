@@ -151,3 +151,14 @@ func play_sick():
 
 func play_error():
 	sfx_error.play()
+
+func _process(delta: float) -> void:
+	_handle_egg2()
+
+@onready var sub_viewport_container: SubViewportContainer = $Dog/SubViewportContainer
+@onready var camera_3d: Camera3D = $Dog/SubViewportContainer/SubViewport/Camera3D
+
+func _handle_egg2() -> void:
+	if Input.is_action_just_pressed("egg2"):
+		sub_viewport_container.visible = !sub_viewport_container.visible
+		#camera_3d.current = !camera_3d.current

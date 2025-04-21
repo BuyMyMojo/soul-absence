@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=4 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=56 format=4 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://dargaogktwt8h" path="res://Scenes/tutorial_layer/tutorial_layer.tscn" id="2_b51cm"]
@@ -46,6 +46,21 @@
 [ext_resource type="Script" uid="uid://bvi6tiacxi6i4" path="res://Scenes/gameplay/spawn_sfx.gd" id="43_waxki"]
 [ext_resource type="AudioStream" uid="uid://cj4o7eayji28" path="res://Assets/audio/music/SfS_Layer_2.mp3" id="44_vpbpw"]
 [ext_resource type="AudioStream" uid="uid://ccdfdxpmj3wir" path="res://Assets/audio/music/SfS_Layer_3.mp3" id="45_iv8n1"]
+[ext_resource type="PackedScene" uid="uid://86barykcfxge" path="res://Assets/3D/Smol.glb" id="47_vpbpw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6ndji"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_vpbpw"]
+sky_material = SubResource("ProceduralSkyMaterial_6ndji")
+
+[sub_resource type="Environment" id="Environment_iv8n1"]
+background_mode = 2
+sky = SubResource("Sky_vpbpw")
+tonemap_mode = 4
+adjustment_enabled = true
+adjustment_saturation = 1.1
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lq6rj"]
 texture = ExtResource("15_lq6rj")
@@ -83,8 +98,27 @@ stream_4/stream = ExtResource("36_r78hs")
 stream_5/stream = ExtResource("37_mxwk1")
 stream_6/stream = ExtResource("38_b04s2")
 
+[sub_resource type="GDScript" id="GDScript_v31kb"]
+resource_name = "Spin"
+script/source = "extends Node3D
+@onready var visible_on_screen_enabler_3d: VisibleOnScreenEnabler3D = $VisibleOnScreenEnabler3D
+
+func _process(delta: float) -> void:
+	if visible_on_screen_enabler_3d.is_on_screen():
+		rotate(Vector3.UP, 1 * delta)
+"
+
 [node name="Gameplay" type="Node"]
 script = ExtResource("5")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_iv8n1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.993102, -0.113354, 0.0299765, 0.0880524, 0.889834, 0.447708, -0.0774234, -0.441981, 0.893677, 0, 0.858805, 0)
+light_energy = 0.162
+light_indirect_energy = 0.483
+shadow_enabled = true
 
 [node name="GameOver" parent="." instance=ExtResource("2_k4mi4")]
 visible = false
@@ -1246,6 +1280,31 @@ autoplay = true
 
 [node name="SpawnSFX" type="Node" parent="Audio"]
 script = ExtResource("43_waxki")
+
+[node name="Dog" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Dog"]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="Dog/SubViewportContainer"]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="Dog/SubViewportContainer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 0.785155, 0.6193, 0, -0.6193, 0.785155, 0, 0.784119, 0.887341)
+fov = 40.5
+
+[node name="Smol" parent="Dog/SubViewportContainer/SubViewport" instance=ExtResource("47_vpbpw")]
+script = SubResource("GDScript_v31kb")
+
+[node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="Dog/SubViewportContainer/SubViewport/Smol"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0220413, 0.0899019, -0.0964377)
+aabb = AABB(-0.302856, -0.102211, -0.285564, 0.605712, 0.204422, 0.571128)
 
 [connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]
 [connection signal="timeout" from="Timers/PopulationStatusUpdateTimer" to="." method="_on_population_status_update_timer_timeout"]

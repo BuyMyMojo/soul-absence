@@ -39,7 +39,22 @@ var dialogues_array: Array = [
 	
 	['"Church scum! Soulstealer! Wretched crook!"',
 	'"Patient is wheezing, shivering and has pale eyes."',
-	Global.UnitType.PRIEST]
+	Global.UnitType.PRIEST],
+	
+	['"I.. think I\'m going to be sick"',
+	'"The patient is a vibrant shade of green and is dry heaving"',
+	Global.UnitType.DOCTOR
+	],
+	
+	['"Do you have any soup?"',
+	'"This kind old lady has the sniffles"',
+	Global.UnitType.DOCTOR
+	],
+	
+	['"Have some candy"',
+	'"This kind old lady is staring into the corner holding out a rock to no one"',
+	Global.UnitType.PRIEST
+	]
 ]
 
 func _ready() -> void:
