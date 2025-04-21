@@ -1,8 +1,13 @@
 extends Node
 
+#region DEV OPTIONS
+const PAUSE_ON_EVENT: bool = true # Pauses the game while the player is making decisions
+#endregion
+
 #region Varaibles
 var debug_mode: bool = false
-var rng := RandomNumberGenerator.new()
+var is_currently_in_decision: bool = false
+@onready var rng := RandomNumberGenerator.new()
 
 var population_total: int = 150
 

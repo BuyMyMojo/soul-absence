@@ -13,6 +13,7 @@ shadow_color = Color(0.0687983, 0.0687983, 0.0687983, 0.745098)
 shadow_offset = Vector2(1, 2)
 
 [node name="DialogueContainer" type="Control"]
+process_mode = 3
 custom_minimum_size = Vector2(0, 192)
 layout_mode = 3
 anchors_preset = 12

@@ -27,12 +27,15 @@ func trigger_event():
 
 func _on_event_signal_ping_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event.is_action_pressed(\"interact\"):
-		if Global.can_spawn_unit():
+		if Global.can_spawn_unit() and !Global.is_currently_in_decision:
+			Global.is_currently_in_decision = true
 			event_signal_ping.visible = false
 			has_event = false
 			var nav: NavPoint = find_children(\"*\", \"NavPoint\").front()
 			SignalBus.event_pin_clicked.emit(name, nav.global_position, house_type)
 			print(name)
+			if Global.PAUSE_ON_EVENT:
+				get_tree().paused = true
 		else:
 			SignalBus.play_error.emit()
 
