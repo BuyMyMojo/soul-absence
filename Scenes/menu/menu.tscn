@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://c2gocuhw2o7py"]
+[gd_scene load_steps=18 format=3 uid="uid://c2gocuhw2o7py"]
 
 [ext_resource type="Texture2D" uid="uid://1qgmm6hsagsh" path="res://Assets/sprites/main_menu.png" id="2_0l81c"]
 [ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="2_7g6em"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://munr50w3xs5k" path="res://Scenes/controls/controls_layer.tscn" id="13_tumgr"]
 [ext_resource type="Texture2D" uid="uid://cq7nfagxg3i3u" path="res://Assets/sprites/Controls/keyboard_question_outline.svg" id="14_fpwaj"]
 [ext_resource type="Texture2D" uid="uid://c0rwxroj1e6da" path="res://Assets/sprites/Controls/keyboard_question.svg" id="15_fj2fy"]
+[ext_resource type="FontFile" uid="uid://da2t6lyf41wty" path="res://Assets/fonts/open-sans/open-sans-bold.ttf" id="16_fj2fy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fpwaj"]
 font_size = 128
@@ -224,9 +225,10 @@ offset_left = -39.5
 offset_right = 39.5
 offset_bottom = 183.0
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("16_fj2fy")
 text = "
 
-Controls"
+Controls & Info"
 horizontal_alignment = 1
 vertical_alignment = 1
 
