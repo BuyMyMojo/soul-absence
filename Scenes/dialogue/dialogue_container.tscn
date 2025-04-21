@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://bld26qu1653j7"]
+[gd_scene load_steps=11 format=3 uid="uid://bld26qu1653j7"]
 
 [ext_resource type="Script" uid="uid://klc3667wvlap" path="res://Scenes/dialogue/dialogue_container.gd" id="1_2bcfh"]
 [ext_resource type="Texture2D" uid="uid://da653ustssjlf" path="res://Assets/sprites/doctor_image.png" id="1_a1ce6"]
 [ext_resource type="Texture2D" uid="uid://o4jylfwvb4my" path="res://Assets/sprites/paper_background.png" id="2_gbuxj"]
 [ext_resource type="LabelSettings" uid="uid://0j6iv7y6s63s" path="res://Resources/label_settings/dialogue_label_settings.tres" id="2_gsca2"]
 [ext_resource type="Texture2D" uid="uid://blimkuqy7it1d" path="res://Assets/sprites/priest_image.png" id="2_weph6"]
+[ext_resource type="Texture2D" uid="uid://dbdmfowmbb455" path="res://Assets/sprites/cross.png" id="6_s0dfk"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_gbuxj"]
 font_size = 48
@@ -19,6 +20,10 @@ region = Rect2(376.972, 36.989, 1897.72, 2997.77)
 [sub_resource type="AtlasTexture" id="AtlasTexture_s0dfk"]
 atlas = ExtResource("2_weph6")
 region = Rect2(794.717, 331.779, 3627.3, 5230.51)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqmlw"]
+atlas = ExtResource("6_s0dfk")
+region = Rect2(8.94395, 10.0443, 31.916, 31.916)
 
 [node name="DialogueContainer" type="Control"]
 process_mode = 3
@@ -118,7 +123,15 @@ ignore_texture_size = true
 stretch_mode = 4
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer"]
+modulate = Color(1, 1, 1, 0.501961)
 layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="Close" type="TextureButton" parent="MarginContainer/HBoxContainer/MarginContainer"]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_lqmlw")
 
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/DocButton" to="." method="_on_doc_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/PriestButton" to="." method="_on_priest_button_pressed"]
+[connection signal="button_down" from="MarginContainer/HBoxContainer/MarginContainer/Close" to="." method="_on_close_button_down"]
