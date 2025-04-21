@@ -20,8 +20,18 @@ var people_sick: int = 0:
 		people_sick = value
 		SignalBus.update_ui_metrics.emit()
 
-var available_doctors: int = 2
-var available_priests: int = 3
+var available_doctors: int = 2:
+	get:
+		return available_doctors
+	set(value):
+		available_doctors = value
+		SignalBus.update_ui_metrics.emit()
+var available_priests: int = 3:
+	get:
+		return available_priests
+	set(value):
+		available_priests = value
+		SignalBus.update_ui_metrics.emit()
 
 enum UnitType {DOCTOR, PRIEST}
 enum HouseType {PEASANT, NOBLE}
@@ -29,15 +39,19 @@ enum HouseType {PEASANT, NOBLE}
 const STARTER_SICK_COUNTER: int = 15
 
 var target_location: Vector2
+var target_house_type: HouseType
 #endregion
 
 func can_spawn_unit() -> bool:
 	return (available_doctors + available_priests > 0)
 
-func handle_choice_result(result: bool) -> void:
+func handle_choice_result(result: bool, house_type: HouseType) -> void:
 	if result:
-		people_cured += 1
-		people_sick -= 3
+		var mult: int = 1
+		if house_type == HouseType.NOBLE:
+			mult = 2
+		people_cured += 1 * mult
+		people_sick -= 3 * mult
 		#SignalBus.play_cured.emit()
 	else:
 		people_sick += 2
@@ -47,15 +61,29 @@ func _init() -> void:
 	Console.register_custom_command("debug", _toggle_debug_mode)
 	#Console.register_custom_command("spawn_doctor", _spawn_unit)
 
-func set_cured():
-	pass
-
 func get_target_location() -> Vector2:
 	return target_location
 
+func get_target_house() -> HouseType:
+	return target_house_type
 
+func remove_unit(type: UnitType) -> void:
+	match type:
+		UnitType.DOCTOR:
+			if available_doctors > 0:
+				available_doctors -= 1
+			
+		UnitType.PRIEST:
+			if available_priests > 0:
+				available_priests -= 1
 
-
+func add_unit(type: UnitType) -> void:
+	match type:
+		UnitType.DOCTOR:
+			available_doctors += 1
+			
+		UnitType.PRIEST:
+			available_priests += 1
 
 
 

@@ -31,7 +31,7 @@ func _on_event_signal_ping_input_event(viewport: Node, event: InputEvent, shape_
 			event_signal_ping.visible = false
 			has_event = false
 			var nav: NavPoint = find_children(\"*\", \"NavPoint\").front()
-			SignalBus.event_pin_clicked.emit(name, nav.global_position)
+			SignalBus.event_pin_clicked.emit(name, nav.global_position, house_type)
 			print(name)
 		else:
 			SignalBus.play_error.emit()

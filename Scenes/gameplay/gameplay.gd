@@ -47,12 +47,13 @@ func _ready() -> void:
 	SignalBus.play_error.connect(play_error)
 
 
-func _on_event_pin_clicked(house_name: String, target_location: Vector2):
+func _on_event_pin_clicked(house_name: String, target_location: Vector2, house_type: Global.HouseType):
 	var new_dialogue_container = DIALOGUE_CONTAINER.instantiate()
 	ui_layer.add_child(new_dialogue_container)
 
 	# Use the house_name variable to send the icon of the doctor or preist to the event point that has that house name as its parent
 	Global.target_location = target_location
+	Global.target_house_type = house_type
 	
 func random_house_select() -> Node2D:
 	var random_index = randi() % possible_event_nodes.get_child_count()

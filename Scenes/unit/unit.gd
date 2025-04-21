@@ -9,6 +9,7 @@ class_name Unit
 @export var unit_type: Global.UnitType
 
 var was_correct: bool
+var house_type: Global.HouseType
 
 var path: PackedVector2Array = []
 var reverse_path = []
@@ -50,7 +51,7 @@ func follow_path(delta: float) -> void:
 		progress_bar.visible = true
 
 func _treat_patient() -> void:
-	Global.handle_choice_result(was_correct)
+	Global.handle_choice_result(was_correct, house_type)
 	treated_patient = true
 	progress_bar.visible = false
 
@@ -64,4 +65,5 @@ func follow_reverse_path(delta: float) -> void:
 			reverse_path.remove_at(0)
 		position = next_pos
 	else:
+		Global.add_unit(unit_type)
 		queue_free()

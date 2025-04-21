@@ -39,6 +39,7 @@ func _spawn_unit(type: Global.UnitType, target_location: Vector2, was_correct: b
 	# Moving state around like this isn't really good but it's fine for now
 	unit.was_correct = was_correct
 	
+	Global.remove_unit(unit.unit_type)
 	add_child(unit)
 
 
