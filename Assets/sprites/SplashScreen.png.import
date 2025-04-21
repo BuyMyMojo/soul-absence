@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/SplashScreen.png-41dcbf4d79bfa55e2b479ef8f209
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1
