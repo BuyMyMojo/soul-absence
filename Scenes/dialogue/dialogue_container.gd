@@ -3,8 +3,14 @@ extends Control
 @onready var npc_name_label: Label = %NpcNameLabel
 @onready var npc_text_label: Label = %NpcTextLabel
 @onready var fact_listlabel: Label = %FactListlabel
+@onready var mouse_over_sound: AudioStreamPlayer = $MouseOverSound
 
 var correct_choice: int 
+
+@onready var doc_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/DocButton
+@onready var priest_button: TextureButton = $MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/PriestButton
+@onready var close_btn: TextureButton = $MarginContainer/HBoxContainer/MarginContainer/Close
+
 
 var dialogues_array: Array = [
 	['"Help... I can\'t feel my legs..."',
@@ -89,3 +95,27 @@ func _on_close_button_down() -> void:
 	if Global.PAUSE_ON_EVENT:
 			get_tree().paused = false
 	queue_free()
+
+
+func _on_button_mouse_entered() -> void:
+	mouse_over_sound.play()
+
+enum TARGET_BUTTON {DOCTOR, PRIEST, CLOSE}
+
+func _on_button_mouse_entered_style(target: TARGET_BUTTON) -> void:
+	match target:
+		TARGET_BUTTON.DOCTOR:
+			doc_button.modulate = Color.from_rgba8(200, 200, 200, 255)
+		TARGET_BUTTON.PRIEST:
+			priest_button.modulate = Color.from_rgba8(200, 200, 200, 255)
+		TARGET_BUTTON.CLOSE:
+			close_btn.modulate = Color.from_rgba8(200, 200, 200, 255)
+
+func _on_button_mouse_exit_style(target: TARGET_BUTTON) -> void:
+	match target:
+		TARGET_BUTTON.DOCTOR:
+			doc_button.modulate = Color.WHITE
+		TARGET_BUTTON.PRIEST:
+			priest_button.modulate = Color.WHITE
+		TARGET_BUTTON.CLOSE:
+			close_btn.modulate = Color.WHITE

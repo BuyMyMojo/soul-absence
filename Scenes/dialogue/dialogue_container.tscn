@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://bld26qu1653j7"]
+[gd_scene load_steps=12 format=3 uid="uid://bld26qu1653j7"]
 
 [ext_resource type="Script" uid="uid://klc3667wvlap" path="res://Scenes/dialogue/dialogue_container.gd" id="1_2bcfh"]
 [ext_resource type="Texture2D" uid="uid://da653ustssjlf" path="res://Assets/sprites/doctor_image.png" id="1_a1ce6"]
@@ -6,6 +6,7 @@
 [ext_resource type="LabelSettings" uid="uid://0j6iv7y6s63s" path="res://Resources/label_settings/dialogue_label_settings.tres" id="2_gsca2"]
 [ext_resource type="Texture2D" uid="uid://blimkuqy7it1d" path="res://Assets/sprites/priest_image.png" id="2_weph6"]
 [ext_resource type="Texture2D" uid="uid://dbdmfowmbb455" path="res://Assets/sprites/cross.png" id="6_s0dfk"]
+[ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="7_lqmlw"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_gbuxj"]
 font_size = 48
@@ -130,8 +131,22 @@ size_flags_vertical = 0
 
 [node name="Close" type="TextureButton" parent="MarginContainer/HBoxContainer/MarginContainer"]
 layout_mode = 2
+mouse_default_cursor_shape = 2
 texture_normal = SubResource("AtlasTexture_lqmlw")
 
+[node name="MouseOverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_lqmlw")
+bus = &"SFX"
+
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/DocButton" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/DocButton" to="." method="_on_button_mouse_entered_style" binds= [0]]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/DocButton" to="." method="_on_button_mouse_exit_style" binds= [0]]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/DocButton" to="." method="_on_doc_button_pressed"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/PriestButton" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/PriestButton" to="." method="_on_button_mouse_entered_style" binds= [1]]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/PriestButton" to="." method="_on_button_mouse_exit_style" binds= [1]]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer/PriestButton" to="." method="_on_priest_button_pressed"]
 [connection signal="button_down" from="MarginContainer/HBoxContainer/MarginContainer/Close" to="." method="_on_close_button_down"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/MarginContainer/Close" to="." method="_on_button_mouse_entered"]
+[connection signal="mouse_entered" from="MarginContainer/HBoxContainer/MarginContainer/Close" to="." method="_on_button_mouse_entered_style" binds= [2]]
+[connection signal="mouse_exited" from="MarginContainer/HBoxContainer/MarginContainer/Close" to="." method="_on_button_mouse_exit_style" binds= [2]]
