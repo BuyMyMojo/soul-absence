@@ -14,7 +14,9 @@ config/name="Godot Wild Jam 80"
 config/version="0.1"
 run/main_scene="uid://c2gocuhw2o7py"
 config/features=PackedStringArray("4.4", "GL Compatibility")
+boot_splash/image="uid://c1pns7ouyc3c6"
 config/icon="uid://dl5tfdpakeovp"
+boot_splash/minimum_display_time=1024
 
 [audio]
 
