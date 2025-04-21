@@ -58,8 +58,15 @@ var dialogues_array: Array = [
 ]
 
 func _ready() -> void:
-	var random_dialogue_index: int = randi() % dialogues_array.size()
+	var super_hard_roll: int = randi() % 10000
 	
+	# egg 4
+	if super_hard_roll == 1234:
+		npc_text_label.text = "Do you wanna have a bad time?"
+		fact_listlabel.text = "It's... a skeleton with a blue eye?"
+		correct_choice = Global.UnitType.PRIEST
+	else:
+	var random_dialogue_index: int = randi() % dialogues_array.size()
 	npc_text_label.text = dialogues_array[random_dialogue_index][0]
 	fact_listlabel.text = dialogues_array[random_dialogue_index][1]
 	correct_choice = dialogues_array[random_dialogue_index][2]
