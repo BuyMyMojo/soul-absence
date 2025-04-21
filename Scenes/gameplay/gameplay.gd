@@ -76,6 +76,7 @@ func _on_event_pin_clicked(house_name: String, target_location: Vector2, house_t
 	ui_layer.add_child(new_dialogue_container)
 
 	# Use the house_name variable to send the icon of the doctor or preist to the event point that has that house name as its parent
+	print_debug(house_name)
 	Global.target_location = target_location
 	Global.target_house_type = house_type
 	
@@ -85,7 +86,7 @@ func random_house_select() -> Node2D:
 	return possible_event_nodes.get_child(random_index)
 
 func _on_random_event_timer_timeout() -> void:
-	random_event_timer.wait_time = float(randi_range(EVENT_WAIT_TIME, EVENT_WAIT_TIME * 2))
+	random_event_timer.wait_time = float(randf_range(EVENT_WAIT_TIME, EVENT_WAIT_TIME * 2))
 
 	#print("Event!!!!!! next event: " + str(random_event_timer.wait_time))
 	# House selected for random event
