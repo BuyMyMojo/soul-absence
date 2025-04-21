@@ -1,4 +1,4 @@
-[gd_scene load_steps=47 format=4 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=48 format=4 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://dargaogktwt8h" path="res://Scenes/tutorial_layer/tutorial_layer.tscn" id="2_b51cm"]
@@ -42,6 +42,7 @@
 [ext_resource type="AudioStream" uid="uid://brxmuhw8tnce2" path="res://Assets/audio/sfx/get_cured.wav" id="39_l77dt"]
 [ext_resource type="AudioStream" uid="uid://didtnaovhud2c" path="res://Assets/audio/sfx/get_sick.wav" id="40_k4mi4"]
 [ext_resource type="AudioStream" uid="uid://b8sfas0ojasj6" path="res://Assets/sfx/error_008.ogg" id="40_l77dt"]
+[ext_resource type="Script" uid="uid://bvi6tiacxi6i4" path="res://Scenes/gameplay/spawn_sfx.gd" id="43_waxki"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lq6rj"]
 texture = ExtResource("15_lq6rj")
@@ -1223,6 +1224,9 @@ bus = &"SFX"
 [node name="SfxError" type="AudioStreamPlayer" parent="Audio"]
 stream = ExtResource("40_l77dt")
 bus = &"SFX"
+
+[node name="SpawnSFX" type="Node" parent="Audio"]
+script = ExtResource("43_waxki")
 
 [connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]
 [connection signal="timeout" from="Timers/PopulationStatusUpdateTimer" to="." method="_on_population_status_update_timer_timeout"]

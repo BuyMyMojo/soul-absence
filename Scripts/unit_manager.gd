@@ -41,6 +41,7 @@ func _spawn_unit(type: Global.UnitType, target_location: Vector2, was_correct: b
 	
 	Global.remove_unit(unit.unit_type)
 	add_child(unit)
+	SignalBus.play_door.emit()
 
 
 func setup_astar() -> void:
