@@ -14,7 +14,7 @@ config/name="Godot Wild Jam 80"
 config/version="0.1"
 run/main_scene="uid://c2gocuhw2o7py"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="uid://wgw88tinig5v"
+config/icon="uid://dl5tfdpakeovp"
 
 [audio]
 
