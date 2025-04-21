@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bld26qu1653j7"]
+[gd_scene load_steps=9 format=3 uid="uid://bld26qu1653j7"]
 
 [ext_resource type="Script" uid="uid://klc3667wvlap" path="res://Scenes/dialogue/dialogue_container.gd" id="1_2bcfh"]
 [ext_resource type="Texture2D" uid="uid://da653ustssjlf" path="res://Assets/sprites/doctor_image.png" id="1_a1ce6"]
@@ -11,6 +11,14 @@ font_size = 48
 shadow_size = 8
 shadow_color = Color(0.0687983, 0.0687983, 0.0687983, 0.745098)
 shadow_offset = Vector2(1, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbuxj"]
+atlas = ExtResource("1_a1ce6")
+region = Rect2(376.972, 36.989, 1897.72, 2997.77)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0dfk"]
+atlas = ExtResource("2_weph6")
+region = Rect2(794.717, 331.779, 3627.3, 5230.51)
 
 [node name="DialogueContainer" type="Control"]
 process_mode = 3
@@ -97,15 +105,15 @@ alignment = 2
 custom_minimum_size = Vector2(192, 0)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-texture_normal = ExtResource("1_a1ce6")
+texture_normal = SubResource("AtlasTexture_gbuxj")
 ignore_texture_size = true
 stretch_mode = 4
 
 [node name="PriestButton" type="TextureButton" parent="MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer"]
-custom_minimum_size = Vector2(192, 0)
+custom_minimum_size = Vector2(209.06, 0)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-texture_normal = ExtResource("2_weph6")
+texture_normal = SubResource("AtlasTexture_s0dfk")
 ignore_texture_size = true
 stretch_mode = 4
 
