@@ -59,6 +59,7 @@ func handle_choice_result(result: bool, house_type: HouseType) -> void:
 
 func _init() -> void:
 	Console.register_custom_command("debug", _toggle_debug_mode)
+	Console.register_custom_command("fps", _get_fps)
 	#Console.register_custom_command("spawn_doctor", _spawn_unit)
 
 func get_target_location() -> Vector2:
@@ -103,3 +104,6 @@ func _spawn_unit() -> String:
 	SignalBus.spawn_unit_request.emit(UnitType.DOCTOR)
 	
 	return("Spawning doctor")
+
+func _get_fps() -> String:
+	return str(Engine.get_frames_per_second())
