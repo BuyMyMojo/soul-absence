@@ -55,12 +55,18 @@ func choice_check(choice) -> bool:
 	return (choice == correct_choice)
 
 func _on_doc_button_pressed() -> void:
-	var was_correct := choice_check(Global.UnitType.DOCTOR)
-	SignalBus.spawn_unit_request.emit(Global.UnitType.DOCTOR, Global.get_target_location(), was_correct)
-	queue_free()
+	if Global.available_doctors > 0:
+		var was_correct := choice_check(Global.UnitType.DOCTOR)
+		SignalBus.spawn_unit_request.emit(Global.UnitType.DOCTOR, Global.get_target_location(), was_correct)
+		queue_free()
+	else:
+		SignalBus.play_error.emit()
 
 
 func _on_priest_button_pressed() -> void:
-	var was_correct := choice_check(Global.UnitType.PRIEST)
-	SignalBus.spawn_unit_request.emit(Global.UnitType.PRIEST, Global.get_target_location(), was_correct)
-	queue_free()
+	if Global.available_priests > 0:
+		var was_correct := choice_check(Global.UnitType.PRIEST)
+		SignalBus.spawn_unit_request.emit(Global.UnitType.PRIEST, Global.get_target_location(), was_correct)
+		queue_free()
+	else:
+		SignalBus.play_error.emit()
