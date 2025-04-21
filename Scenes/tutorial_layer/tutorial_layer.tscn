@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://dargaogktwt8h"]
+[gd_scene load_steps=10 format=3 uid="uid://dargaogktwt8h"]
 
 [ext_resource type="Script" uid="uid://qll3h7wiodps" path="res://Scenes/tutorial_layer/tutorial_layer.gd" id="1_p7pcl"]
 [ext_resource type="LabelSettings" uid="uid://dv2ya5871ubbv" path="res://Resources/label_settings/tutorial_text.tres" id="2_dkefk"]
 [ext_resource type="Texture2D" uid="uid://dl5tfdpakeovp" path="res://Assets/sprites/illness_icon.png" id="3_24ww1"]
+[ext_resource type="FontFile" uid="uid://da2t6lyf41wty" path="res://Assets/fonts/open-sans/open-sans-bold.ttf" id="4_p7pcl"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_10da3"]
 font_size = 32
@@ -27,6 +28,12 @@ font_size = 32
 shadow_size = 8
 shadow_color = Color(0.103744, 0.103744, 0.103744, 0.745098)
 
+[sub_resource type="LabelSettings" id="LabelSettings_24ww1"]
+font = ExtResource("4_p7pcl")
+font_size = 48
+shadow_size = 8
+shadow_color = Color(0.103744, 0.103744, 0.103744, 0.745098)
+
 [node name="TutorialLayer" type="CanvasLayer"]
 script = ExtResource("1_p7pcl")
 
@@ -37,7 +44,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.243137, 0.211765, 0.290196, 0.717647)
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="IntroContainer" type="MarginContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -47,10 +54,10 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 0
 
-[node name="Control" type="Control" parent="MarginContainer"]
+[node name="Control" type="Control" parent="IntroContainer"]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Control"]
+[node name="VBoxContainer" type="VBoxContainer" parent="IntroContainer/Control"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,7 +67,7 @@ grow_vertical = 2
 theme_override_constants/separation = 36
 alignment = 1
 
-[node name="Label" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+[node name="Label" type="Label" parent="IntroContainer/Control/VBoxContainer"]
 layout_mode = 2
 text = "The Church of the Soultree was created once Soul magic was discovered,
  and they would frequently make massive rituals to harness Soul fragments from believers. 
@@ -70,7 +77,7 @@ horizontal_alignment = 1
 autowrap_mode = 2
 justification_flags = 161
 
-[node name="Label2" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+[node name="Label2" type="Label" parent="IntroContainer/Control/VBoxContainer"]
 layout_mode = 2
 text = "Members of the Church of the Soultree used soul magic for future sight, called Soulsearchers. 
 They saw a coming plague, they called it \"Absence\", and they kept using soul magic to look for a cure. 
@@ -80,7 +87,7 @@ horizontal_alignment = 1
 autowrap_mode = 2
 justification_flags = 161
 
-[node name="Label3" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+[node name="Label3" type="Label" parent="IntroContainer/Control/VBoxContainer"]
 layout_mode = 2
 text = "Common symptoms of Absence are:"
 label_settings = SubResource("LabelSettings_10da3")
@@ -88,7 +95,7 @@ horizontal_alignment = 1
 autowrap_mode = 2
 justification_flags = 161
 
-[node name="Label4" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+[node name="Label4" type="Label" parent="IntroContainer/Control/VBoxContainer"]
 layout_mode = 2
 text = "- Emotional numbness and apathy
 - Cold fingers
@@ -98,12 +105,12 @@ horizontal_alignment = 1
 autowrap_mode = 2
 justification_flags = 161
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Control/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="IntroContainer/Control/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 4
 alignment = 1
 
-[node name="Label" type="Label" parent="MarginContainer/Control/VBoxContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="IntroContainer/Control/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 1
 text = "Click the Infection icon
@@ -111,7 +118,7 @@ text = "Click the Infection icon
 label_settings = SubResource("LabelSettings_c4jnk")
 vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/Control/VBoxContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="IntroContainer/Control/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 128)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -119,7 +126,7 @@ texture = ExtResource("3_24ww1")
 expand_mode = 1
 stretch_mode = 4
 
-[node name="Label2" type="Label" parent="MarginContainer/Control/VBoxContainer/HBoxContainer"]
+[node name="Label2" type="Label" parent="IntroContainer/Control/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 1
 text = "to interact with a patient. Based on their dialogue and your analysis, 
@@ -128,7 +135,7 @@ label_settings = SubResource("LabelSettings_dkefk")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label5" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+[node name="Label5" type="Label" parent="IntroContainer/Control/VBoxContainer"]
 layout_mode = 2
 text = "Send Priests to Absence sufferers and Doctors to everyone else."
 label_settings = SubResource("LabelSettings_p7pcl")
@@ -136,7 +143,7 @@ horizontal_alignment = 1
 autowrap_mode = 2
 justification_flags = 161
 
-[node name="Label6" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+[node name="Label6" type="Label" parent="IntroContainer/Control/VBoxContainer"]
 layout_mode = 2
 text = "Reach the cured threshold to finish the day."
 label_settings = SubResource("LabelSettings_p7pcl")
@@ -144,13 +151,122 @@ horizontal_alignment = 1
 autowrap_mode = 2
 justification_flags = 161
 
-[node name="Button" type="Button" parent="MarginContainer/Control/VBoxContainer"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="IntroContainer/Control/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Next" type="Button" parent="IntroContainer/Control/VBoxContainer/HBoxContainer2"]
 process_mode = 3
 custom_minimum_size = Vector2(192, 72)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_default_cursor_shape = 2
 theme_override_font_sizes/font_size = 32
-text = "Begin"
+text = "Next"
 
-[connection signal="pressed" from="MarginContainer/Control/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[node name="Begin2" type="Button" parent="IntroContainer/Control/VBoxContainer/HBoxContainer2"]
+process_mode = 3
+custom_minimum_size = Vector2(192, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Start"
+
+[node name="TutorialContainer" type="MarginContainer" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 0
+
+[node name="Control" type="Control" parent="TutorialContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialContainer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Label" type="Label" parent="TutorialContainer/Control/VBoxContainer"]
+layout_mode = 2
+text = "Tutorial:"
+label_settings = SubResource("LabelSettings_24ww1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TutorialContainer/Control/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Label2" type="Label" parent="TutorialContainer/Control/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(860.441, 0)
+layout_mode = 2
+text = "As citizens get sick a red icon will appear on the buildings:"
+label_settings = ExtResource("2_dkefk")
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 161
+
+[node name="TextureRect" type="TextureRect" parent="TutorialContainer/Control/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 84.398)
+layout_mode = 2
+texture = ExtResource("3_24ww1")
+expand_mode = 2
+stretch_mode = 4
+
+[node name="Label3" type="Label" parent="TutorialContainer/Control/VBoxContainer"]
+custom_minimum_size = Vector2(860.441, 0)
+layout_mode = 2
+text = "When you click on the icon you will be presented with some information about the case,
+you must decide weather to send one of your Doctors and Priests.
+
+Once you send out all of your reserve of a either you will be unable to send out another until they return to the curch.
+
+If you are unable to click on an icon with 0 people to deploy and you cannot deploy a depleted unit until they return.
+
+If you enter an event with 0 Doctors and cann't wait for them to return you may close the window by clicking the X,
+however doing doing so will cause the count of sick citizens to rise!
+
+Try to cure enough citizens before the entire town suffers!"
+label_settings = ExtResource("2_dkefk")
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 161
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="TutorialContainer/Control/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Back" type="Button" parent="TutorialContainer/Control/VBoxContainer/HBoxContainer2"]
+process_mode = 3
+custom_minimum_size = Vector2(192, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[node name="Begin" type="Button" parent="TutorialContainer/Control/VBoxContainer/HBoxContainer2"]
+process_mode = 3
+custom_minimum_size = Vector2(192, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 32
+text = "Start"
+
+[connection signal="pressed" from="IntroContainer/Control/VBoxContainer/HBoxContainer2/Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="IntroContainer/Control/VBoxContainer/HBoxContainer2/Begin2" to="." method="_on_begin_button_pressed"]
+[connection signal="pressed" from="TutorialContainer/Control/VBoxContainer/HBoxContainer2/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="TutorialContainer/Control/VBoxContainer/HBoxContainer2/Begin" to="." method="_on_begin_button_pressed"]
