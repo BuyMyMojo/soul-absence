@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://c2gocuhw2o7py"]
+[gd_scene load_steps=17 format=3 uid="uid://c2gocuhw2o7py"]
 
 [ext_resource type="Texture2D" uid="uid://1qgmm6hsagsh" path="res://Assets/sprites/main_menu.png" id="2_0l81c"]
 [ext_resource type="AudioStream" uid="uid://bjy16rs73d1sx" path="res://Assets/sfx/menu_switch.wav" id="2_7g6em"]
@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://0jm5q4t84lp7" path="res://Assets/sprites/buttons/options_button.png" id="6_bro2n"]
 [ext_resource type="Texture2D" uid="uid://cirpswi23jmms" path="res://Assets/sprites/buttons/exit_button.png" id="7_tumgr"]
 [ext_resource type="LabelSettings" uid="uid://0j6iv7y6s63s" path="res://Resources/label_settings/dialogue_label_settings.tres" id="8_pofsc"]
+[ext_resource type="PackedScene" uid="uid://munr50w3xs5k" path="res://Scenes/controls/controls_layer.tscn" id="13_tumgr"]
+[ext_resource type="Texture2D" uid="uid://cq7nfagxg3i3u" path="res://Assets/sprites/Controls/keyboard_question_outline.svg" id="14_fpwaj"]
+[ext_resource type="Texture2D" uid="uid://c0rwxroj1e6da" path="res://Assets/sprites/Controls/keyboard_question.svg" id="15_fj2fy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fpwaj"]
 font_size = 128
@@ -38,6 +41,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_0l81c")
+
+[node name="ControlsLayer" parent="." instance=ExtResource("13_tumgr")]
+visible = false
 
 [node name="OptionsLayer" type="CanvasLayer" parent="."]
 visible = false
@@ -117,7 +123,7 @@ texture_normal = ExtResource("6_bro2n")
 custom_minimum_size = Vector2(200, 70)
 layout_mode = 2
 focus_neighbor_top = NodePath("../OptionsButton")
-focus_previous = NodePath("../PlayButton")
+focus_previous = NodePath("../../../ControlsButton")
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("7_tumgr")
 
@@ -200,6 +206,30 @@ theme_override_colors/font_color = Color(0.886275, 0.87451, 0.87451, 1)
 text = "Raptor"
 label_settings = ExtResource("8_pofsc")
 
+[node name="ControlsButton" type="TextureButton" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+focus_next = NodePath("../Control/VBoxContainer/PlayButton")
+focus_previous = NodePath("../Control/VBoxContainer/ExitButton")
+texture_normal = ExtResource("14_fpwaj")
+texture_hover = ExtResource("15_fj2fy")
+
+[node name="Label" type="Label" parent="MarginContainer/ControlsButton"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -39.5
+offset_right = 39.5
+offset_bottom = 183.0
+grow_horizontal = 2
+text = "
+
+Controls"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="MenuSFXPlayer" type="AudioStreamPlayer" parent="."]
 bus = &"SFX"
 
@@ -213,3 +243,4 @@ bus = &"SFX"
 [connection signal="focus_entered" from="MarginContainer/Control/VBoxContainer/ExitButton" to="." method="_on_button_focused"]
 [connection signal="mouse_entered" from="MarginContainer/Control/VBoxContainer/ExitButton" to="." method="_on_buton_mouse_enter"]
 [connection signal="pressed" from="MarginContainer/Control/VBoxContainer/ExitButton" to="." method="_on_ExitButton_pressed"]
+[connection signal="pressed" from="MarginContainer/ControlsButton" to="." method="_on_controls_button_pressed"]

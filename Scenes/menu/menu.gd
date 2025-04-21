@@ -5,6 +5,7 @@ extends Control
 @onready var btn_exit: TextureButton = $MarginContainer/Control/VBoxContainer/ExitButton
 
 @onready var options_layer: CanvasLayer = $OptionsLayer
+@onready var controls_layer: CanvasLayer = $ControlsLayer
 
 @onready var menu_sfx_player: AudioStreamPlayer = $MenuSFXPlayer
 
@@ -83,3 +84,7 @@ func _on_options_layer_visibility_changed() -> void:
 	if !$OptionsLayer.visible:
 		await get_tree().create_timer(0.1).timeout # Doesn't work unless we wait for a sec?
 		options_button.grab_focus()
+
+
+func _on_controls_button_pressed() -> void:
+	controls_layer.visible = true
