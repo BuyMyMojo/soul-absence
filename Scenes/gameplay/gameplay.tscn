@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=4 uid="uid://4fyoq8npekf0"]
+[gd_scene load_steps=57 format=4 uid="uid://4fyoq8npekf0"]
 
 [ext_resource type="PackedScene" uid="uid://barl4q1kugrmm" path="res://Scenes/gameplay/pause-layer/pause-layer.tscn" id="2"]
 [ext_resource type="PackedScene" uid="uid://dargaogktwt8h" path="res://Scenes/tutorial_layer/tutorial_layer.tscn" id="2_b51cm"]
@@ -47,6 +47,7 @@
 [ext_resource type="AudioStream" uid="uid://cj4o7eayji28" path="res://Assets/audio/music/SfS_Layer_2.mp3" id="44_vpbpw"]
 [ext_resource type="AudioStream" uid="uid://ccdfdxpmj3wir" path="res://Assets/audio/music/SfS_Layer_3.mp3" id="45_iv8n1"]
 [ext_resource type="PackedScene" uid="uid://86barykcfxge" path="res://Assets/3D/Smol.glb" id="47_vpbpw"]
+[ext_resource type="VideoStream" uid="uid://b5r4d433wub10" path="res://Assets/3D/polycam.ogv" id="48_iv8n1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6ndji"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -1305,6 +1306,17 @@ script = SubResource("GDScript_v31kb")
 [node name="VisibleOnScreenEnabler3D" type="VisibleOnScreenEnabler3D" parent="Dog/SubViewportContainer/SubViewport/Smol"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0220413, 0.0899019, -0.0964377)
 aabb = AABB(-0.302856, -0.102211, -0.285564, 0.605712, 0.204422, 0.571128)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Dog"]
+visible = false
+custom_minimum_size = Vector2(1920, 1080)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("48_iv8n1")
+loop = true
 
 [connection signal="timeout" from="Timers/RandomEventTimer" to="." method="_on_random_event_timer_timeout"]
 [connection signal="timeout" from="Timers/PopulationStatusUpdateTimer" to="." method="_on_population_status_update_timer_timeout"]

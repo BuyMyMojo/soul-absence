@@ -157,8 +157,15 @@ func _process(delta: float) -> void:
 
 @onready var sub_viewport_container: SubViewportContainer = $Dog/SubViewportContainer
 @onready var camera_3d: Camera3D = $Dog/SubViewportContainer/SubViewport/Camera3D
+@onready var video_stream_player: VideoStreamPlayer = $Dog/VideoStreamPlayer
 
 func _handle_egg2() -> void:
-	if Input.is_action_just_pressed("egg2"):
+	if Input.is_action_just_pressed("egg3"):
+		video_stream_player.visible = !video_stream_player.visible
+		if video_stream_player.is_playing():
+			video_stream_player.stop()
+		else:
+			video_stream_player.play()
+	elif Input.is_action_just_pressed("egg2"):
 		sub_viewport_container.visible = !sub_viewport_container.visible
 		#camera_3d.current = !camera_3d.current
