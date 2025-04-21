@@ -54,7 +54,54 @@ var dialogues_array: Array = [
 	['"Have some candy"',
 	'"This kind old lady is staring into the corner holding out a rock to no one"',
 	Global.UnitType.PRIEST
-	]
+	],
+	
+	['"Where... am I?"',
+	'"The patient is walking in circles on the street"',
+	Global.UnitType.PRIEST
+	],
+	
+	['"Do you have a news paper I could borrow?"',
+	'"The patient asked you calmly but they are covered in bruises"',
+	Global.UnitType.PRIEST
+	],
+	
+	['"It\'s a bit cold in here, could you light my fire please?"',
+	'"Every cold breath of the patient\'s is visible from how cold their body is"',
+	Global.UnitType.PRIEST
+	],
+	
+	# 🏳️‍🌈🏳️‍🌈🏳️‍🌈
+	['"Please call my wife! I need her!"',
+	'"The patient\'s leg is barely attached, she is struggling to stay concious"',
+	Global.UnitType.DOCTOR
+	],
+	
+	['"Please call my husband! I need him!"',
+	'"The patient\'s leg is barely attached, he is struggling to stay concious"',
+	Global.UnitType.DOCTOR
+	],
+	# 🏳️‍🌈🏳️‍🌈🏳️‍🌈
+	
+	['"Filthy soulstealer..."',
+	'"The patient clutches their arm while rocking back and forth"',
+	Global.UnitType.PRIEST
+	],
+	
+	['"(A low growl is coming from the patient.)"',
+	'"The patient very slowly approaches while shivering"',
+	Global.UnitType.PRIEST
+	],
+	
+	['"This iron stuff tastes terrible..."',
+	'"The patient is having coughing fits resulting in blood"',
+	Global.UnitType.DOCTOR
+	],
+	
+	['"how do you supose they breath in those masks?"',
+	'"The patient is cold to the touch"',
+	Global.UnitType.PRIEST
+	],
 ]
 
 func _ready() -> void:
@@ -66,10 +113,10 @@ func _ready() -> void:
 		fact_listlabel.text = "It's... a skeleton with a blue eye?"
 		correct_choice = Global.UnitType.PRIEST
 	else:
-	var random_dialogue_index: int = randi() % dialogues_array.size()
-	npc_text_label.text = dialogues_array[random_dialogue_index][0]
-	fact_listlabel.text = dialogues_array[random_dialogue_index][1]
-	correct_choice = dialogues_array[random_dialogue_index][2]
+		var random_dialogue_index: int = randi() % dialogues_array.size()
+		npc_text_label.text = dialogues_array[random_dialogue_index][0]
+		fact_listlabel.text = dialogues_array[random_dialogue_index][1]
+		correct_choice = dialogues_array[random_dialogue_index][2]
 
 func choice_check(choice) -> bool:
 	if choice == correct_choice:
