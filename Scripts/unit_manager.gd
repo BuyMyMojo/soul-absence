@@ -2,21 +2,16 @@ class_name UnitManager extends Node
 
 @onready var unit_nav_points: Node2D = %UnitNavPoints
 @onready var possible_event_nodes: Node2D = %PossibleEventNodes
-@onready var church_nav_point: NavPoint = %ChurchNavPoint
+@onready var church_nav_point: Node2D = %ChurchNavPoint
 
-const DOCTOR_UNIT = preload("res://Scenes/unit/unit_doctor.tscn")
-const PRIEST_UNIT = preload("res://Scenes/unit/unit_preist.tscn")
+var DOCTOR_UNIT = load("res://Scenes/unit/unit_doctor.tscn")
+var PRIEST_UNIT = load("res://Scenes/unit/unit_preist.tscn")
 
 var astar = AStar2D.new()
-
-var debug_line: Line2D = Line2D.new()
 
 func _ready() -> void:
 	setup_astar()
 	SignalBus.spawn_unit_request.connect(_spawn_unit)
-	
-	if Global.debug_mode:
-		add_child(debug_line)
 
 func _spawn_unit(type: Global.UnitType, target_location: Vector2) -> void:
 	
@@ -41,9 +36,6 @@ func _spawn_unit(type: Global.UnitType, target_location: Vector2) -> void:
 	unit.reverse_path.reverse()
 	
 	add_child(unit)
-	
-	if Global.debug_mode:
-		debug_line.points = unit.path
 
 
 func setup_astar() -> void:
@@ -54,13 +46,13 @@ func setup_astar() -> void:
 			nav_points.push_back(child)
 		
 	var point_index: int = 0
-	for point: NavPoint in nav_points:
+	for point: Marker2D in nav_points:
 		point.set_point_index(point_index)
 		astar.add_point(point.get_point_index(), point.global_position)
 		point_index = astar.get_available_point_id()
 		
 	for point: NavPoint in nav_points:
-		for connection: NavPoint in point.connections:
+		for connection: Marker2D in point.connections:
 			
 			if connection.get_point_index() == -1:
 				connection.set_point_index(point_index)
