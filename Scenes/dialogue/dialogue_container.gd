@@ -83,7 +83,7 @@ func _on_priest_button_pressed() -> void:
 
 
 func _on_close_button_down() -> void:
-	Global.handle_choice_result(false, Global.HouseType.NOBLE)
+	Global.handle_choice_result(false, Global.HouseType.PEASANT)
 	Global.is_currently_in_decision = false
 	if Global.PAUSE_ON_EVENT:
 			get_tree().paused = false
