@@ -1,7 +1,7 @@
 extends Node
 
 #region Varaibles
-var debug_mode: bool = true
+var debug_mode: bool = false
 var rng := RandomNumberGenerator.new()
 
 var population_total: int = 150

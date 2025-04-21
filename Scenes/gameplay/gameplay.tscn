@@ -85,6 +85,7 @@ layer = 100
 
 [node name="UI Layer" type="CanvasLayer" parent="."]
 unique_name_in_owner = true
+process_mode = 3
 
 [node name="UI" parent="UI Layer" instance=ExtResource("5_y31l6")]
 metadata/_edit_lock_ = true

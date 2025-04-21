@@ -80,7 +80,7 @@ justification_flags = 161
 
 [node name="Label3" type="Label" parent="MarginContainer/Control/VBoxContainer"]
 layout_mode = 2
-text = "Common symptoms of Abscence are:"
+text = "Common symptoms of Absence are:"
 label_settings = SubResource("LabelSettings_10da3")
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -128,6 +128,14 @@ vertical_alignment = 1
 
 [node name="Label5" type="Label" parent="MarginContainer/Control/VBoxContainer"]
 layout_mode = 2
+text = "Send Priests to Absence sufferers and Doctors to everyone else."
+label_settings = SubResource("LabelSettings_p7pcl")
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 161
+
+[node name="Label6" type="Label" parent="MarginContainer/Control/VBoxContainer"]
+layout_mode = 2
 text = "Reach the cured threshold to finish the day."
 label_settings = SubResource("LabelSettings_p7pcl")
 horizontal_alignment = 1
@@ -135,6 +143,7 @@ autowrap_mode = 2
 justification_flags = 161
 
 [node name="Button" type="Button" parent="MarginContainer/Control/VBoxContainer"]
+process_mode = 3
 custom_minimum_size = Vector2(192, 72)
 layout_mode = 2
 size_flags_horizontal = 4

@@ -33,6 +33,7 @@ func pre_start(params):
 # `start()` is called after pre_start and after the graphic transition ends.
 func start():
 	print("gameplay.gd: start() called")
+	get_tree().paused = true
 	
 
 
