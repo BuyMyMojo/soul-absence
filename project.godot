@@ -31,6 +31,10 @@ Console="*res://addons/gameconsole/console/console.gd"
 SignalBus="*res://Scripts/signal_bus.gd"
 Global="*res://Scripts/global.gd"
 
+[compression]
+
+formats/zstd/compression_level=6
+
 [display]
 
 window/size/viewport_width=1920
