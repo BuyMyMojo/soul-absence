@@ -80,3 +80,11 @@ func _on_priest_button_pressed() -> void:
 		queue_free()
 	else:
 		SignalBus.play_error.emit()
+
+
+func _on_close_button_down() -> void:
+	Global.handle_choice_result(false, Global.HouseType.NOBLE)
+	Global.is_currently_in_decision = false
+	if Global.PAUSE_ON_EVENT:
+			get_tree().paused = false
+	queue_free()
