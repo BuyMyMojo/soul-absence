@@ -49,6 +49,8 @@ const STARTER_SICK_COUNTER: int = 15
 
 var target_location: Vector2
 var target_house_type: HouseType
+
+var egg: bool = false
 #endregion
 
 func can_spawn_unit() -> bool:
@@ -76,6 +78,10 @@ func _init() -> void:
 	#Console.register_custom_command("spawn_doctor", _spawn_unit)
 	
 	people_sick = STARTER_SICK_COUNTER
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("egg"):
+		egg = !egg
 
 # In reality all these values should be moved to gameplay but it's not necesary for what is effectively a demo
 func reset() -> void:

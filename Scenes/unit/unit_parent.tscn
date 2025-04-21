@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://b56hnxnj7ylg8"]
+[gd_scene load_steps=7 format=3 uid="uid://b56hnxnj7ylg8"]
 
 [ext_resource type="Script" uid="uid://clvx1a0nby8cp" path="res://Scenes/unit/unit.gd" id="1_idbsb"]
 [ext_resource type="Texture2D" uid="uid://da653ustssjlf" path="res://Assets/sprites/doctor_image.png" id="2_1eirg"]
 [ext_resource type="Texture2D" uid="uid://blimkuqy7it1d" path="res://Assets/sprites/priest_image.png" id="3_xi5tf"]
+[ext_resource type="Texture2D" uid="uid://ps2jx7bjubw8" path="res://Assets/sprites/Eyes/googly-b.png" id="4_vcvkw"]
+[ext_resource type="Texture2D" uid="uid://b0gu4u4lmi3qu" path="res://Assets/sprites/Eyes/googly-a.png" id="5_1d84u"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5gfg"]
 bg_color = Color(0.234569, 0.589674, 0.270734, 1)
@@ -46,3 +48,16 @@ texture = ExtResource("3_xi5tf")
 
 [node name="Timer" type="Timer" parent="."]
 one_shot = true
+
+[node name="Goog" type="Node2D" parent="."]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Goog"]
+position = Vector2(-4, -91)
+scale = Vector2(0.0552147, 0.0552148)
+texture = ExtResource("4_vcvkw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Goog"]
+position = Vector2(8, -93)
+scale = Vector2(0.0552147, 0.0552148)
+texture = ExtResource("5_1d84u")

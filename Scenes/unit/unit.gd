@@ -20,8 +20,14 @@ var treated_patient: bool = false
 @onready var progress_bar: ProgressBar = $ProgressBar
 @onready var timer: Timer = $Timer
 
+# Easter egg
+@onready var goog: Node2D = $Goog
+
 func _ready() -> void:
 	timer.timeout.connect(_treat_patient)
+	
+	if Global.egg:
+		goog.visible = true
 
 func _process(delta: float) -> void:
 	# if not reached target then follow path, do nothing while patient isn't treated and then follow path in reverse
