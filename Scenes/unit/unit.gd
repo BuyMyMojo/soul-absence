@@ -4,8 +4,8 @@ class_name Unit
 #
 # Copy pasted from the unit in the testing scene
 #
-@export var move_speed: float = 200.0
-@export var treatment_time: float = 5
+@export var move_speed: float = 500.0
+@export var treatment_time: float = 1.25
 @export var unit_type: Global.UnitType
 
 var was_correct: bool
