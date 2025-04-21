@@ -17,6 +17,10 @@ const EVENT_WAIT_TIME: float = 			3.0
 @onready var sfx_sick: AudioStreamPlayer = $Audio/SfxSick
 @onready var sfx_error: AudioStreamPlayer = $Audio/SfxError
 
+@onready var game_over: CanvasLayer = $GameOver
+@onready var victory: CanvasLayer = $Victory
+
+var is_game_over: bool = false
 
 #endregion
 
@@ -46,7 +50,23 @@ func _ready() -> void:
 	SignalBus.play_cured.connect(play_cured)
 	SignalBus.play_sick.connect(play_sick)
 	SignalBus.play_error.connect(play_error)
+	
+	SignalBus.updated_scores.connect(_handle_game_end)
 
+func _handle_game_end() -> void:
+	if is_game_over:
+		return
+		
+	if Global.people_cured >= Global.CURED_CITIZENS_FOR_VICTORY:
+		is_game_over = true
+		Global.people_cured = Global.CURED_CITIZENS_FOR_VICTORY # to stop any accidental overshot
+		victory.visible = true
+		get_tree().paused = true
+	elif Global.people_sick >= Global.population_total:
+		is_game_over = true
+		Global.people_sick = Global.population_total # to stop any accidental overshot
+		game_over.visible = true
+		get_tree().paused = true
 
 func _on_event_pin_clicked(house_name: String, target_location: Vector2, house_type: Global.HouseType):
 	var new_dialogue_container = DIALOGUE_CONTAINER.instantiate()

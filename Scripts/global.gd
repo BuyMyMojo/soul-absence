@@ -1,7 +1,8 @@
 extends Node
 
 #region DEV OPTIONS
-const PAUSE_ON_EVENT: bool = true # Pauses the game while the player is making decisions
+const PAUSE_ON_EVENT: bool = false # Pauses the game while the player is making decisions
+const APPLY_MULT_TO_FAILED_CHOICE: bool = true # Pauses the game while the player is making decisions
 #endregion
 
 #region Varaibles
@@ -9,7 +10,7 @@ var debug_mode: bool = false
 var is_currently_in_decision: bool = false
 @onready var rng := RandomNumberGenerator.new()
 
-var population_total: int = 150
+const population_total: int = 120
 
 var people_cured: int = 0:
 	get:
@@ -17,6 +18,7 @@ var people_cured: int = 0:
 	set(value):
 		people_cured = value
 		SignalBus.update_ui_metrics.emit()
+		SignalBus.updated_scores.emit()
 		
 var people_sick: int = 0:
 	get:
@@ -24,6 +26,7 @@ var people_sick: int = 0:
 	set(value):
 		people_sick = value
 		SignalBus.update_ui_metrics.emit()
+		SignalBus.updated_scores.emit()
 
 var available_doctors: int = 2:
 	get:
@@ -41,6 +44,7 @@ var available_priests: int = 3:
 enum UnitType {DOCTOR, PRIEST}
 enum HouseType {PEASANT, NOBLE}
 
+const CURED_CITIZENS_FOR_VICTORY: int = 20
 const STARTER_SICK_COUNTER: int = 15
 
 var target_location: Vector2
@@ -51,21 +55,33 @@ func can_spawn_unit() -> bool:
 	return (available_doctors + available_priests > 0)
 
 func handle_choice_result(result: bool, house_type: HouseType) -> void:
-	if result:
-		var mult: int = 1
-		if house_type == HouseType.NOBLE:
+	var mult: int = 1
+	if house_type == HouseType.NOBLE:
 			mult = 2
+
+	if result:
 		people_cured += 1 * mult
 		people_sick -= 3 * mult
 		#SignalBus.play_cured.emit()
 	else:
-		people_sick += 2
+		var incr_value := 2
+		if APPLY_MULT_TO_FAILED_CHOICE:
+			incr_value = incr_value * mult
+		people_sick += incr_value
 		#SignalBus.play_sick.emit()
 
 func _init() -> void:
 	Console.register_custom_command("debug", _toggle_debug_mode)
 	Console.register_custom_command("fps", _get_fps)
 	#Console.register_custom_command("spawn_doctor", _spawn_unit)
+	
+	people_sick = STARTER_SICK_COUNTER
+
+# In reality all these values should be moved to gameplay but it's not necesary for what is effectively a demo
+func reset() -> void:
+	people_cured = 0
+	people_sick = STARTER_SICK_COUNTER
+	is_currently_in_decision = false
 
 func get_target_location() -> Vector2:
 	return target_location

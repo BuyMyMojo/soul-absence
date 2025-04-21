@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://dsjdsgahl2jrg"]
+
+[ext_resource type="Script" uid="uid://c64tmhriw2asv" path="res://Scenes/Endings/game_over.gd" id="1_0x08w"]
+[ext_resource type="FontFile" uid="uid://da2t6lyf41wty" path="res://Assets/fonts/open-sans/open-sans-bold.ttf" id="1_u1ybo"]
+
+[node name="GameOver" type="CanvasLayer"]
+process_mode = 3
+layer = 50
+script = ExtResource("1_0x08w")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.290196, 0.0431373, 0.0901961, 0.705882)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CenterContainer"]
+custom_minimum_size = Vector2(1700, 900)
+layout_mode = 2
+color = Color(0.260506, 0.260506, 0.260506, 0.501961)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_u1ybo")
+theme_override_font_sizes/font_size = 201
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 31
+text = "The people of this town have all succumbed to sickness, injury and Absence...
+
+There are enough souls left for a final ritual to go back and try again, are you willing to make that sacrafice?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 61
+text = "Retry?"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

@@ -10,3 +10,5 @@ signal update_ui_metrics
 signal play_cured
 signal play_sick
 signal play_error
+
+signal updated_scores

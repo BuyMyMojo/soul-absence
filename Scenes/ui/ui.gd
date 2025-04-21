@@ -13,7 +13,7 @@ extends Control
 
 
 func _ready() -> void:
-	cured_people.max_value = 20 # Change to cured people to win
+	cured_people.max_value = Global.CURED_CITIZENS_FOR_VICTORY # Change to cured people to win
 	sick_people.max_value = Global.population_total
 	
 	update_ui_metrics()
@@ -21,8 +21,8 @@ func _ready() -> void:
 
 func update_ui_metrics():
 	# Access and set the Global variables to the UI metrics
-	sick_people.value = Global.people_sick + Global.STARTER_SICK_COUNTER
-	sick_people_counter.text = str(Global.people_sick + Global.STARTER_SICK_COUNTER)
+	sick_people.value = Global.people_sick
+	sick_people_counter.text = str(Global.people_sick)
 	
 	cured_people.value = Global.people_cured
 	cured_people_counter.text = str(Global.people_cured)
