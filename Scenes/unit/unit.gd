@@ -16,12 +16,20 @@ var reverse_path = []
 var reached_target: bool = false
 var treated_patient: bool = false
 
+@onready var progress_bar: ProgressBar = $ProgressBar
+@onready var timer: Timer = $Timer
+
+func _ready() -> void:
+	timer.timeout.connect(_treat_patient)
+
 func _process(delta: float) -> void:
 	# if not reached target then follow path, do nothing while patient isn't treated and then follow path in reverse
 	if !reached_target:
 		follow_path(delta)
 	else:
-		if treated_patient:
+		if !treated_patient:
+			progress_bar.value = timer.time_left
+		else:
 			follow_reverse_path(delta)
 	
 
@@ -36,11 +44,15 @@ func follow_path(delta: float) -> void:
 		position = next_pos
 	else:
 		reached_target = true
-		get_tree().create_timer(treatment_time).timeout.connect(treat_patient)
+		progress_bar.max_value = treatment_time
+		progress_bar.value = treatment_time
+		timer.start(treatment_time)
+		progress_bar.visible = true
 
-func treat_patient() -> void:
+func _treat_patient() -> void:
 	Global.handle_choice_result(was_correct)
 	treated_patient = true
+	progress_bar.visible = false
 
 func follow_reverse_path(delta: float) -> void:
 	if reverse_path.size() > 0:

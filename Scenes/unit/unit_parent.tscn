@@ -1,12 +1,38 @@
-[gd_scene load_steps=4 format=3 uid="uid://b56hnxnj7ylg8"]
+[gd_scene load_steps=5 format=3 uid="uid://b56hnxnj7ylg8"]
 
 [ext_resource type="Script" uid="uid://clvx1a0nby8cp" path="res://Scenes/unit/unit.gd" id="1_idbsb"]
 [ext_resource type="Texture2D" uid="uid://da653ustssjlf" path="res://Assets/sprites/doctor_image.png" id="2_1eirg"]
 [ext_resource type="Texture2D" uid="uid://blimkuqy7it1d" path="res://Assets/sprites/priest_image.png" id="3_xi5tf"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5gfg"]
+bg_color = Color(0.234569, 0.589674, 0.270734, 1)
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+
 [node name="UnitParent" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("1_idbsb")
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+visible = false
+custom_minimum_size = Vector2(140, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -70.0
+offset_top = -166.0
+offset_right = 69.54
+offset_bottom = -134.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.759998)
+theme_override_styles/fill = SubResource("StyleBoxFlat_c5gfg")
+step = 0.0
+value = 50.0
+fill_mode = 1
+show_percentage = false
 
 [node name="DoctorSprite" type="Sprite2D" parent="."]
 visible = false
@@ -17,3 +43,6 @@ texture = ExtResource("2_1eirg")
 visible = false
 scale = Vector2(0.04, 0.04)
 texture = ExtResource("3_xi5tf")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
